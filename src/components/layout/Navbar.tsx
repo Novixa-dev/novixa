@@ -13,6 +13,7 @@ import {
   Globe,
   Search,
   Activity,
+  Facebook,
   Linkedin,
   Github,
   Twitter,
@@ -20,6 +21,7 @@ import {
 import { SystemStatusDialog } from './SystemStatusDialog';
 
 const socialIconMap = {
+  Facebook: Facebook,
   Linkedin: Linkedin,
   Github: Github,
   Twitter: Twitter,
@@ -308,7 +310,7 @@ export const Navbar: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="p-2 rounded-lg bg-[#13263B] border border-white/10 text-slate-300 hover:text-white hover:bg-[#1c3654] transition-colors"
-                      aria-label={`Novixa on ${social.name}`}
+                      aria-label={t(`نوڤيكسا على ${social.name}`, `Novixa on ${social.name}`)}
                     >
                       <Icon className="w-3.5 h-3.5" />
                     </a>

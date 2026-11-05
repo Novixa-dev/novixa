@@ -116,6 +116,9 @@ import {
   FaPercent,
   FaPenToSquare,
   FaDollarSign,
+  FaFacebook,
+  FaPlay,
+  FaPause,
 } from 'react-icons/fa6';
 
 export interface LucideProps extends React.SVGProps<SVGSVGElement> {
@@ -196,6 +199,7 @@ export const Gamepad = createFaIcon(FaGamepad);
 export const Gamepad2 = createFaIcon(FaGamepad);
 export const GitBranch = createFaIcon(FaCodeBranch);
 export const GitCommit = createFaIcon(FaCodeCommit);
+export const Facebook = createFaIcon(FaFacebook);
 export const Github = createFaIcon(FaGithub);
 export const Globe = createFaIcon(FaGlobe);
 export const GraduationCap = createFaIcon(FaGraduationCap);
@@ -273,3 +277,5 @@ export const UserPlus = createFaIcon(FaUserPlus);
 export const Percent = createFaIcon(FaPercent);
 export const Edit2 = createFaIcon(FaPenToSquare);
 export const DollarSign = createFaIcon(FaDollarSign);
+export const Play = createFaIcon(FaPlay);
+export const Pause = createFaIcon(FaPause);
