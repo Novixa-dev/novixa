@@ -1,0 +1,33 @@
+# Novixa (نوڤيكسا)
+
+> Novixa is a software engineering and digital products company. It builds custom business software, ready-made business solutions (restaurant POS/KDS, bookings, real estate, inventory), and handles deployment, hosting and maintenance for businesses in Yemen, the GCC and beyond. The site is Arabic-first; every page also exists in English.
+
+- Arabic pages live under `/ar/`, English pages under `/en/`. The same path in either language is the same page.
+- Case studies on the Work page are labelled product demonstrations, concept architectures or engineering prototypes. They are not reports of client results.
+- Contact: hello@novixa.dev
+
+## Main pages (English)
+
+- [Home](https://novixa.dev/en): what Novixa does and for whom
+- [Services](https://novixa.dev/en/services): custom software engineering, integrations, deployment, hosting and maintenance
+- [Ready solutions](https://novixa.dev/en/solutions): turnkey business software by sector
+- [Products](https://novixa.dev/en/products): Novixa's own products, including Novixa Aqar (real estate)
+- [Industries](https://novixa.dev/en/industries): sectors Novixa builds for
+- [Work](https://novixa.dev/en/work): demonstrations and prototypes
+- [About](https://novixa.dev/en/about): the company and how it works
+- [FAQ](https://novixa.dev/en/faq): common questions
+- [Contact](https://novixa.dev/en/contact) and [Start a project](https://novixa.dev/en/start-project)
+
+## Main pages (Arabic)
+
+- [الرئيسية](https://novixa.dev/ar)
+- [الخدمات](https://novixa.dev/ar/services)
+- [الحلول الجاهزة](https://novixa.dev/ar/solutions)
+- [المنتجات](https://novixa.dev/ar/products)
+- [تواصل معنا](https://novixa.dev/ar/contact)
+
+## Optional
+
+- [Insights](https://novixa.dev/en/insights): engineering articles
+- [Design system](https://novixa.dev/en/design-system): the site's published design tokens and contrast measurements
+- [Sitemap](https://novixa.dev/sitemap.xml)
