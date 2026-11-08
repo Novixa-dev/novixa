@@ -14,7 +14,7 @@ export interface SocialLink {
   id: string;
   name: string;
   url: string;
-  iconName: 'Linkedin' | 'Github' | 'Twitter';
+  iconName: 'Facebook' | 'Linkedin' | 'Github' | 'Twitter';
 }
 
 /**
@@ -38,23 +38,31 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   { key: 'contact', slug: 'contact', labelAr: 'تواصل معنا', labelEn: 'Contact' },
 ];
 
+/**
+ * Only profiles the owner has confirmed are Novixa's own.
+ *
+ * These URLs feed the footer, the navbar, the Organization `sameAs` array and
+ * the Twitter card's `site`/`creator`. Until 2026-11 the list held guessed
+ * "novixa" handles on X, GitHub and LinkedIn that nobody had confirmed.
+ * Checked on 2026-11-06, the X one is a stranger's personal account, so every
+ * page was linking to it and telling search engines and X that it was Novixa.
+ * The GitHub org is `Novixa-dev`.
+ *
+ * Add a profile here only once it exists and the owner has confirmed it.
+ * `tests/claims-integrity.test.ts` fails the build if the guessed handles
+ * come back.
+ */
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    id: 'linkedin',
-    name: 'LinkedIn',
-    url: 'https://linkedin.com/company/novixa',
-    iconName: 'Linkedin',
+    id: 'facebook',
+    name: 'Facebook',
+    url: 'https://www.facebook.com/profile.php?id=61594556255556',
+    iconName: 'Facebook',
   },
   {
     id: 'github',
     name: 'GitHub',
-    url: 'https://github.com/novixa',
+    url: 'https://github.com/Novixa-dev',
     iconName: 'Github',
-  },
-  {
-    id: 'twitter',
-    name: 'Twitter (X)',
-    url: 'https://x.com/novixa',
-    iconName: 'Twitter',
   },
 ];

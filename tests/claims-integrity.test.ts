@@ -38,6 +38,14 @@ const FORBIDDEN: Array<{ claim: string; pattern: RegExp }> = [
   { claim: 'a client, project or years-of-experience count', pattern: /عميل راض|Satisfied Clients|مشروع ناجح|Successful Projects|سنوات من الخبرة|Years Experience/ },
   { claim: 'an unattributed customer quote', pattern: /صوت من الميدان|Frontline Voice/ },
   { claim: 'an "achieved impact" figure with no client behind it', pattern: /الأثر التشغيلي المحقق/ },
+  // Stock footage was presented as a "simulation of Novixa's unified system"
+  // with sub-second, hands-free processing (ProblemTransformation, 2026-11).
+  { claim: 'a latency figure for a system nobody measured', pattern: /sub-second latency|في أقل من ثانية واحدة دون أي تدخل/i },
+  // Guessed handles: x.com/novixa turned out to be a stranger's account.
+  { claim: 'a social profile Novixa does not own', pattern: /x\.com\/novixa\b|twitter\.com\/novixa\b|github\.com\/novixa\b|linkedin\.com\/company\/novixa\b/ },
+  // Hot-linked third-party media: a privacy leak to the host on every visit,
+  // and it breaks the day the host moves the file.
+  { claim: 'media hot-linked from a stock-footage host', pattern: /assets\.mixkit\.co/ },
 ];
 
 describe('visitor-facing source makes no unverifiable claims', () => {

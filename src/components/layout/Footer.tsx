@@ -11,6 +11,7 @@ import {
   Shield,
   Terminal,
   Globe,
+  Facebook,
   Linkedin,
   Github,
   Twitter,
@@ -20,6 +21,7 @@ import {
 } from 'lucide-react';
 
 const socialIconMap = {
+  Facebook: Facebook,
   Linkedin: Linkedin,
   Github: Github,
   Twitter: Twitter,
@@ -69,7 +71,7 @@ export const Footer: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={social.name}
-                      aria-label={`Novixa on ${social.name}`}
+                      aria-label={t(`نوڤيكسا على ${social.name}`, `Novixa on ${social.name}`)}
                       className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-blue-600 hover:border-blue-500 transition-all duration-200"
                     >
                       <Icon className="w-4 h-4" />

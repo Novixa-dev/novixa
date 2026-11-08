@@ -14,7 +14,7 @@ export { getSiteUrl };
  */
 const SOCIAL_URLS = SOCIAL_LINKS.map((link) => link.url);
 
-/** `https://x.com/novixa` → `@novixa`, for the Twitter card's site/creator. */
+/** An X profile URL in `SOCIAL_LINKS` → `@handle`, for the Twitter card's site/creator. None is listed today, so cards carry no handle. */
 function twitterHandle(): string | undefined {
   const x = SOCIAL_LINKS.find((link) => link.iconName === 'Twitter');
   if (!x) return undefined;
