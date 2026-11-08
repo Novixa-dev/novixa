@@ -55,9 +55,23 @@ const nextConfig: NextConfig = {
             key: 'X-Frame-Options',
             value: 'SAMEORIGIN',
           },
+          // Browsers removed the XSS auditor; where it lingers, `1; mode=block`
+          // can be abused to selectively blank parts of a page. OWASP's current
+          // advice is to send `0` and rely on CSP instead.
           {
             key: 'X-XSS-Protection',
-            value: '1; mode=block',
+            value: '0',
+          },
+          // A deliberately narrow CSP: only directives that cannot break the
+          // page. Next.js inlines bootstrap scripts and this site inlines a
+          // lang/dir script, so a script-src policy needs nonces and is a
+          // separate change. These four still close real holes: no injected
+          // <base> rewriting every relative URL, no plugin content, forms can
+          // only post back to this origin, and only this origin may frame us
+          // (the CSP successor to X-Frame-Options: SAMEORIGIN).
+          {
+            key: 'Content-Security-Policy',
+            value: "base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
           },
           {
             key: 'Referrer-Policy',

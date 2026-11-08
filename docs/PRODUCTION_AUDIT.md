@@ -531,7 +531,7 @@ forward-compatible — `next lint` is removed in 16.
 | `NEXT_PUBLIC_SITE_URL=https://novixa.dev` on Vercel, once the VPS is live | Then the Vercel deployment's canonicals point at the primary domain rather than competing with it. |
 | **Link GitHub to Railway** | The Railway project, service, domain (`web-production-d2452.up.railway.app`) and variables are in place, but Railway's GitHub app has no access to `Novixa-dev`, so the service cannot read the repository. Steps in `DEPLOYMENT_GUIDE.md` §4. |
 | Legal review | `src/content/legal.ts` is engineering-authored copy describing real system behaviour (`LEGAL_REVIEW_PENDING = true`). A lawyer should read it before launch. |
-| Real social profiles | `linkedin.com/company/novixa`, `github.com/novixa`, `x.com/novixa` are referenced in `sameAs` structured data and the footer. Unverified. |
+| ~~Real social profiles~~ · **RESOLVED 2026-11-06** | The guessed X handle belonged to a stranger. The list now holds only the owner-confirmed Facebook page and the `Novixa-dev` GitHub org; see §6. Add LinkedIn/X once real profiles exist. |
 
 ---
 
@@ -574,3 +574,42 @@ Re-probed 2026-10-11: `github.com/novixa` 200, `github.com/Novixa-dev` 200, `x.c
 | `npm run build` | clean; postbuild output sync verified |
 | `npm run test:e2e` | **180 passed**, 12 conditionally skipped, desktop/tablet/mobile — same skip set as baseline, zero new regressions |
 | Live `https://novixa.dev` | `/api/health` reported `ok`; `robots.txt` and `sitemap.xml` served; `/` 308 → `/ar` |
+
+---
+
+## 6. Audit entry — 2026-11-06
+
+**Scope:** a full review of the live site and repository against the repo's own skills (`seo`, `performance`, `core-web-vitals`, `accessibility`, `best-practices`, `web-quality-audit`) and the never-fabricate rule. Reviewed against `main` @ `eed766c`; fixes verified on a local production build. Gates: typecheck, lint, 165 unit tests and 180 browser tests (12 skipped) all green.
+
+### Fixed
+
+- **P1 · Footer and structured data pointed at a stranger's X account.** The X profile in `SOCIAL_LINKS` is a personal account unrelated to Novixa, and fed the footer, `sameAs` and `twitter:site`/`creator` on every page. The GitHub link was also a guess (the org is `Novixa-dev`). Replaced with the owner-confirmed Facebook page and GitHub org; `claims-integrity.test.ts` now fails on the guessed handles.
+- **P1 · Stock footage presented as Novixa's system.** The homepage video section described a hot-linked stock clip as a simulation of Novixa's platform processing operations in under a second with no human involved. Copy rewritten, clip labelled "Illustrative footage", latency claim removed, test patterns added.
+- **P1 · Hero LCP image was a 2.2 MB CSS background.** Not discoverable by the preload scanner and never resized. Now `next/image` with `priority`: AVIF at 15 KB (1080w) to 29 KB (1920w), preloaded in the head. LCP element measured locally as the hero image at 230–690 ms.
+- **P2 · Hero headline shipped at `opacity: 0`.** It only became visible after hydration. It now keeps the slide-in but not the fade.
+- **P2 · Third-party video hot-link and eager loading.** `src` on the `<video>` overrode its local `<source>`, so every visit fetched from the stock host. Now self-hosted only, `preload="metadata"`, plays only while on screen, never autoplays under reduced motion, and has a real Pause/Play button (WCAG 2.2.2).
+- **P3 · Social link labels were English on Arabic pages.** Routed through `t()`.
+- **P3 · Security headers.** `X-XSS-Protection` set to `0` (OWASP); a narrow CSP added (`base-uri`, `object-src`, `form-action`, `frame-ancestors`, `upgrade-insecure-requests`) that cannot break inline scripts.
+- **P3 · Discovery files.** Added `/.well-known/security.txt` (RFC 9116) and `/llms.txt`.
+
+### Open — owner decisions (not changed, because they are business promises only the owner can confirm)
+
+| Where | Claim |
+|---|---|
+| `MaintenanceSupportSection.tsx` | Critical-incident triage "within < 2 hours" with "24/7 automated telemetry", and an "SLA Response Guarantee". |
+| `WhyNovixaSection.tsx` | "Enforceable SLA contracts with guaranteed response times". |
+| `ContactView.tsx` | "Engineering & Data Sovereignty Guarantee" (the Arabic sovereignty phrasing is already banned by the test; the English one slipped through). |
+| `ReadySolutionsSection.tsx` | "35% of clients no-show" (unsourced statistic); "Dedicated engineer assigned to every client". |
+| `/en/solutions` meta description | "Proven" solutions "deployed in 5–14 days". |
+
+If these are real commitments, keep them and record them in `IMPLEMENTATION_PLAN.md`; if not, soften or remove them.
+
+### Open — engineering
+
+- **`/en` is served with `<html lang="ar" dir="rtl">`** and corrected by the inline script (see PR #7's notes). Fixing it server-side needs multiple root layouts; still the most significant remaining SEO/a11y item.
+- **Icons:** `lucide-react` is aliased in `tsconfig.json` to `src/components/ui/fontawesome-adapter.tsx` (react-icons/fa6). AGENTS.md still says lucide is used exclusively; one of the two should change so the next agent is not surprised.
+- **Hero palette drift:** the hero and navbar CTAs use sky `#38BDF8` while AGENTS.md names `blue-600` as the primary action colour. Decide which is canonical and update the other.
+- **Repository weight:** about 100 files in `public/images` and `public/videos` are referenced nowhere in `src` (candidate images, duplicates such as `unified-engine.mp4` = `datacenter-blue.mp4`, a 4.4 MB `hero-bg.png`). They ship in every Docker image. Note that product previews are loaded by a built path (`/images/products/${id}-preview.jpg`), so check before deleting.
+- **Lead CSVs** (`novixa-*-leads.csv`) with business phone numbers sit in the repository root. The repo is private today; move them out before it ever becomes public.
+- `npm run format:check` reports 181 unformatted files; CI does not run it. Either run `npm run format` once in its own commit or drop the script.
+

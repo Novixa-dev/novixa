@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, type Variants } from 'motion/react';
 import { useLanguage } from '../../context/LanguageContext';
 import { ArrowLeft, ArrowRight, LayoutGrid } from 'lucide-react';
@@ -19,6 +20,18 @@ const itemVariants: Variants = {
   },
 };
 
+// The headline is the page's Largest Contentful Paint element. Server HTML
+// used to ship it at `opacity: 0` and only fade it in after hydration, so LCP
+// waited on the JavaScript bundle and a visitor without JS saw an empty hero.
+// It keeps the slide, never the fade: painted from the first byte of HTML.
+const headlineVariants: Variants = {
+  hidden: { y: 16 },
+  visible: {
+    y: 0,
+    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ servicesCount: _servicesCount }) => {
   const { language, isRtl, t } = useLanguage();
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
@@ -26,14 +39,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ servicesCount: _servic
   return (
     <section className="relative w-full flex-1 min-h-[560px] lg:min-h-0 overflow-hidden flex items-center bg-[#0B1726]">
       {/* 1. Full-Width Panoramic Background Image scaled to cover full taller hero height */}
-      <div
-        className="absolute inset-0 bg-cover bg-no-repeat bg-[position:left_center] md:bg-center transition-all duration-500"
-        style={{ backgroundImage: "url('/images/hero-bg.jpg')" }}
-        role="img"
-        aria-label={t(
-          'بيئة عمل برمجية احترافية وشاشة تطوير مع إطلالة بانورامية ساحرة على ميناء وجبال عدن عند الغروب',
+      {/* A CSS background-image is invisible to the preload scanner and is
+          never resized: every phone downloaded the 3240px, 2.2 MB original
+          after the stylesheet had parsed. `next/image` with `priority` puts a
+          preload in the <head> and serves an AVIF/WebP sized to the viewport. */}
+      <Image
+        src="/images/hero-bg.jpg"
+        alt={t(
+          'بيئة عمل برمجية احترافية وشاشة تطوير مع إطلالة بانورامية على ميناء وجبال عدن عند الغروب',
           'Professional software engineering workspace overlooking a panoramic sunset view of Aden harbor and mountains'
         )}
+        fill
+        priority
+        fetchPriority="high"
+        sizes="100vw"
+        quality={70}
+        className="object-cover object-left md:object-center"
       />
 
       {/* 2. Directional Ambient Tint to make text 100% crisp while keeping city luminous */}
@@ -56,7 +77,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ servicesCount: _servic
             
 
             {/* Main Display Headline */}
-            <motion.h1 variants={itemVariants} className="text-2xl sm:text-3xl md:text-[28px] lg:text-[36px] xl:text-[42px] font-extrabold font-display leading-[1.2] tracking-normal text-white">
+            <motion.h1 variants={headlineVariants} className="text-2xl sm:text-3xl md:text-[28px] lg:text-[36px] xl:text-[42px] font-extrabold font-display leading-[1.2] tracking-normal text-white">
               <span>{t('حلول تقنية عملية للأعمال', 'Practical Tech Solutions for Business')}</span>
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#38BDF8] via-[#38BDF8] to-cyan-300">
