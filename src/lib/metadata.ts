@@ -300,11 +300,15 @@ export function generateProductJsonLd({
   description,
   category,
   url,
+  featureList,
+  screenshot,
 }: {
   name: string;
   description: string;
   category?: string;
   url: string;
+  featureList?: string[];
+  screenshot?: string;
 }) {
   const baseUrl = getSiteUrl();
   return {
@@ -314,13 +318,13 @@ export function generateProductJsonLd({
     description,
     applicationCategory: category || 'BusinessApplication',
     operatingSystem: 'Web, Cloud, iOS, Android',
-    // No `offers` block: Novixa does not publish a price for these products,
-    // and the previous `price: '0'` told search engines they were free.
     brand: {
       '@type': 'Brand',
       name: 'Novixa',
     },
     url: url.startsWith('http') ? url : `${baseUrl}${url.startsWith('/') ? url : `/${url}`}`,
+    ...(featureList && featureList.length > 0 ? { featureList } : {}),
+    ...(screenshot ? { screenshot: screenshot.startsWith('http') ? screenshot : `${baseUrl}${screenshot}` } : {}),
   };
 }
 

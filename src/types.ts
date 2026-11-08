@@ -49,6 +49,27 @@ export interface ReadySolution {
   demoLabel?: { ar: string; en: string };
 }
 
+export interface ProductRole {
+  title: { ar: string; en: string };
+  badge: { ar: string; en: string };
+  description: { ar: string; en: string };
+  capabilities: { ar: string[]; en: string[] };
+}
+
+export interface ProductPricingTier {
+  name: { ar: string; en: string };
+  priceBadge: { ar: string; en: string };
+  tagline: { ar: string; en: string };
+  features: { ar: string[]; en: string[] };
+  idealFor: { ar: string; en: string };
+  isPopular?: boolean;
+}
+
+export interface ProductFaq {
+  question: { ar: string; en: string };
+  answer: { ar: string; en: string };
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -80,6 +101,14 @@ export interface Product {
   demoUrl?: string;
   demoLabel?: { ar: string; en: string };
   demoLinks?: { label: { ar: string; en: string }; url: string }[];
+  roles?: ProductRole[];
+  pricingTiers?: ProductPricingTier[];
+  saasTiers?: ProductPricingTier[];
+  transparencyPrinciples?: {
+    title: { ar: string; en: string };
+    points: { ar: string[]; en: string[] };
+  };
+  faqs?: ProductFaq[];
   accentColor: string;
   iconName: string;
 }

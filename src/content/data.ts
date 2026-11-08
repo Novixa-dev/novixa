@@ -875,90 +875,423 @@ export const PRODUCTS: Product[] = [
   {
     id: 'aqar',
     slug: 'aqar',
-    name: { ar: 'Novixa Aqar', en: 'Novixa Aqar' },
+    name: { ar: 'Novixa Aqar (نوڤيكسا عقار)', en: 'Novixa Aqar' },
     tagline: {
-      ar: 'منصة إدارة الأصول العقارية وعقود الإيجار (ترخيص مخصص يبدأ من 500$ USD)',
-      en: 'Real estate portfolio & property engine (Customizable license starting at $500 USD)',
+      ar: 'نظّم أعمالك العقارية، وأدر العقارات والفريق والطلبات من مكان واحد ضمن نظام قابل للتخصيص',
+      en: 'Organize your real estate operations, properties, team, and requests in one configurable platform',
     },
     title: {
-      ar: 'نظام إدارة العقارات والمشاريع الاستثمارية وبوابات الوسطاء',
-      en: 'Modern Real Estate Operations & Broker Platform',
+      ar: 'نظام رقمي متكامل لإدارة وعرض الأعمال العقارية وإدارة الأملاك وبوابات الوسطاء',
+      en: 'Enterprise Real Estate Operations, Property Management & Broker Ecosystem',
     },
     description: {
-      ar: 'منصة سحابية متخصصة لإدارة الأصول العقارية، تتبع عقود الإيجار والتحصيل، أرشفة بيانات المستأجرين، وبوابة مخصصة للوسطاء مع تكامل الخرائط.',
-      en: 'Specialized property management engine for real estate portfolios, lease contracts, tenant records, and multi-broker lead routing.',
+      ar: 'نوڤيكسا عقار ليس مجرد موقع إعلانات مبوبة؛ بل نظام تشغيلي متكامل قابل للتخصيص موجّه للمكاتب والشركات العقارية والوسطاء ومديري الأملاك والمطورين، لتوحيد عرض العقارات وتنظيم الأدوار والصلاحيات ومتابعة طلبات المعاينة والصيانة ضمن تجربة عربية/إنجليزية أصيلة.',
+      en: 'Novixa Aqar is not a generic listing board; it is a configurable operational engine for real estate agencies, brokerages, property managers, and developers—unifying property portfolios, role-based operations, viewing coordination, and maintenance workflows in an authentic bilingual (RTL-first) architecture.',
     },
     status: 'LIVE',
     statusLabel: { ar: 'متاح للطلب والعرض (LIVE)', en: 'Live & Available' },
-    category: { ar: 'حلول العقار والاستثمار', en: 'PropTech Engine' },
+    category: { ar: 'حلول العقار والاستثمار وإدارة الأملاك', en: 'PropTech & Property Management Engine' },
     targetAudience: {
-      ar: 'شركات التطوير العقاري، مكاتب إدارة الأملاك، المجمعات السكنية والتجارية',
-      en: 'Real estate developers, property management companies, commercial complexes',
+      ar: 'المكاتب والشركات العقارية، شركات الوساطة ذات الفرق المتعددة، مديرو الأملاك والوحدات المؤجرة، والمطورون العقاريون',
+      en: 'Real estate agencies, multi-broker commercial brokerages, property asset managers, and real estate developers',
     },
     problemSolved: {
-      ar: 'القضاء على تأخر تحصيل الإيجارات ونسيان مواعيد تجديد العقود وضياع سجلات المستأجرين.',
-      en: 'Eliminating overdue rent collections, expired contracts, and uncoordinated broker records.',
+      ar: 'تشتت العقارات والاستفسارات بين ملفات إكسل ومحادثات واتساب متعددة، غياب الصلاحيات المنظمة بين موظفي المكتب والوسطاء، وتأخر متابعة طلبات المعاينة والصيانة.',
+      en: 'Property records and leads scattered across spreadsheets and WhatsApp threads, lack of role permissions across agents, and uncoordinated viewing schedules.',
     },
     businessValue: {
-      ar: 'تحسين كفاءة التحصيل وتنظيم مئات الوحدات في شاشة واحدة دون فوضى.',
-      en: 'Boosting collection speed by 40% and unifying property management.',
+      ar: 'تنظيم البيانات العقارية، توحيد قنوات العرض، توزيع الصلاحيات التشغيلية، وتسهيل المتابعة الميدانية دون تعقيد.',
+      en: 'Unified property cataloging, disciplined role governance, streamlined viewing follow-ups, and frictionless operational control.',
     },
     features: {
       ar: [
-        'إدارة الوحدات السكنية والتجارية وتتبع عقود الإيجار والتحصيل',
-        'بوابة مخصصة للوسطاء العقاريين مع نظام إدارة العمولات',
-        'أرشفة إلكترونية للوثائق وتنبيهات مواعيد تجديد العقود',
-        'خرائط تفاعلية للوحدات المتاحة والمحجوزة والمباعة',
-        'إصدار سندات القبض وتقارير الدخل والصيانة الدورية',
+        'إدارة العقارات والوحدات السكنية والتجارية والمخططات والصور ومحددات الموقع الجغرافي',
+        'محرك بحث وتصفية متقدم حسب المدينة والحي والنوع والنطاق السعري والغرض (بيع/إيجار)',
+        'بوابة وواجهة مخصصة لكل دور تشغيلي (7 لوحات مخصصة للإدارة والوسطاء والملاك والمستأجرين)',
+        'إدارة طلبات المعاينة الميدانية والحجوزات ومسارات التواصل المباشر مع العملاء',
+        'نظام متابعة طلبات الصيانة وتتبع المقاولين وتحديث حالات الإنجاز',
+        'أرشفة إلكترونية كاملة للوثائق وعقود الإيجار وسجلات الوحدات وسندات القبض',
       ],
       en: [
-        'Commercial & residential unit leasing and automated payment tracking',
-        'Dedicated broker portal with automated commission calculations',
-        'Digital document archive with automated contract renewal alerts',
-        'Interactive geographic map for available and reserved units',
-        'Automated rent receipts, revenue analytics, and maintenance logs',
+        'Commercial and residential unit catalog with multimedia, floorplans, and map coordinates',
+        'Advanced search and filtering by city, district, property type, price range, and intent (buy/rent)',
+        'Dedicated dashboards across 7 operational roles (executive, broker, tenant, owner, maintenance)',
+        'Viewing appointment scheduling and structured lead qualification workflows',
+        'Maintenance ticketing system with contractor dispatch and completion logs',
+        'Digital document archive for lease contracts, title deeds, and payment vouchers',
       ],
     },
     targetIndustries: {
-      ar: ['شركات التطوير العقاري', 'مكاتب إدارة الأملاك والأصول', 'المجمعات السكنية والتجارية'],
-      en: ['Real Estate Developers', 'Property Management Firms', 'Commercial & Residential Complexes'],
+      ar: ['المكاتب والشركات العقارية', 'شركات الوساطة العقارية', 'شركات إدارة الأملاك والمجمعات', 'شركات التطوير العقاري والمستثمرون'],
+      en: ['Real Estate Agencies', 'Commercial Brokerages', 'Property Management Companies', 'Real Estate Developers'],
     },
     metrics: [
-      { label: { ar: 'دورة التحصيل', en: 'Collection cycle' }, value: { ar: 'أتمتة الدفعات والتنبيهات', en: 'Automated instalments & reminders' } },
-      { label: { ar: 'المستندات', en: 'Documents' }, value: { ar: 'أرشفة رقمية مشفّرة', en: 'Encrypted digital archiving' } },
+      { label: { ar: 'تنظيم الصلاحيات', en: 'Role Governance' }, value: { ar: '7 أدوار تشغيلية محددة', en: '7 Distinct operational roles' } },
+      { label: { ar: 'الواجهات واللغات', en: 'Architecture' }, value: { ar: 'عربية وإنجليزية RTL / LTR', en: 'Bilingual RTL / LTR' } },
     ],
     deploymentOptions: {
-      ar: ['استضافة سحابية مدارة بالكامل من نوڤيكسا', 'أو نشر على خوادمك السحابية الخاصة'],
-      en: ['Fully Managed Novixa Cloud Hosting', 'Or Private On-Premise / Cloud Deployment'],
+      ar: [
+        'استضافة سحابية مدارة بالكامل من نوڤيكسا مع نسخ احتياطي ومراقبة مستمرة',
+        'أو ترخيص الشيفرة المصدرية ونشر مخصص على خوادمك السحابية الخاصة (Single-Tenant)',
+      ],
+      en: [
+        'Fully managed Novixa cloud hosting with automated backups and monitoring',
+        'Or proprietary license deployment on your private cloud infrastructure (Single-Tenant)',
+      ],
     },
     customizationOptions: {
-      ar: ['تهيئة الهوية والألوان والشعار', 'ربط بوابات الدفع المحلية والخليجية', 'تخصيص نماذج العقود والسندات'],
-      en: ['Custom Branding & Local Language', 'Regional Payment Gateway Integrations', 'Custom Contract Templates & Receipts'],
+      ar: [
+        'تهيئة العلامة التجارية والشعار والألوان وهوية المنشأة بالكامل',
+        'تخصيص نماذج العقود والاتفاقيات وسندات القبض ومسارات الموافقة',
+        'ربط النطاق الخاص للشركة (Domain Name) وإعداد خوادم البريد الإلكتروني',
+      ],
+      en: [
+        'Custom domain setup, visual branding, logo, and company typography',
+        'Custom lease templates, receipts, and workflow approval paths',
+        'Email routing, notification preferences, and regional localization',
+      ],
     },
     supportIncluded: {
-      ar: ['دعم فني هندسي مستمر', 'نسخ احتياطي يومي مشفر', 'تحديثات أمنية دورية'],
-      en: ['Continuous Engineering SLA', 'Automated Daily Backups', 'Routine Security Upgrades'],
+      ar: [
+        'جلسات تدريب وتأهيل لفريق العمل وموظفي المكتب والوسطاء',
+        'دعم فني هندسي مستمر وتحديثات أمنية دورية',
+        'توثيق تشغيلي وإداري مفصل لكافة وظائف النظام',
+      ],
+      en: [
+        'Staff onboarding and operational training for office personnel and brokers',
+        'Continuous technical SLA support and security updates',
+        'Comprehensive operational runbooks and role documentation',
+      ],
     },
     demoUrl: 'https://aqar-landing-page.novixa.dev/ar',
     demoLabel: { ar: 'معاينة صفحة العرض والمنصة الحية', en: 'Explore Live Demo & Platform' },
     demoLinks: [
       {
-        label: { ar: 'صفحة العرض والتعريف بنظام عقار', en: 'Novixa Aqar Overview & Landing Page' },
+        label: { ar: 'صفحة العرض والتعريف بنظام عقار (Landing Page)', en: 'Novixa Aqar Overview & Landing Page' },
         url: 'https://aqar-landing-page.novixa.dev/ar',
       },
       {
-        label: { ar: 'بوابة عقارات اليمن (ديمو تفاعلي حي)', en: 'Yemen Real Estate Portal (Interactive Demo)' },
+        label: { ar: 'بوابة عقارات اليمن — دار حضرموت العقارية (ديمو تفاعلي)', en: 'Yemen Real Estate Portal — Hadramout Demo' },
         url: 'https://aqar-demo.novixa.dev/',
       },
       {
-        label: { ar: 'رسو العقارية للمشاريع الفاخرة (ديمو حي)', en: 'Ruso Luxury Real Estate (Interactive Demo)' },
+        label: { ar: 'بوابة رسو العقارية للمشاريع الفاخرة (ديمو حي)', en: 'Ruso Luxury Real Estate (Interactive Demo)' },
         url: 'https://aqar-demo2.novixa.dev/',
+      },
+    ],
+    roles: [
+      {
+        title: { ar: 'المالك / المدير العام', en: 'Executive & Owner' },
+        badge: { ar: 'إشراف استراتيجي', en: 'Executive Oversight' },
+        description: {
+          ar: 'نظرة عامة شاملة على المنظومة، تنظيم المسؤوليات والصلاحيات، ومتابعة مؤشرات الإشغال وحجم الطلبات دون الغرق في التفاصيل اليدوية.',
+          en: 'High-level operational overview, portfolio occupancy tracking, role delegation, and executive performance metrics without manual friction.',
+        },
+        capabilities: {
+          ar: ['متابعة إجمالي العقارات المعروضة والمباعة والمؤجرة', 'إدارة وتعيين صلاحيات الفريق ومدراء النظام', 'استعراض تقارير الأداء ومسارات العمل المكتملة'],
+          en: ['Total portfolio visibility across active, leased, and sold units', 'Manage staff permissions and system admins', 'Review executive operational velocity and completed deals'],
+        },
+      },
+      {
+        title: { ar: 'مدير النظام التقني', en: 'System Administrator' },
+        badge: { ar: 'تحكم بالنظام', en: 'System Control' },
+        description: {
+          ar: 'التحكم المركزي في حسابات المستخدمين، إعدادات الحقول العقارية، خيارات النشر، والصفحات التعريفية والقوائم.',
+          en: 'Central governance over user accounts, listing schemas, platform settings, public content, and workflow parameters.',
+        },
+        capabilities: {
+          ar: ['إدارة حسابات الموظفين والوكلاء والمستخدمين', 'تخصيص تصنيفات العقارات والمدن والأحياء', 'إدارة المحتوى العام ونماذج التواصل'],
+          en: ['Manage user credentials and role assignments', 'Configure city/district taxonomy and property categories', 'Maintain public pages and inbound contact forms'],
+        },
+      },
+      {
+        title: { ar: 'موظف المكتب والعمليات', en: 'Office Operations' },
+        badge: { ar: 'إدخال ومتابعة', en: 'Daily Operations' },
+        description: {
+          ar: 'العمود الفقري للعمل اليومي: إدخال بيانات العقارات وتحديثها، أرشفة الوثائق، وجدولة ومتابعة طلبات العملاء.',
+          en: 'The core operational engine: registering listings, updating unit availability, document archiving, and viewing coordination.',
+        },
+        capabilities: {
+          ar: ['إدخال العقارات والوحدات ورفع الصور والمخططات', 'أرشفة عقود الإيجار والوثائق وسندات القبض', 'متابعة وتأكيد طلبات المعاينة الميدانية'],
+          en: ['Register properties with multimedia and floorplans', 'Archive lease contracts, title deeds, and receipts', 'Qualify and schedule on-site client viewing requests'],
+        },
+      },
+      {
+        title: { ar: 'المسوق / الوكيل العقاري', en: 'Agent & Broker' },
+        badge: { ar: 'بوابة المبيعات', en: 'Broker Portal' },
+        description: {
+          ar: 'بوابة مخصصة تتيح للوكيل تصفح العقارات المصرح له بتسويقها، مشاركتها بروابط احترافية، ومتابعة استفساراته وعمولاته.',
+          en: 'Dedicated portal empowering agents to access authorized listings, share branded property links, and track attributed leads and commissions.',
+        },
+        capabilities: {
+          ar: ['الوصول السريع لكتالوج العقارات المتاحة للبيع والإيجار', 'متابعة الاستفسارات الواردة على عروضه الخاصة', 'تتبع حالة الصفقات والعمولات المستحقة'],
+          en: ['Fast access to active buy/rent property inventory', 'Manage inbound inquiries tied to broker listings', 'Track deal progression and commission records'],
+        },
+      },
+      {
+        title: { ar: 'مالك العقار / البائع', en: 'Property Owner / Seller' },
+        badge: { ar: 'بوابة الملاك', en: 'Owner Portal' },
+        description: {
+          ar: 'واجهة خاصة تمكن مالك العقار من متابعة حالة وحداته المعروضة وإشغالها وطلبات المعاينة الواردة عليها بشفافية تامة.',
+          en: 'Dedicated interface allowing property owners to monitor their listed units, occupancy status, and verified purchase or lease inquiries.',
+        },
+        capabilities: {
+          ar: ['الاطلاع على حالة العقارات الخاصة به ومستوى الإشغال', 'استعراض عروض الشراء وطلبات الإيجار المقدمة', 'تلقي إشعارات تحديث العقود والصيانة'],
+          en: ['View private listing statuses and occupancy health', 'Review submitted rental and purchase offers', 'Receive automated contract renewal notifications'],
+        },
+      },
+      {
+        title: { ar: 'المشتري / المستأجر', en: 'Buyer & Tenant' },
+        badge: { ar: 'بوابة الجمهور', en: 'Client Experience' },
+        description: {
+          ar: 'واجهة عامة فائقة السرعة تتيح تصفح العقارات والبحث والفلترة الجغرافية، وحجز مواعيد المعاينة، وتقديم بلاغات الصيانة.',
+          en: 'Sub-second public portal for property discovery, map exploration, filtering, scheduling viewings, and submitting tenant maintenance tickets.',
+        },
+        capabilities: {
+          ar: ['بحث وفلترة دقيقة حسب المدينة والحي والسعر', 'طلب معاينة ميدانية أو تواصل مباشر مع المكتب', 'تقديم ومتابعة طلبات الصيانة للوحدات المؤجرة'],
+          en: ['Precision search and filtering by geography and budget', 'Request verified on-site property viewings', 'Submit and track maintenance requests for active leases'],
+        },
+      },
+      {
+        title: { ar: 'المقاول / فريق الصيانة', en: 'Contractor & Maintenance' },
+        badge: { ar: 'بوابة الصيانة', en: 'Maintenance Team' },
+        description: {
+          ar: 'لوحة مخصصة للفرق الفنية والمقاولين لاستقبال البلاغات المسندة إليهم، وتحديث حالة المعالجة ورفع تقارير الإنجاز.',
+          en: 'Dedicated portal for maintenance dispatch, receiving assigned work tickets, updating resolution stages, and attaching inspection logs.',
+        },
+        capabilities: {
+          ar: ['استعراض طلبات الصيانة المفتوحة والمسندة إليه', 'تحديث مراحل العمل من الاستلام حتى الإنجاز', 'إرفاق فواتير وتقارير الإصلاح الميداني'],
+          en: ['Access assigned open maintenance tickets', 'Update job progress from dispatch to completion', 'Attach repair cost estimates and completion photos'],
+        },
+      },
+    ],
+    pricingTiers: [
+      {
+        name: { ar: 'باقة الانطلاق (Launch)', en: 'Launch Tier' },
+        priceBadge: { ar: 'تبدأ من 500$ USD', en: 'Starting at $500 USD' },
+        tagline: { ar: 'للمكاتب العقارية المستقلة والفرق الناشئة', en: 'For independent agencies & boutique offices' },
+        idealFor: { ar: 'مكتب عقاري يبحث عن حضور رقمي منظم وإدارة مركزية للعقارات', en: 'Boutique offices requiring unified listing catalog & core role access' },
+        features: {
+          ar: [
+            'البوابة العامة لعرض العقارات بهوية المنشأة',
+            'إدارة كاملة للعقارات والوحدات والصور والتفاصيل',
+            'محرك بحث وفلترة جغرافية متقدم',
+            'إدارة المستخدمين والصلاحيات الأساسية',
+            'نماذج استقبال طلبات المعاينة والتواصل',
+            'تهيئة النطاق الخاص والاستضافة السحابية',
+          ],
+          en: [
+            'Branded public property showcase portal',
+            'Complete listing catalog with multimedia & details',
+            'Advanced search & geographic filtering',
+            'User management & fundamental role access',
+            'Direct viewing request & lead capture forms',
+            'Custom domain configuration & cloud deployment',
+          ],
+        },
+      },
+      {
+        name: { ar: 'باقة الأعمال (Business)', en: 'Business Tier' },
+        priceBadge: { ar: 'نحو 900$ USD', en: 'Around $900 USD' },
+        tagline: { ar: 'لشركات الوساطة العقارية والفرق المتنامية', en: 'For growing brokerages & multi-agent teams' },
+        idealFor: { ar: 'شركات الوساطة العقارية التي تحتاج بوابات وكلاء ومسارات متابعة', en: 'Brokerage firms needing dedicated agent portals & lead routing' },
+        isPopular: true,
+        features: {
+          ar: [
+            'كافة ميزات باقة الانطلاق',
+            'بوابات مخصصة للمسوقين والوكلاء العقاريين',
+            'مسارات إدارة وتأهيل طلبات المعاينة والحجوزات',
+            'أرشفة العقود وسندات القبض إلكترونياً',
+            'تخصيص أوسع للحقول العقارية والنماذج',
+            'جلسات تدريب وتأهيل لفريق العمل',
+          ],
+          en: [
+            'Everything in Launch Tier',
+            'Dedicated Broker & Agent Portals',
+            'Viewing schedule coordination & lead assignment',
+            'Digital lease & receipt archiving vault',
+            'Custom property attributes & contact templates',
+            'Team onboarding & staff training sessions',
+          ],
+        },
+      },
+      {
+        name: { ar: 'الباقة الاحترافية (Professional)', en: 'Professional Tier' },
+        priceBadge: { ar: 'نحو 1,500$ USD', en: 'Around $1,500 USD' },
+        tagline: { ar: 'لشركات إدارة الأملاك والمحافظ المتوسطة', en: 'For property management firms & medium portfolios' },
+        idealFor: { ar: 'إدارة المجمعات السكنية والتجارية والمحافظ المؤجرة', en: 'Commercial portfolios, residential towers & lease operations' },
+        features: {
+          ar: [
+            'كافة ميزات باقة الأعمال',
+            'تفعيل لوحات التشغيل الـ 7 لجميع الأدوار',
+            'بوابة الملاك والمستأجرين وبوابة فرق الصيانة',
+            'إدارة تذاكر الصيانة والبلاغات الفنية ومتابعة الإنجاز',
+            'تقارير الإشغال والعائد الاستثماري على العقارات',
+            'دعم فني هندسي مستمر مع نسخ احتياطي دوري',
+          ],
+          en: [
+            'Everything in Business Tier',
+            'Full 7-role operational dashboards activated',
+            'Owner, Tenant, and Contractor maintenance portals',
+            'Maintenance ticketing system & dispatch tracking',
+            'Occupancy analytics & portfolio reporting',
+            'Dedicated engineering SLA & automated backups',
+          ],
+        },
+      },
+      {
+        name: { ar: 'باقة المؤسسات (Enterprise)', en: 'Enterprise Tier' },
+        priceBadge: { ar: 'نحو 2,500$ USD', en: 'Around $2,500 USD' },
+        tagline: { ar: 'لشركات التطوير العقاري الكبرى وإدارة الأصول', en: 'For large real estate developers & asset groups' },
+        idealFor: { ar: 'المطورون العقاريون والمشاريع المتعددة ذات الحجم الكبير', en: 'Large developers, multi-city developments & master planners' },
+        features: {
+          ar: [
+            'كافة ميزات الباقة الاحترافية',
+            'نشر على بنية تحتية سحابية خاصة معزولة بالكامل',
+            'دعم الفروع المتعددة والمشاريع التطويرية المستقلة',
+            'خطة إطلاق وإشراف ميداني وتدريب مكثف',
+            'أولوية الدعم الهندسي المباشر وتحديثات متقدمة',
+            'تخصيص معماري متقدم وفق متطلبات المنشأة',
+          ],
+          en: [
+            'Everything in Professional Tier',
+            'Private isolated cloud infrastructure deployment',
+            'Multi-branch & multi-development master management',
+            'End-to-end go-live supervision & executive training',
+            'Priority direct engineering SLA & roadmap updates',
+            'Bespoke architectural configurations & data migrations',
+          ],
+        },
+      },
+      {
+        name: { ar: 'التطوير المخصص (Custom)', en: 'Custom Engineering' },
+        priceBadge: { ar: '4,000$ فأكثر', en: 'Starting at $4,000+ USD' },
+        tagline: { ar: 'لهندسة منصات عقارية مخصصة وتكاملات خاصة', en: 'For bespoke PropTech architectures & proprietary platforms' },
+        idealFor: { ar: 'المؤسسات ذات المتطلبات البرمجية الفريدة بعد تحليل مكتوب', en: 'Enterprises requiring proprietary codebases and custom integrations' },
+        features: {
+          ar: [
+            'كود مصدري مخصص بالكامل وفق كراسة مواصفات مستقلة',
+            'دراسة وتنفيذ تكاملات الواجهات البرمجية (APIs) المخصصة',
+            'معمارية برمجية مفصلة على مقاس نموذج العمل المعقد',
+            'إشراف استشاري ومعماري مباشر طوال دورة المشروع',
+          ],
+          en: [
+            '100% proprietary bespoke codebase to exact PRD specifications',
+            'Custom API integration engineering and data pipelines',
+            'Architectural blueprint tailored to proprietary business models',
+            'Direct senior software architect leadership throughout lifecycle',
+          ],
+        },
+      },
+    ],
+    saasTiers: [
+      {
+        name: { ar: 'الاشتراك الأساسي (Starter)', en: 'Starter SaaS' },
+        priceBadge: { ar: 'من 100 ر.س / شهرياً', en: 'From 100 SAR / month' },
+        tagline: { ar: 'للمكاتب الناشئة بنظام الاستضافة المدارة', en: 'For new agencies on managed cloud' },
+        idealFor: { ar: 'مكتب عقاري يرغب في البدء باشتراك شهري ميسر', en: 'New agency seeking low upfront commitment' },
+        features: {
+          ar: ['بوابة عقارات سحابية', 'إدارة المستخدمين الأساسية', 'استضافة وتحديثات مدارة'],
+          en: ['Managed cloud property portal', 'Core user management', 'Managed hosting & patches'],
+        },
+      },
+      {
+        name: { ar: 'الاشتراك القياسي (Standard)', en: 'Standard SaaS' },
+        priceBadge: { ar: '250 – 400 ر.س / شهرياً', en: '250 – 400 SAR / month' },
+        tagline: { ar: 'للمكاتب النشطة مع بوابات الوكلاء', en: 'For active offices with broker portals' },
+        idealFor: { ar: 'فرق العمل المتنامية التي تحتاج بوابات وكلاء', en: 'Growing teams needing broker routing' },
+        isPopular: true,
+        features: {
+          ar: ['كافة ميزات الباقة الأساسية', 'بوابات الوكلاء ومتابعة الحجوزات', 'أرشفة العقود وسندات القبض'],
+          en: ['Everything in Starter', 'Broker portals & viewing routing', 'Lease & voucher digital vault'],
+        },
+      },
+      {
+        name: { ar: 'اشتراك الأعمال (Business)', en: 'Business SaaS' },
+        priceBadge: { ar: '500 – 900 ر.س / شهرياً', en: '500 – 900 SAR / month' },
+        tagline: { ar: 'للشركات المتوسطة مع تفعيل كافة الأدوار', en: 'For multi-role operations & portfolios' },
+        idealFor: { ar: 'إدارة الأملاك والمحافظ المؤجرة المتعددة', en: 'Multi-property asset managers' },
+        features: {
+          ar: ['تفعيل الأدوار الـ 7 كاملة', 'إدارة تذاكر الصيانة والبلاغات', 'دعم فني متقدم ونسخ احتياطي يومي'],
+          en: ['All 7 operational roles unlocked', 'Maintenance ticketing & dispatch', 'Advanced support & daily backups'],
+        },
+      },
+    ],
+    transparencyPrinciples: {
+      title: {
+        ar: 'مبادئ الشفافية والحدود الهندسية للمنتج',
+        en: 'Engineering Boundaries & Transparency Commitments',
+      },
+      points: {
+        ar: [
+          'المنظومة أصل تنظيمي وتشغيلي عملي؛ ولا نطلق ادعاءات مضللة بضمان زيادة المبيعات بذاتها، إذ تتوقف النتائج على جودة البيانات العقارية، ونشاط التسويق، والمتابعة البشرية لفريقك.',
+          'لا نروّج لتكاملات حكومية أو بنكية مغلقة مسبقاً (كـ إيجار، أو الفوترة الإلكترونية، أو بوابات الدفع المحلية المقيدة) إلا بعد دراسة المتطلبات وتوثيقها واختبارها في نطاق مشروع مستقل.',
+          'البيانات المعروضة في بيئات الديمو الحية هي بيانات استرشادية وتوضيحية لفحص تدفق الواجهات والأدوار وليست بيانات منشأة تجارية حقيقية.',
+          'يمتلك العميل بياناته العقارية وبيانات مستخدميه بالكامل، مع ضمان تصدير واسترجاع البيانات وفق العقد المبرم دون أي احتكار تقني.',
+        ],
+        en: [
+          'Novixa Aqar is an operational and organizational asset; we make no misleading claims of guaranteed sales spikes, as commercial outcomes rely on listing accuracy, marketing drive, and human team follow-ups.',
+          'We do not advertise pre-packaged closed government or banking integrations (such as Ejari, regional e-invoicing, or specific restricted payment gateways) unless explicitly scoped, tested, and contracted.',
+          'Data presented in our public live demos represents illustrative sandbox entries for UI and operational evaluation, not real commercial tenant disclosures.',
+          'You retain full, uncompromised ownership of your property, lease, and tenant records, with complete data export and retrieval guarantees in your agreement.',
+        ],
+      },
+    },
+    faqs: [
+      {
+        question: {
+          ar: 'هل Novixa Aqar مجرد موقع إعلانات مبوبة؟',
+          en: 'Is Novixa Aqar merely a property listing classifieds website?',
+        },
+        answer: {
+          ar: 'لا؛ نوڤيكسا عقار نظام تشغيلي متكامل يجمع بين البوابة العامة للجمهور و7 لوحات تشغيل حسب الدور (المدير، الوكلاء، الملاك، المستأجرين، الصيانة)، بالإضافة إلى إدارة طلبات المعاينة وأرشفة العقود وسندات القبض.',
+          en: 'No; Novixa Aqar is a complete operational management system that unifies a public-facing portal with 7 role-based dashboards (executives, brokers, owners, tenants, maintenance dispatch), viewing coordination, and lease record vaults.',
+        },
+      },
+      {
+        question: {
+          ar: 'هل يمكن تهيئة النظام بالكامل بهوية ونطاق شركتنا؟',
+          en: 'Can the system be fully branded with our company domain and identity?',
+        },
+        answer: {
+          ar: 'نعم، يشمل العرض ربط النطاق الخاص بشركتك (Domain)، وضبط الشعار، والألوان، ونماذج العقود والتواصل، ليظهر النظام كمنصة ملكية مستقلة باسم شركتك.',
+          en: 'Yes, every tier includes configuring your proprietary domain, company logo, visual palette, and customized document templates to operate as your own independent asset.',
+        },
+      },
+      {
+        question: {
+          ar: 'كيف تتم استضافة النظام وحماية البيانات؟',
+          en: 'How is the platform hosted and how is data protected?',
+        },
+        answer: {
+          ar: 'نوفر خيارين: استضافة سحابية مدارة بالكامل من نوڤيكسا مع نسخ احتياطي يومي ومراقبة مستمرة، أو ترخيص الشيفرة البرمجية ونشرها على خوادمك السحابية الخاصة (Single-Tenant) لعزل تام لبياناتك.',
+          en: 'We provide two models: fully managed Novixa cloud hosting with automated daily backups and monitoring, or licensing the codebase for private single-tenant deployment on your own cloud servers.',
+        },
+      },
+      {
+        question: {
+          ar: 'هل يدعم النظام اللغتين العربية والإنجليزية؟',
+          en: 'Does the platform support both Arabic and English natively?',
+        },
+        answer: {
+          ar: 'نعم، النظام مصمم أصلاً بمعمارية تدعم العربية (RTL-First) والإنجليزية (LTR)، بما يشمل بوابات البحث، لوحات التحكم، ونماذج الطلبات.',
+          en: 'Yes, the system is architected natively with full bilingual support—RTL-first for Arabic and LTR for English across public portals and administrative dashboards.',
+        },
+      },
+      {
+        question: {
+          ar: 'ما هي الخطوات للبدء وتجربة النظام؟',
+          en: 'What are the steps to get started and evaluate the system?',
+        },
+        answer: {
+          ar: 'يمكنك تجربة الروابط الحية المباشرة المتاحة فوراً (صفحة الهبوط وبوابات الديمو)، ثم التواصل معنا لترتيب جولة تعريفية مدتها 15 دقيقة لتحديد النطاق المناسب لشركتك وتقديم عرض سعر تفصيلي.',
+          en: 'You can explore our live demos immediately, then contact our engineering team to schedule a focused 15-minute walkthrough to determine your requirements and receive a formal transparent quote.',
+        },
       },
     ],
     accentColor: '#0D9488',
     iconName: 'Building2',
-  },
-  {
+  },  {
     id: 'restaurant',
     slug: 'restaurant',
     name: { ar: 'Novixa Restaurant', en: 'Novixa Restaurant' },
