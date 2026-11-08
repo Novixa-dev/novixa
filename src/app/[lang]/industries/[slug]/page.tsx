@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const desc = industry.description[isAr ? 'ar' : 'en'];
 
   return constructMetadata({
-    title: `${name} | ${isAr ? 'قطاعات نوڤيكسا' : 'Novixa Industries'}`,
+    title: `${name} — ${isAr ? 'حلول معمارية متخصصة' : 'Industry Vertical Architecture'}`,
     description: desc,
     lang,
     path: `industries/${slug}`,

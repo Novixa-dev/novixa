@@ -53,25 +53,42 @@ export function constructMetadata({
   lang,
   path = '',
   eyebrow,
+  ogType = 'website',
+  publishedTime,
+  noIndex = false,
 }: {
-  title: string;
+  title: string | { absolute: string };
   description: string;
   lang: 'ar' | 'en';
   path?: string;
   /** Short pill label on the generated social card (e.g. a section name). */
   eyebrow?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  noIndex?: boolean;
 }): Metadata {
   const baseUrl = getSiteUrl();
   const cleanPath = path ? (path.startsWith('/') ? path : `/${path}`) : '';
   const canonicalUrl = `${baseUrl}/${lang}${cleanPath}`;
   const alternateAr = `${baseUrl}/ar${cleanPath}`;
   const alternateEn = `${baseUrl}/en${cleanPath}`;
-  const ogImageUrl = buildOgImageUrl({ title, description, lang, eyebrow });
+
+  const rawTitle = typeof title === 'string' ? title : title.absolute;
+  // If the title already carries the brand name (in Latin or Arabic), avoid appending it a second time.
+  const hasBrand = /novixa|نوڤيكسا/i.test(rawTitle);
+  const ogTitle = hasBrand
+    ? rawTitle
+    : lang === 'ar'
+    ? `${rawTitle} | نوڤيكسا`
+    : `${rawTitle} | Novixa`;
+
+  const ogImageUrl = buildOgImageUrl({ title: rawTitle, description, lang, eyebrow });
   const ogImage = {
     url: ogImageUrl,
+    secureUrl: ogImageUrl,
     width: 1200,
     height: 630,
-    alt: title,
+    alt: ogTitle,
     type: 'image/png',
   };
   const handle = twitterHandle();
@@ -129,28 +146,36 @@ export function constructMetadata({
       },
     },
     openGraph: {
-      title: `${title} | Novixa`,
+      title: ogTitle,
       description,
       url: canonicalUrl,
-      siteName: 'Novixa | نوڤيكسا',
+      siteName: lang === 'ar' ? 'نوڤيكسا | هندسة البرمجيات' : 'Novixa | Software Engineering',
       locale: lang === 'ar' ? 'ar_SA' : 'en_US',
       alternateLocale: lang === 'ar' ? ['en_US'] : ['ar_SA'],
-      type: 'website',
+      type: ogType,
       images: [ogImage],
+      ...(publishedTime ? { publishedTime } : {}),
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${title} | Novixa`,
+      title: ogTitle,
       description,
-      images: [ogImageUrl],
+      images: [
+        {
+          url: ogImageUrl,
+          alt: ogTitle,
+          width: 1200,
+          height: 630,
+        },
+      ],
       ...(handle ? { site: handle, creator: handle } : {}),
     },
     robots: {
-      index: true,
-      follow: true,
+      index: !noIndex,
+      follow: !noIndex,
       googleBot: {
-        index: true,
-        follow: true,
+        index: !noIndex,
+        follow: !noIndex,
         'max-video-preview': -1,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -192,13 +217,24 @@ export function generateOrganizationJsonLd() {
       'B2B SaaS Engineering',
       'Automated Data & Workflow Pipelines',
     ],
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'technical advisory and customer support',
-      email: 'hello@novixa.dev',
-      url: `${baseUrl}/ar/contact`,
-      availableLanguage: ['Arabic', 'English'],
-    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'technical advisory and customer support',
+        email: 'hello@novixa.dev',
+        url: `${baseUrl}/ar/contact`,
+        availableLanguage: ['Arabic', 'English'],
+        areaServed: ['YE', 'SA', 'AE', 'QA', 'KW', 'OM', 'BH'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'hello@novixa.dev',
+        url: `${baseUrl}/ar/contact`,
+        availableLanguage: ['Arabic', 'English'],
+        areaServed: ['YE', 'SA', 'AE', 'QA', 'KW', 'OM', 'BH'],
+      },
+    ],
   };
 }
 
@@ -237,6 +273,25 @@ export function generateBreadcrumbJsonLd(items: Array<{ name: string; url: strin
       name: item.name,
       item: item.url.startsWith('http') ? item.url : `${baseUrl}${item.url.startsWith('/') ? item.url : `/${item.url}`}`,
     })),
+  };
+}
+
+export function generateAboutPageJsonLd(lang: 'ar' | 'en') {
+  const baseUrl = getSiteUrl();
+  const isAr = lang === 'ar';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    '@id': `${baseUrl}/${lang}/about`,
+    url: `${baseUrl}/${lang}/about`,
+    inLanguage: lang,
+    name: isAr ? 'عن نوڤيكسا وفلسفة الهندسة' : 'About Novixa & Engineering Philosophy',
+    description: isAr
+      ? 'تعرف على شركة نوڤيكسا لهندسة البرمجيات، فلسفتنا المعمارية، والتزامنا ببناء أنظمة رقمية مستقرة للأعمال في اليمن والخليج.'
+      : 'Learn about Novixa, our engineering philosophy, product leadership, and commitment to high-performance enterprise systems.',
+    mainEntity: {
+      '@id': `${baseUrl}/#organization`,
+    },
   };
 }
 

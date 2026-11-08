@@ -21,9 +21,11 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isAr = lang === 'ar';
 
   return constructMetadata({
-    title: isAr
-      ? 'نوڤيكسا — هندسة البرمجيات، الحلول الجاهزة، والنشر السحابي المدار'
-      : 'Software Engineering, Productized Solutions & Managed Hosting',
+    title: {
+      absolute: isAr
+        ? 'نوڤيكسا — هندسة البرمجيات، الحلول الجاهزة، والنشر السحابي المدار'
+        : 'Novixa — Software Engineering, Productized Solutions & Managed Hosting',
+    },
     description: isAr
       ? 'نبني الأنظمة والمنتجات الرقمية التي تجعل أعمالك تعمل بشكل أفضل. حلول برمجية مخصصة وجاهزة للأعمال في اليمن والخليج مع استضافة سحابية مدارة وصيانة مستمرة.'
       : 'We build the software systems and digital products that help businesses operate better. Custom software, turnkey business solutions, cloud deployment, and managed hosting for Yemen, GCC, and beyond.',

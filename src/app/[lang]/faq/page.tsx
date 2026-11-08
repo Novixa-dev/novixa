@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isAr = lang === 'ar';
 
   return constructMetadata({
-    title: isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions',
+    title: isAr ? 'الأسئلة الشائعة حول التعاقد والتنفيذ' : 'Frequently Asked Questions on Engagements & Delivery',
     description: isAr
       ? 'إجابات مباشرة عن الأسئلة التي نُسأل عنها فعلاً: متى تختار نظاماً مخصصاً ومتى تكتفي بحل جاهز، مدة التنفيذ، ملكية الكود، الاستضافة، والصيانة بعد الإطلاق.'
       : 'Straight answers to what we are actually asked: when to build custom versus buy a ready solution, delivery timelines, code ownership, hosting, and what happens after launch.',

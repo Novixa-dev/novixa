@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const desc = workItem.challenge[isAr ? 'ar' : 'en'];
 
   return constructMetadata({
-    title: `${title} | ${isAr ? 'أعمال نوڤيكسا' : 'Novixa Selected Work'}`,
+    title: `${title} — ${isAr ? 'دراسة معمارية ونموذج هندسي' : 'Architecture Concept & Prototype'}`,
+    eyebrow: workItem.caseStudyTypeLabel[isAr ? 'ar' : 'en'],
     description: desc,
     lang,
     path: `work/${slug}`,

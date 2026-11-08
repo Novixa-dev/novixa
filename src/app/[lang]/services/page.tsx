@@ -1,5 +1,6 @@
 import React from 'react';
-import { constructMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata';
+import { constructMetadata, generateBreadcrumbJsonLd, generateItemListJsonLd } from '@/lib/metadata';
+import { servicesCatalog } from '@/lib/content';
 import { ServicesView } from '@/components/views/ServicesView';
 import { Language } from '@/types';
 
@@ -25,6 +26,14 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
   const lang: Language = paramLang === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
 
+  const itemListJsonLd = generateItemListJsonLd(
+    servicesCatalog.map((s) => ({
+      name: s.title[isAr ? 'ar' : 'en'],
+      url: `/${lang}/services/${s.slug}`,
+    })),
+    isAr ? 'خدمات هندسة البرمجيات' : 'Software Engineering Services'
+  );
+
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: isAr ? 'الرئيسية' : 'Home', url: `/${lang}` },
     { name: isAr ? 'الخدمات الهندسية' : 'Services', url: `/${lang}/services` },
@@ -32,6 +41,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

@@ -45,11 +45,11 @@ export async function generateMetadata({
 
   const locale = isAr ? 'ar' : 'en';
   return constructMetadata({
-    title: `${solution.name[locale]} | ${isAr ? 'الحلول الجاهزة' : 'Ready Solutions'}`,
+    title: `${solution.name[locale]} — ${isAr ? 'حل برمجي جاهز للتشغيل' : 'Turnkey Business Solution'}`,
+    eyebrow: solution.deliveryTimelineBadge[locale],
     description: `${solution.solutionSummary[locale]} ${solution.deliveryTimelineBadge[locale]}`,
     lang,
     path: `solutions/${solution.slug}`,
-    eyebrow: solution.category[locale],
   });
 }
 

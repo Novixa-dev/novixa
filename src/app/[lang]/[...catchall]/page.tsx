@@ -9,7 +9,7 @@ import { notFound } from 'next/navigation';
 // triggers [lang]/not-found.tsx with the site chrome intact.
 export const metadata: Metadata = {
   title: 'Page Not Found',
-  robots: { index: false, follow: true },
+  robots: { index: false, follow: false },
 };
 
 export default function CatchAllNotFound(): never {

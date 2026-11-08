@@ -34,7 +34,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const desc = article.excerpt[isAr ? 'ar' : 'en'];
 
   return constructMetadata({
-    title: `${title} | ${isAr ? 'مختبر المعرفة نوڤيكسا' : 'Novixa Insights Lab'}`,
+    title: `${title} — ${isAr ? 'مختبر المعرفة الهندسية' : 'Engineering Field Notes'}`,
+    ogType: 'article',
+    publishedTime: article.date,
     description: desc,
     lang,
     path: `insights/${slug}`,

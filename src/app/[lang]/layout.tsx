@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -17,6 +18,25 @@ export function generateStaticParams() {
 // /xyz) since [lang] matches any value — a silent soft-404 that would let
 // search engines index unlimited duplicate-content URLs.
 export const dynamicParams = false;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang: paramLang } = await params;
+  const lang: Language = paramLang === 'en' ? 'en' : 'ar';
+  const isAr = lang === 'ar';
+
+  return {
+    title: {
+      template: isAr ? '%s | نوڤيكسا' : '%s | Novixa',
+      default: isAr
+        ? 'نوڤيكسا — هندسة البرمجيات، الحلول الجاهزة، والنشر السحابي المدار'
+        : 'Novixa — Software Engineering, Productized Solutions & Managed Hosting',
+    },
+  };
+}
 
 export default async function LocalizedLayout({
   children,

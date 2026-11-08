@@ -1,5 +1,6 @@
 import React from 'react';
-import { constructMetadata, generateBreadcrumbJsonLd } from '@/lib/metadata';
+import { constructMetadata, generateBreadcrumbJsonLd, generateItemListJsonLd } from '@/lib/metadata';
+import { readySolutionsCatalog } from '@/lib/content';
 import { SolutionsView } from '@/components/views/SolutionsView';
 import { Language } from '@/types';
 
@@ -25,6 +26,14 @@ export default async function SolutionsPage({ params }: { params: Promise<{ lang
   const lang: Language = paramLang === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
 
+  const itemListJsonLd = generateItemListJsonLd(
+    readySolutionsCatalog.map((s) => ({
+      name: s.name[isAr ? 'ar' : 'en'],
+      url: `/${lang}/solutions/${s.slug}`,
+    })),
+    isAr ? 'الحلول البرمجية الجاهزة' : 'Turnkey Business Software Solutions'
+  );
+
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
     { name: isAr ? 'الرئيسية' : 'Home', url: `/${lang}` },
     { name: isAr ? 'الحلول الجاهزة' : 'Solutions', url: `/${lang}/solutions` },
@@ -32,6 +41,10 @@ export default async function SolutionsPage({ params }: { params: Promise<{ lang
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

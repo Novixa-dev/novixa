@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
   return constructMetadata({
     title: isAr
-      ? 'تواصل مع نوڤيكسا | طلب مشروع أو استشارة هندسية'
-      : 'Contact Novixa | Start a Project or Request an Engineering Consultation',
+      ? 'طلب مشروع أو استشارة هندسية'
+      : 'Start a Project or Request an Consultation',
     description: isAr
       ? 'تحدث مباشرة مع مهندسي نوڤيكسا حول نظامك القادم: برمجيات مخصصة، حلول جاهزة، نشر سحابي، أو صيانة مستمرة. نخدم اليمن ودول الخليج بالعربية والإنجليزية.'
       : 'Talk directly to Novixa engineers about your next system: custom software, turnkey solutions, cloud deployment, or ongoing maintenance. Serving Yemen and the GCC in Arabic and English.',

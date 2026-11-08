@@ -9,7 +9,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const isAr = lang === 'ar';
 
   return constructMetadata({
-    title: isAr ? 'ابدأ مشروعك الرقمي | أداة التقييم المعماري' : 'Start Your Project | Architectural Discovery Wizard',
+    title: isAr ? 'أداة التقييم المعماري واستكشاف النطاق' : 'Project Scope & Architectural Discovery Wizard',
     description: isAr
       ? 'حدد أهداف مشروعك البرمجي، المتطلبات الفنية، والجدول الزمني عبر معالج التقييم التفاعلي من نوڤيكسا للحصول على تقدير استشاري بدقيق.'
       : 'Define your scope, technical requirements, and timeline using Novixa Project Discovery Wizard for an immediate advisory assessment.',

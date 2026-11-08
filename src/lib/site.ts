@@ -28,6 +28,7 @@
  */
 
 const FALLBACK_DEV_ORIGIN = 'http://localhost:3000';
+const PRODUCTION_ORIGIN = 'https://novixa.dev';
 
 function normalize(value: string): string {
   const trimmed = value.trim().replace(/\/$/, '');
@@ -54,7 +55,7 @@ export function getSiteUrl(): string {
     if (normalized) return normalized;
   }
 
-  return FALLBACK_DEV_ORIGIN;
+  return process.env.NODE_ENV === 'production' ? PRODUCTION_ORIGIN : FALLBACK_DEV_ORIGIN;
 }
 
 /** Absolute URL for a site-relative path, e.g. `absoluteUrl('/ar/contact')`. */

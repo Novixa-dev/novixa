@@ -41,7 +41,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const desc = product.description[isAr ? 'ar' : 'en'];
 
   return constructMetadata({
-    title: `${name} | ${isAr ? 'منتجات نوڤيكسا' : 'Novixa Products'}`,
+    title: `${name} — ${isAr ? product.tagline.ar : product.tagline.en}`,
+    eyebrow: product.statusLabel[isAr ? 'ar' : 'en'],
     description: desc,
     lang,
     path: `products/${slug}`,

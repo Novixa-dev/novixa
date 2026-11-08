@@ -38,11 +38,11 @@ export async function generateMetadata({
   }
 
   return constructMetadata({
-    title: `${service.title[isAr ? 'ar' : 'en']} | ${isAr ? 'خدمات نوڤيكسا' : 'Novixa Services'}`,
+    title: `${service.title[isAr ? 'ar' : 'en']} — ${isAr ? 'تطوير وهندسة الأنظمة' : 'Software Engineering & Architecture'}`,
+    eyebrow: service.categoryBadge[isAr ? 'ar' : 'en'],
     description: service.description[isAr ? 'ar' : 'en'],
     lang,
     path: `services/${service.slug}`,
-    eyebrow: service.categoryBadge[isAr ? 'ar' : 'en'],
   });
 }
 
