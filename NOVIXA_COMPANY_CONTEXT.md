@@ -639,7 +639,7 @@ only where true.
 
 Current / AI Studio-style deployment:
 
-`https://novixa-cyan.vercel.app/#/ar/home`
+`https://novixa.dev/ar`
 
 Lovable reference:
 

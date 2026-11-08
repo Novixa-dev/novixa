@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   Star,
   Users,
+  ArrowUpRight,
 } from 'lucide-react';
 import { Language } from '@/types';
 
@@ -253,6 +254,22 @@ export default async function SolutionDetailPage({
           </section>
 
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100">
+            {solution.demoUrl && solution.demoUrl.startsWith('http') && (
+              <a
+                href={solution.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-[#38BDF8]/40 hover:border-[#38BDF8] text-[#38BDF8] font-bold text-sm shadow-md shadow-cyan-950/20 transition-all cursor-pointer"
+              >
+                <span>
+                  {solution.demoLabel
+                    ? (isAr ? solution.demoLabel.ar : solution.demoLabel.en)
+                    : (isAr ? 'تجربة الديمو الحي المباشر' : 'Launch Live Demo')}
+                </span>
+                <ArrowUpRight className="w-4 h-4 text-[#38BDF8]" />
+              </a>
+            )}
+
             <Link
               href={`/${lang}/start-project?solution=${solution.slug}`}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-sm shadow-md shadow-[#38BDF8]/20 transition-all cursor-pointer"

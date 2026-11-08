@@ -45,6 +45,8 @@ export interface ReadySolution {
   iconName: string;
   badge: { ar: string; en: string };
   demoAvailable: boolean;
+  demoUrl?: string;
+  demoLabel?: { ar: string; en: string };
 }
 
 export interface Product {
@@ -76,6 +78,8 @@ export interface Product {
   customizationOptions?: { ar: string[]; en: string[] };
   supportIncluded?: { ar: string[]; en: string[] };
   demoUrl?: string;
+  demoLabel?: { ar: string; en: string };
+  demoLinks?: { label: { ar: string; en: string }; url: string }[];
   accentColor: string;
   iconName: string;
 }

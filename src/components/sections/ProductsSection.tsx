@@ -8,6 +8,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  ArrowUpRight,
 } from 'lucide-react';
 import { Reveal, RevealCard, HoverLift } from '@/components/ui/Reveal';
 
@@ -103,15 +104,30 @@ export const ProductsSection = ({ lang }: { lang: Language }) => {
                     )}
 
                     {/* Bottom CTA */}
-                    <div className="pt-2 flex flex-wrap items-center justify-end">
+                    <div className="pt-2 flex flex-wrap items-center justify-end gap-3">
+                      {prod.demoUrl && prod.demoUrl.startsWith('http') && (
+                        <a
+                          href={prod.demoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-950 bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] px-4 py-2.5 rounded-xl transition-all shadow-md shadow-[#38BDF8]/20 cursor-pointer"
+                        >
+                          <span>
+                            {prod.demoLabel
+                              ? t(prod.demoLabel.ar, prod.demoLabel.en)
+                              : t('تجربة العرض الحي', 'Try Live Demo')}
+                          </span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </a>
+                      )}
 
                       <HoverLift scale={1.03}>
                         <Link
                           href={`/${language}/products/${prod.id}`}
-                          className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#38BDF8] bg-slate-900 hover:bg-slate-800 border border-[#38BDF8]/40 hover:border-[#38BDF8] px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-950/20 cursor-pointer"
+                          className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 bg-white hover:bg-slate-50 border border-slate-300 px-4 py-2.5 rounded-xl transition-all shadow-xs cursor-pointer"
                         >
-                          <span className="text-[#38BDF8]">{t('عرض تفاصيل المنتج والعرض التجريبي', 'Product Details & Demo')}</span>
-                          <ArrowIcon className="w-4 h-4 text-[#38BDF8]" />
+                          <span>{t('المواصفات والخيارات', 'Specifications & Options')}</span>
+                          <ArrowIcon className="w-4 h-4 text-cyan-600" />
                         </Link>
                       </HoverLift>
                     </div>

@@ -105,8 +105,8 @@ Review the entire navigable public site, not only the homepage: navigation, foot
 
 ### Novixa Aqar — candidate product references
 
-- Arabic landing-page candidate: `https://aqar-landing-page.vercel.app/ar/`
-- English landing-page candidate: `https://aqar-landing-page.vercel.app/en/`
+- Arabic landing-page candidate: `https://aqar-landing-page.novixa.dev/ar`
+- English landing-page candidate: `https://aqar-landing-page.novixa.dev/en`
 - Alternate URL supplied in earlier project notes; verify whether it is a separate current site, duplicate, or typo: `https://aqar-landingpage.vercel.app/ar`
 - Alternate landing-page prototype: `https://aqarflow-landing-page-builder.ai.studio/`
 - Demo candidates: `https://aqar-demo.novixa.dev/`, `https://aqar-demo2.novixa.dev/`, and `https://aqar-demo.dexal.net/`
@@ -116,9 +116,9 @@ Do not assume all the landing pages or demos are identical. Verify which links r
 
 ### Other product and project references
 
-- Muhajim product-site candidate: `https://muhajim-novixa-saas.vercel.app/`
+- Muhajim product-site candidate: `https://muhajim.novixa.dev/`
 - Muhajim repository candidate: `https://github.com/ak01redwan/muhajim-novixa-saas`
-- Hadhramout Research Center demo candidate: `https://hrc-center-website.vercel.app/en`
+- Hadhramout Research Center demo candidate: `https://hrc.novixa.dev/ar`
 - Hadhramout Center platform/proposal candidate: `https://ak01redwan.github.io/hadramout-center-platform/`
 - Pizza House concept/demo candidate: `https://pizza-house66.ai.studio/`
 

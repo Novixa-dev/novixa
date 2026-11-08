@@ -1273,7 +1273,7 @@ leads = [
         "score_speed": 7,
         "score_value": 7,
         "confidence": "High (Prior Positive Engagement & Demo Available)",
-        "website": "https://hrc-center-website.vercel.app/en",
+        "website": "https://hrc.novixa.dev/ar",
         "map": "المكلا - حضرموت",
         "phone": "عبر القناة المباشرة المسبقة",
         "whatsapp": "القناة المسبقة للعميل",

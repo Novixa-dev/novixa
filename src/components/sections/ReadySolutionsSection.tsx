@@ -22,6 +22,7 @@ import {
   AlertTriangle,
   UserCheck,
   Check,
+  ArrowUpRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Reveal, RevealCard, RevealGroup, RevealItem } from '@/components/ui/Reveal';
@@ -352,6 +353,22 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                {activeSolution.demoUrl && activeSolution.demoUrl.startsWith('http') && (
+                  <a
+                    href={activeSolution.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-xs sm:text-sm font-bold text-slate-950 transition-all cursor-pointer shadow-md shadow-[#38BDF8]/20"
+                  >
+                    <span>
+                      {activeSolution.demoLabel
+                        ? t(activeSolution.demoLabel.ar, activeSolution.demoLabel.en)
+                        : t('تجربة الديمو المباشر', 'Try Live Demo')}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+
                 <Link
                   href={`/${language}/contact`}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-[#38BDF8]/40 hover:border-[#38BDF8] text-xs sm:text-sm font-bold text-[#38BDF8] transition-all cursor-pointer shadow-md shadow-cyan-950/20"

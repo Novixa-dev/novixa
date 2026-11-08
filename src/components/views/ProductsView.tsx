@@ -157,7 +157,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                         rel="noopener noreferrer"
                         className="w-full py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md shadow-[#38BDF8]/20 cursor-pointer"
                       >
-                        <span>{t('تجربة المنصة مباشرة (مجاناً)', 'Try Live App (Free)')}</span>
+                        <span>{prod.demoLabel ? t(prod.demoLabel.ar, prod.demoLabel.en) : t('تجربة المنصة مباشرة', 'Try Live App')}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     ) : (

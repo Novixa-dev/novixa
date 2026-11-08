@@ -52,7 +52,7 @@ md_content = """# محرك الاستحواذ على العملاء — نوڤي
 ## 3. خط أنابيب المبيعات (أ): فرص منتج نوڤيكسا عقار (Novixa Aqar)
 
 > **رابط ديمو المنتج:** [aqar-demo.dexal.net](https://aqar-demo.dexal.net/)  
-> **صفحة الهبوط والتفاصيل:** [aqar-landing-page.vercel.app/ar](https://aqar-landing-page.vercel.app/ar/)
+> **صفحة الهبوط والتفاصيل:** [aqar-landing-page.vercel.app/ar](https://aqar-landing-page.novixa.dev/ar)
 
 ### جدول أولويات عملاء Aqar المرتبين حسب الجدارة:
 
@@ -68,7 +68,7 @@ md_content += """
 
 ## 4. خط أنابيب المبيعات (ب): فرص خدمات نوڤيكسا البرمجية والمواقع المؤسسية
 
-> **المراجع التجريبية المتاحة:** [novixa.dev](https://novixa.dev/) • [hrc-center-website.vercel.app](https://hrc-center-website.vercel.app/en) • [muhajim-novixa-saas.vercel.app](https://muhajim-novixa-saas.vercel.app/)
+> **المراجع التجريبية المتاحة:** [novixa.dev](https://novixa.dev/) • [hrc-center-website.vercel.app](https://hrc.novixa.dev/ar) • [muhajim-novixa-saas.vercel.app](https://muhajim.novixa.dev/)
 
 ### جدول أولويات الفرص العامة المرتبة حسب سرعة الإغلاق:
 

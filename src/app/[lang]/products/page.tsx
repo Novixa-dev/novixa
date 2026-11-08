@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return constructMetadata({
     title: isAr ? 'كتالوج المنتجات والمنصات البرمجية' : 'Digital Software Products & Platforms',
     description: isAr
-      ? 'استكشف منصات نوڤيكسا البرمجية: منصة إدارة العقارات Novixa Aqar، منصة إدارة البطولات الرياضية مهاجم Muhajim، أنظمة نقاط البيع للمطاعم، وأنظمة الحجز والجدولة.'
-      : 'Explore Novixa digital products: Novixa Aqar PropTech engine, Muhajim sports platform, restaurant POS/KDS, booking & scheduling hubs, and operational intelligence.',
+      ? 'استكشف منصات نوڤيكسا البرمجية: منصة إدارة العقارات Novixa Aqar، أداة معالجة وضغط الصور مُحجِّم Muhajim، أنظمة نقاط البيع للمطاعم، وأنظمة الحجز والجدولة.'
+      : 'Explore Novixa digital products: Novixa Aqar PropTech engine, Muhajim in-browser image optimization engine, restaurant POS/KDS, booking & scheduling hubs, and operational intelligence.',
     lang,
     path: 'products',
   });

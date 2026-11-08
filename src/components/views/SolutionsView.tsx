@@ -19,6 +19,7 @@ import {
   CheckCircle2,
   Zap,
   Check,
+  ArrowUpRight,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -132,9 +133,25 @@ export const SolutionsView: React.FC = () => {
                   </div>
                 </div>
 
+                {selectedSolution.demoUrl && selectedSolution.demoUrl.startsWith('http') && (
+                  <a
+                    href={selectedSolution.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md shadow-[#38BDF8]/20 transition-all cursor-pointer"
+                  >
+                    <span>
+                      {selectedSolution.demoLabel
+                        ? t(selectedSolution.demoLabel.ar, selectedSolution.demoLabel.en)
+                        : t('تجربة الديمو المباشر', 'Try Live Demo')}
+                    </span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+
                 <Link
                   href={`/${language}/solutions/${selectedSolution.slug}`}
-                  className="inline-flex items-center justify-center gap-2 bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md shadow-[#38BDF8]/20 transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 hover:text-slate-950 font-semibold text-xs sm:text-sm px-6 py-3.5 rounded-xl transition-all cursor-pointer shadow-xs"
                 >
                   <span>{t('الصفحة الكاملة والباقات', 'Full page & tiers')}</span>
                   <ArrowIcon className="w-4 h-4" />

@@ -11,6 +11,7 @@ import {
   Shield,
   Server,
   Wrench,
+  ArrowUpRight,
 } from 'lucide-react';
 import { Language } from '@/types';
 
@@ -119,8 +120,12 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 rel="noopener noreferrer"
                 className="px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-[#38BDF8]/20 transition-all flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span>{isAr ? 'تجربة المنصة مباشرة (مجاناً)' : 'Try Live App (Free)'}</span>
-                <ArrowIcon className="w-4 h-4" />
+                <span>
+                  {product.demoLabel
+                    ? (isAr ? product.demoLabel.ar : product.demoLabel.en)
+                    : (isAr ? 'تجربة المنصة مباشرة' : 'Try Live App')}
+                </span>
+                <ArrowUpRight className="w-4 h-4" />
               </a>
             ) : (
               <Link
@@ -245,6 +250,60 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 {isAr ? 'تحديثات أمنية دورية، نسخ احتياطي يومي، ودعم فني هندسي مباشر.' : 'Regular security patches, daily backups, and direct engineering support.'}
               </p>
             </div>
+          {/* Live Interactive Demos Section */}
+          {product.demoLinks && product.demoLinks.length > 0 && (
+            <div className="pt-6 border-t border-slate-100 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <h2 className="text-sm font-bold text-slate-900 font-display uppercase tracking-wider">
+                      {isAr ? 'البوابات والديموهات الحية المتاحة للتجربة:' : 'Live Interactive Prototypes & Portals:'}
+                    </h2>
+                  </div>
+                  <p className="text-xs text-slate-600 font-arabic">
+                    {isAr
+                      ? 'يمكنك تجربة الأنظمة الحية مباشرة وفحص تدفق العمليات وتجربة المستخدم الفعلية:'
+                      : 'Explore the live systems directly and test end-to-end workflows in real time:'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {product.demoLinks.map((demo, idx) => {
+                  const hostname = demo.url.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+                  return (
+                    <a
+                      key={idx}
+                      href={demo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group p-4 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-white hover:border-[#38BDF8] hover:shadow-md transition-all flex flex-col justify-between space-y-3 cursor-pointer"
+                    >
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-mono text-cyan-800 font-semibold">
+                            {hostname}
+                          </span>
+                          <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                            {isAr ? 'حي ومتاح' : 'Live'}
+                          </span>
+                        </div>
+                        <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-blue-600 font-arabic transition-colors leading-snug">
+                          {isAr ? demo.label.ar : demo.label.en}
+                        </h3>
+                      </div>
+
+                      <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#0284C7] group-hover:text-[#0369A1]">
+                        <span>{isAr ? 'فتح وتجربة المنظومة' : 'Launch Live Demo'}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           </div>
         </div>
 
