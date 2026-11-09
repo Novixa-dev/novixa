@@ -66,7 +66,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                 <div className="lg:col-span-8 space-y-6">
                   <div className="flex items-center justify-between flex-wrap gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 shadow-sm">
+                      <div className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 flex items-center justify-center text-cyan-700 shadow-sm shrink-0">
                         <IconComp className="w-6 h-6" />
                       </div>
                       <div>
@@ -75,12 +75,30 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                             {prod.name[isRtl ? 'ar' : 'en']}
                           </Link>
                         </h2>
-                        <span className="text-xs text-cyan-700 font-semibold font-arabic">
-                          {prod.category[isRtl ? 'ar' : 'en']}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2 mt-0.5">
+                          <span className="text-xs text-cyan-700 font-semibold font-arabic">
+                            {prod.category[isRtl ? 'ar' : 'en']}
+                          </span>
+                          <span className="text-slate-300">•</span>
+                          <span className="text-[11px] font-mono text-slate-500">
+                            {prod.statusLabel[isRtl ? 'ar' : 'en']}
+                          </span>
+                        </div>
                       </div>
                     </div>
 
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {prod.roles && prod.roles.length > 0 && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold text-blue-700 font-arabic">
+                          {t(`${prod.roles.length} بوابات تشغيلية (RBAC)`, `${prod.roles.length} Role Portals`)}
+                        </span>
+                      )}
+                      {prod.pricingTiers && prod.pricingTiers.length > 0 && (
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700 font-arabic">
+                          {t('حزم تسعير شفافة', 'Transparent Delivery Tiers')}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <p className="text-sm sm:text-base text-slate-600 font-arabic leading-relaxed">
@@ -149,7 +167,41 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                     </div>
                   )}
 
-                  <div className="space-y-2 pt-2">
+                  {/* Multi-Demo Portals List */}
+                  {prod.demoLinks && prod.demoLinks.length > 0 && (
+                    <div className="space-y-2 border-b border-slate-200/80 pb-4">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className="text-[11px] font-bold text-slate-800 font-arabic block">
+                          {t('البوابات والنسخ الحية المتاحة:', 'Live Interactive Portals:')}
+                        </span>
+                      </div>
+                      <div className="space-y-1.5">
+                        {prod.demoLinks.map((demo, dIdx) => {
+                          const hostname = demo.url.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+                          return (
+                            <a
+                              key={dIdx}
+                              href={demo.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-lg bg-white hover:bg-cyan-50/50 border border-slate-200 hover:border-cyan-400 transition-all flex items-center justify-between text-xs text-slate-700 hover:text-cyan-900 shadow-2xs group"
+                            >
+                              <span className="font-arabic font-medium truncate max-w-[180px]">
+                                {isRtl ? demo.label.ar : demo.label.en}
+                              </span>
+                              <div className="flex items-center gap-1 shrink-0 text-cyan-600">
+                                <span className="text-[10px] font-mono text-slate-500 group-hover:text-cyan-700">{hostname}</span>
+                                <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                              </div>
+                            </a>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="space-y-2 pt-1">
                     {prod.demoUrl && prod.demoUrl.startsWith('http') ? (
                       <a
                         href={prod.demoUrl}
