@@ -73,6 +73,67 @@ export const MIGRATIONS: Array<{ id: number; name: string; sql: string }> = [
       CREATE INDEX IF NOT EXISTS lead_activities_lead_id_idx ON lead_activities (lead_id, created_at DESC);
     `,
   },
+  {
+    // The admin's content (catalog, FAQs, articles, case studies, campaigns,
+    // applications, partners) as one JSON document per record: the shapes are
+    // still moving and none of them needs relational queries. The partner
+    // ledger is the exception — money gets real columns, integer cents and
+    // basis points, and a foreign key that stops a partner with history being
+    // deleted. src/lib/content-store/postgres-store.ts
+    id: 3,
+    name: 'create_content_store',
+    sql: `
+      CREATE TABLE content_documents (
+        collection text NOT NULL CHECK (collection IN
+          ('catalog', 'faq', 'insight', 'case_study', 'campaign', 'application', 'partner')),
+        id         text NOT NULL,
+        data       jsonb NOT NULL,
+        created_at timestamptz NOT NULL DEFAULT now(),
+        updated_at timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (collection, id)
+      );
+
+      -- Every seed id ever applied. A seed is inserted only the first time its
+      -- id appears here, so an edited seed is never overwritten and a deleted
+      -- one never comes back.
+      CREATE TABLE content_seeds (
+        collection text NOT NULL,
+        id         text NOT NULL,
+        seeded_at  timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (collection, id)
+      );
+
+      CREATE TABLE partner_commissions (
+        id                 text PRIMARY KEY,
+        partner_id         text NOT NULL,
+        partner_collection text NOT NULL DEFAULT 'partner' CHECK (partner_collection = 'partner'),
+        partner_name       text NOT NULL,
+        lead_id            text,
+        sale_cents         bigint  NOT NULL CHECK (sale_cents > 0),
+        rate_bp            integer NOT NULL CHECK (rate_bp > 0 AND rate_bp <= 10000),
+        commission_cents   bigint  NOT NULL CHECK (commission_cents >= 0),
+        status             text NOT NULL DEFAULT 'pending_review'
+          CHECK (status IN ('pending_review', 'approved', 'paid', 'disputed', 'reversed')),
+        notes              text,
+        recorded_at        timestamptz NOT NULL DEFAULT now(),
+        paid_at            timestamptz,
+        FOREIGN KEY (partner_collection, partner_id)
+          REFERENCES content_documents (collection, id) ON DELETE RESTRICT
+      );
+      CREATE INDEX partner_commissions_partner_idx ON partner_commissions (partner_id, recorded_at DESC);
+
+      CREATE TABLE admin_audit_log (
+        id        bigserial PRIMARY KEY,
+        at        timestamptz NOT NULL DEFAULT now(),
+        actor     text NOT NULL,
+        action    text NOT NULL,
+        entity    text NOT NULL,
+        entity_id text NOT NULL,
+        summary   text
+      );
+      CREATE INDEX admin_audit_log_at_idx ON admin_audit_log (at DESC);
+    `,
+  },
 ];
 
 const LOCK_KEY = 7_041_771; // arbitrary, stable: "novixa migrations"

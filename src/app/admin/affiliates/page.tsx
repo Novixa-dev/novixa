@@ -16,6 +16,8 @@ import { CreatePartnerModal } from '@/components/admin/CreatePartnerModal';
 import { RecordCommissionModal } from '@/components/admin/RecordCommissionModal';
 import { DeleteConfirmModal } from '@/components/admin/DeleteConfirmModal';
 import { deletePartnerAction, updateCommissionStatusAction } from '../actions';
+import { centsToUsd, nextCommissionStatuses, usdToCents } from '@/lib/content-store/money';
+import type { CommissionStatus } from '@/lib/content-store';
 
 export default async function AdminAffiliatesPage({
   searchParams,
@@ -32,15 +34,35 @@ export default async function AdminAffiliatesPage({
   const allPartners = await store.listPartners(query);
   const allCommissions = await store.listCommissions();
 
-  // Metrics
-  const totalSales = allCommissions.reduce((sum, c) => sum + c.saleAmountUsd, 0);
-  const totalCommissionsEarned = allCommissions.reduce((sum, c) => sum + c.commissionAmountUsd, 0);
-  const paidCommissions = allCommissions
-    .filter((c) => c.status === 'paid')
-    .reduce((sum, c) => sum + c.commissionAmountUsd, 0);
-  const pendingCommissions = allCommissions
-    .filter((c) => c.status === 'pending_review' || c.status === 'approved')
-    .reduce((sum, c) => sum + c.commissionAmountUsd, 0);
+  // Metrics, summed in integer cents. Reversed entries stay in the ledger for
+  // the record but are not earnings.
+  const cents = (usd: number) => usdToCents(usd);
+  const live = allCommissions.filter((c) => c.status !== 'reversed');
+  const totalSales = centsToUsd(live.reduce((sum, c) => sum + cents(c.saleAmountUsd), 0));
+  const totalCommissionsEarned = centsToUsd(live.reduce((sum, c) => sum + cents(c.commissionAmountUsd), 0));
+  const paidCommissions = centsToUsd(
+    live.filter((c) => c.status === 'paid').reduce((sum, c) => sum + cents(c.commissionAmountUsd), 0)
+  );
+  const pendingCommissions = centsToUsd(
+    live
+      .filter((c) => c.status === 'pending_review' || c.status === 'approved')
+      .reduce((sum, c) => sum + cents(c.commissionAmountUsd), 0)
+  );
+  const money = (usd: number) => usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const STATUS_LABEL: Record<CommissionStatus, string> = {
+    pending_review: t('قيد المراجعة', 'Pending review'),
+    approved: t('معتمدة', 'Approved'),
+    paid: t('مدفوعة', 'Paid'),
+    disputed: t('متنازع عليها', 'Disputed'),
+    reversed: t('ملغاة', 'Reversed'),
+  };
+  const ACTION_LABEL: Record<CommissionStatus, string> = {
+    pending_review: t('إعادة للمراجعة', 'Back to review'),
+    approved: t('اعتماد', 'Approve'),
+    paid: t('تسجيل السداد', 'Mark paid'),
+    disputed: t('نزاع', 'Dispute'),
+    reversed: t('إلغاء', 'Reverse'),
+  };
 
   return (
     <AdminShell lang={lang} email={session.email} active="affiliates">
@@ -89,10 +111,10 @@ export default async function AdminAffiliatesPage({
               <TrendingUp className="h-4 w-4 text-emerald-400" />
             </div>
             <div className="mt-2 font-display text-2xl font-bold text-emerald-400 font-mono">
-              ${totalSales.toLocaleString()} <span className="text-xs font-normal text-slate-400">USD</span>
+              ${money(totalSales)} <span className="text-xs font-normal text-slate-400">USD</span>
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
-              ${totalCommissionsEarned.toLocaleString()} {t('عمولات مولدة', 'commissions earned')} ({allCommissions.length} {t('صفقة', 'deals')})
+              ${money(totalCommissionsEarned)} {t('عمولات مولدة', 'commissions earned')} ({allCommissions.length} {t('صفقة', 'deals')})
             </div>
           </div>
 
@@ -102,7 +124,7 @@ export default async function AdminAffiliatesPage({
               <Clock className="h-4 w-4 text-amber-400" />
             </div>
             <div className="mt-2 font-display text-2xl font-bold text-amber-400 font-mono">
-              ${pendingCommissions.toLocaleString()} <span className="text-xs font-normal text-slate-400">USD</span>
+              ${money(pendingCommissions)} <span className="text-xs font-normal text-slate-400">USD</span>
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
               {t('بانتظار التحويل المالي', 'Awaiting disbursement')}
@@ -115,7 +137,7 @@ export default async function AdminAffiliatesPage({
               <ShieldCheck className="h-4 w-4 text-blue-400" />
             </div>
             <div className="mt-2 font-display text-2xl font-bold text-white font-mono">
-              ${paidCommissions.toLocaleString()} <span className="text-xs font-normal text-slate-400">USD</span>
+              ${money(paidCommissions)} <span className="text-xs font-normal text-slate-400">USD</span>
             </div>
             <div className="text-[11px] text-slate-400 mt-1">
               {t('تمت تسويتها بنجاح', 'Settled successfully')}
@@ -262,13 +284,13 @@ export default async function AdminAffiliatesPage({
                       )}
                     </td>
                     <td className="py-3 font-mono text-slate-300">
-                      ${comm.saleAmountUsd.toLocaleString()}
+                      ${money(comm.saleAmountUsd)}
                     </td>
                     <td className="py-3 font-mono text-blue-400">
                       {comm.commissionRate}%
                     </td>
                     <td className="py-3 font-mono font-bold text-emerald-400">
-                      ${comm.commissionAmountUsd.toLocaleString()}
+                      ${money(comm.commissionAmountUsd)}
                     </td>
                     <td className="py-3">
                       <span
@@ -286,7 +308,7 @@ export default async function AdminAffiliatesPage({
                         {comm.status === 'approved' && <CheckCircle2 className="h-3 w-3" />}
                         {comm.status === 'pending_review' && <Clock className="h-3 w-3" />}
                         {(comm.status === 'disputed' || comm.status === 'reversed') && <XCircle className="h-3 w-3" />}
-                        <span>{comm.status}</span>
+                        <span>{STATUS_LABEL[comm.status]}</span>
                       </span>
                     </td>
                     <td className="py-3 text-slate-400 font-mono text-[11px]">
@@ -294,30 +316,22 @@ export default async function AdminAffiliatesPage({
                     </td>
                     <td className="py-3 text-end">
                       <div className="inline-flex items-center gap-1.5">
-                        {comm.status !== 'paid' && (
-                          <form action={updateCommissionStatusAction}>
+                        {nextCommissionStatuses(comm.status).map((next) => (
+                          <form key={next} action={updateCommissionStatusAction}>
                             <input type="hidden" name="id" value={comm.id} />
-                            <input type="hidden" name="status" value="paid" />
+                            <input type="hidden" name="status" value={next} />
                             <button
                               type="submit"
-                              className="px-2 py-1 rounded-lg bg-blue-600/20 text-blue-300 border border-blue-500/30 text-[11px] font-medium hover:bg-blue-600 hover:text-white transition-colors"
+                              className={`px-2 py-1 rounded-lg border text-[11px] font-medium transition-colors ${
+                                next === 'reversed' || next === 'disputed'
+                                  ? 'bg-rose-600/10 text-rose-300 border-rose-500/30 hover:bg-rose-600 hover:text-white'
+                                  : 'bg-emerald-600/20 text-emerald-300 border-emerald-500/30 hover:bg-emerald-600 hover:text-white'
+                              }`}
                             >
-                              {t('تسجيل السداد', 'Mark Paid')}
+                              {ACTION_LABEL[next]}
                             </button>
                           </form>
-                        )}
-                        {comm.status === 'pending_review' && (
-                          <form action={updateCommissionStatusAction}>
-                            <input type="hidden" name="id" value={comm.id} />
-                            <input type="hidden" name="status" value="approved" />
-                            <button
-                              type="submit"
-                              className="px-2 py-1 rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-medium hover:bg-emerald-600 hover:text-white transition-colors"
-                            >
-                              {t('اعتماد', 'Approve')}
-                            </button>
-                          </form>
-                        )}
+                        ))}
                       </div>
                     </td>
                   </tr>
