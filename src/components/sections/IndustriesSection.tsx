@@ -167,17 +167,20 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ showHeader
             {/* Right: Industry Metrics Card & CTA */}
             <div className="lg:col-span-4 bg-slate-50/80 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="text-xs font-mono text-slate-500 uppercase tracking-wider font-semibold">
-                  {t('مؤشرات الأداء المحققة للقطاع', 'Achieved Domain Metrics')}
+                <div className="text-xs text-slate-700 tracking-wide font-semibold">
+                  {t('ما نقيسه معك في هذا القطاع', 'What we measure with you in this sector')}
                 </div>
 
                 <div className="space-y-3">
-                  {activeIndustry.sampleStats.map((st, idx) => (
+                  {activeIndustry.measuredBy.map((st, idx) => (
                     <div key={idx} className="p-3 bg-white rounded-xl border border-slate-200/80 shadow-xs">
-                      <div className="text-2xl font-bold font-display text-cyan-600">{st.value}</div>
-                      <div className="text-xs text-slate-600 font-arabic">{t(st.label.ar, st.label.en)}</div>
+                      <div className="text-sm font-bold font-display text-cyan-800">{t(st.label.ar, st.label.en)}</div>
+                      <div className="text-xs text-slate-600 font-arabic leading-relaxed">{t(st.value.ar, st.value.en)}</div>
                     </div>
                   ))}
+                  <p className="text-[11px] text-slate-600 font-arabic leading-relaxed">
+                    {t('نحدد خط الأساس قبل التنفيذ ونقيس بعده — لا ننشر أرقاماً لم نقسها.', 'We set a baseline before delivery and measure after it — we publish no figures we have not measured.')}
+                  </p>
                 </div>
               </div>
 

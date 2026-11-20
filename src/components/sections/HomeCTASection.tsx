@@ -26,8 +26,8 @@ export const HomeCTASection = ({ lang }: { lang: Language }) => {
           {/* Description */}
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-arabic">
             {t(
-              'تحدث مباشرة مع فريقنا الهندسي لمناقشة متطلبات مشروعك، التحديات التشغيلية، واختيار المسار الأمثل بين البناء المخصص أو التهيئة السريعة خلال 5 إلى 14 يوماً فقط.',
-              'Connect directly with our engineering team to discuss your operational challenges, roadmap, and choose between custom engineering or fast turnkey launch in 5–14 days.'
+              'تحدث مباشرة مع فريقنا الهندسي عن متطلبات مشروعك وتحدياته التشغيلية، لنختار معاً بين البناء المخصص أو تهيئة حل جاهز.',
+              'Talk directly with our engineering team about your project and its operational challenges, and choose together between a custom build and configuring a ready solution.'
             )}
           </p>
 

@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       ? 'الحلول البرمجية الجاهزة للتخصيص والسريعة الإطلاق'
       : 'Turnkey Productized Business Software Solutions',
     description: isAr
-      ? 'قواعد برمجية مجربة للمطاعم، الحجوزات، المتاجر، العيادات، المخازن، وإدارة العقارات تطلق خلال 5 إلى 14 يوماً بهويتك الخاصة.'
-      : 'Proven, turnkey business software solutions for restaurants, bookings, clinics, retail, inventory, and real estate deployed in 5–14 days.',
+      ? 'حلول برمجية للمطاعم والحجوزات والعقارات والمخازن والعيادات تُهيّأ بهويتك: بعضها بنسخة تجريبية حية، وبعضها يُبنى عند الطلب.'
+      : 'Business software for restaurants, bookings, real estate, inventory and clinics, configured under your brand — some with a live demo, others built on request.',
     lang,
     path: 'solutions',
   });

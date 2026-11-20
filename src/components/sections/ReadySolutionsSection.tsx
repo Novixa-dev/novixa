@@ -68,12 +68,12 @@ const HUMAN_META_MAP: Record<string, SolutionHumanMeta> = {
       en: 'Reception Coordinator, Doctors & Patients',
     },
     humanFriction: {
-      ar: 'قضاء ساعات طويلة يومياً في محادثات الواتساب لتنسيق موعد، وتخلف ثلث العملاء دون سابق إنذار مما يترك الطبيب بلا عمل.',
-      en: 'Spending half the workday chatting on WhatsApp to coordinate time slots, only for 35% of clients to no-show without notice.',
+      ar: 'قضاء ساعات يومياً في محادثات الواتساب لتنسيق موعد، ثم يتغيب بعض العملاء دون سابق إنذار فيبقى الموعد فارغاً.',
+      en: 'Hours a day spent on WhatsApp coordinating time slots, only for some clients to no-show without notice and leave the slot empty.',
     },
     humanEase: {
-      ar: 'بوابة حجز تفاعلية تتيح للعميل اختيار وقته ودفع العربون، مع تذكير آلي بالواتساب يضمن امتلاء الجدول بالكامل.',
-      en: 'Self-serve booking portal with deposit lock and automatic WhatsApp reminders keeping practitioner calendars 100% full.',
+      ar: 'بوابة حجز يختار فيها العميل وقته، مع خيار عربون وتذكير قبل الموعد يقلّل الغياب.',
+      en: 'A self-serve booking portal with an optional deposit and a reminder before each appointment, to cut no-shows.',
     },
     tagCode: 'SOL-BOOK',
   },
@@ -391,11 +391,11 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
           </AnimatePresence>
         </RevealCard>
 
-        {/* 3. The Novixa Human Onboarding Protocol (How we deliver in 5-14 days) */}
+        {/* 3. The Novixa onboarding protocol (target for a standard setup) */}
         <RevealCard delay={0.06} className="rounded-3xl p-6 sm:p-8 lg:p-10 bg-slate-900 text-white border border-slate-800 relative overflow-hidden space-y-8 text-right rtl:text-right ltr:text-left">
           <div className="space-y-2 max-w-2xl">
             <h3 className="text-xl sm:text-2xl font-bold font-display text-white">
-              {t('كيف نحوّل الحل الجاهز إلى نظام يعمل في منشأتك خلال 5 إلى 14 يوماً؟', 'How we turn a turnkey solution into your live operations within 5–14 days?')}
+              {t('كيف نحوّل الحل الجاهز إلى نظام يعمل في منشأتك؟ (المدة المستهدفة للتهيئة القياسية: 5–14 يوم عمل)', 'How we turn a ready solution into your live operations (target for a standard setup: 5–14 business days)')}
             </h3>
             <p className="text-xs sm:text-sm text-slate-300 font-arabic leading-relaxed">
               {t(
@@ -431,7 +431,7 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
                 title: { ar: 'التدريب البشري الميداني للموظفين', en: 'Frontline Staff Hands-on Training' },
                 desc: {
                   ar: 'جلسات تدريب عملية مباشرة للكاشير وموظف الاستقبال وفريق العمل على أجهزتهم الفعلية لضمان ثقتهم الكاملة.',
-                  en: 'Direct practical workshops for cashiers, receptionists, and supervisors on their actual devices until 100% confidence.',
+                  en: 'Hands-on workshops for cashiers, receptionists and supervisors, on their own devices, until they are confident.',
                 },
               },
               {

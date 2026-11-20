@@ -25,63 +25,63 @@ export const DeploymentHostingSection = ({ lang }: { lang: Language }) => {
   const infrastructurePillars = [
     {
       icon: Server,
-      tagAr: 'عزل الموارد 100%',
-      tagEn: 'VPC Isolation',
+      tagAr: 'بيئات معزولة',
+      tagEn: 'Isolated environments',
       image: '/images/infrastructure/network-rack-mesh.jpg',
       titleAr: 'إعداد وتهيئة الخوادم السحابية المعزولة',
       titleEn: 'Isolated Cloud Server Provisioning',
-      descAr: 'تهيئة خوادم سحابية مخصصة للإنتاج والتطوير مع عزل الموارد لضمان سرعة الاستجابة القصوى دون تأثر بحركة مرور خارجية.',
-      descEn: 'Dedicated production & staging cloud servers with resource isolation for sub-second speeds.',
+      descAr: 'خوادم مستقلة لبيئة الإنتاج وبيئة الاختبار، فلا يؤثر تجريب ميزة جديدة على نظامك الذي يعمل.',
+      descEn: 'Separate production and staging environments, so trying a new feature never touches the system you run on.',
     },
     {
       icon: Lock,
-      tagAr: 'تشفير TLS 1.3 صارم',
-      tagEn: 'Strict TLS 1.3',
+      tagAr: 'HTTPS إلزامي',
+      tagEn: 'HTTPS only',
       image: '/images/infrastructure/security-telemetry-screen.jpg',
       titleAr: 'تهيئة النطاقات وشهادات التشفير SSL',
       titleEn: 'Domain, DNS & Strict TLS Setup',
-      descAr: 'ربط النطاقات الرسمية وتفعيل شهادات الأمان والتشفير (TLS 1.3) مع حماية الـ DNS من التهديدات وهجمات حجب الخدمة.',
-      descEn: 'Custom domain routing, enterprise DNS configuration, and automated TLS 1.3 encryption.',
+      descAr: 'ربط نطاقك وتفعيل شهادات التشفير وسياسة HSTS، مع إدارة سجلات الـ DNS عبر شبكة توزيع محتوى.',
+      descEn: 'Your domain connected, TLS certificates and an HSTS policy enabled, with DNS managed through a content delivery network.',
     },
     {
       icon: Database,
-      tagAr: 'توافرية عالية HA',
-      tagEn: 'High-Availability DB',
+      tagAr: 'PostgreSQL',
+      tagEn: 'PostgreSQL',
       image: '/images/infrastructure/server-blade-hotswap.jpg',
-      titleAr: 'تهيئة وتأمين قواعد البيانات الموزعة',
-      titleEn: 'High-Availability Database Clusters',
-      descAr: 'إعداد قواعد بيانات سحابية متقدمة (PostgreSQL / Redis) مع عزل أمني على مستوى الصفوف وتجميع الاتصالات السريع.',
-      descEn: 'High-availability database setups with Row-Level Security, connection pooling, and low latency.',
+      titleAr: 'تهيئة وتأمين قواعد البيانات',
+      titleEn: 'Database setup and hardening',
+      descAr: 'قاعدة بيانات PostgreSQL بصلاحيات محدودة وترحيلات مُتحكَّم بها، والتوافرية العالية حين يتطلبها حجم المشروع.',
+      descEn: 'PostgreSQL with least-privilege access and controlled migrations, with high availability where the project’s size calls for it.',
     },
     {
       icon: HardDrive,
-      tagAr: 'حماية من فقدان البيانات',
-      tagEn: 'Zero-Data-Loss',
+      tagAr: 'نسخ واستعادة',
+      tagEn: 'Backup & restore',
       image: '/images/infrastructure/datacenter-glowing-rack.jpg',
-      titleAr: 'النسخ الاحتياطي التلقائي اليومي المشفر',
-      titleEn: 'Daily Automated Off-Site Snapshots',
-      descAr: 'جدولة نسخ احتياطي مشفر يومياً خارج الموقع مع إمكانية استعادة البيانات بضغطة زر عند الطوارئ لمنع فقدان السجلات.',
-      descEn: 'Automated encrypted daily snapshots stored off-site with instant one-click disaster recovery.',
+      titleAr: 'النسخ الاحتياطي التلقائي',
+      titleEn: 'Automated backups',
+      descAr: 'نسخ احتياطي مجدول وقبل كل إصدار، مع إجراء استعادة موثّق. موقع النسخ وتكرارها يُتفق عليهما في عقد الاستضافة.',
+      descEn: 'Scheduled backups and one before every release, with a documented restore procedure. Where copies are kept, and how often, is set in the hosting agreement.',
     },
     {
       icon: Activity,
-      tagAr: 'مراقبة حية 24/7',
-      tagEn: '24/7 Telemetry',
+      tagAr: 'مراقبة الجاهزية',
+      tagEn: 'Uptime checks',
       image: '/images/infrastructure/datacenter-blue-room.jpg',
-      titleAr: 'المراقبة الاستباقية للجاهزية (Telemetry 24/7)',
-      titleEn: 'Proactive Telemetry & Health Tracking',
-      descAr: 'مراقبة حية مستمرة لضغط الخوادم وسرعة الاستجابة مع إشعارات فورية عبر القنوات الهندسية قبل أن يتأثر أي مستخدم.',
-      descEn: '24/7 uptime & latency tracking with real-time alerting before issues impact users.',
+      titleAr: 'مراقبة الجاهزية والتنبيهات',
+      titleEn: 'Health checks & alerting',
+      descAr: 'فحوص آلية لصحة النظام بعد كل إصدار وعلى فترات منتظمة، مع تنبيه عند الفشل. نطاق المراقبة وأوقات الاستجابة تحددها اتفاقية الخدمة.',
+      descEn: 'Automated health checks after every release and at regular intervals, with an alert on failure. Monitoring scope and response times are set in the service agreement.',
     },
     {
       icon: ShieldCheck,
       tagAr: 'تحصين وجدار حماية',
-      tagEn: 'DDoS Shield & WAF',
+      tagEn: 'Firewall & CDN',
       image: '/images/infrastructure/server-chassis-blue.jpg',
       titleAr: 'التحصين الأمني وجدران الحماية المتقدمة',
       titleEn: 'Security Hardening & Web Firewalls',
-      descAr: 'إغلاق المنافذ غير المستخدمة، حماية الخوادم من هجمات DDoS، والتوافق الصارم مع معايير سيادة وخصوصية البيانات.',
-      descEn: 'Strict firewall rules, DDoS mitigation, and regional GCC data sovereignty compliance.',
+      descAr: 'إغلاق المنافذ غير المستخدمة، وترويسات أمان صارمة، وتمرير الحركة عبر شبكة توزيع محتوى توفر حماية من هجمات حجب الخدمة.',
+      descEn: 'Unused ports closed, strict security headers, and traffic routed through a content delivery network that absorbs denial-of-service attacks.',
     },
   ];
 
@@ -130,40 +130,23 @@ export const DeploymentHostingSection = ({ lang }: { lang: Language }) => {
           </div>
         </RevealCard>
 
-        {/* Live Cloud Infrastructure Telemetry Bar (High-Contrast Tech Slate) */}
+        {/* How Novixa's own pipeline runs — each item is true of this site's deploy */}
         <Reveal direction="up" delay={0.06}>
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl grid grid-cols-2 md:grid-cols-4 gap-4 text-center font-mono">
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="flex items-center justify-center gap-1.5 text-slate-400 text-xs mb-1">
-                <Globe className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Cloud Edge</span>
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            {[
+              { icon: Lock, color: 'text-cyan-400', label: t('الاتصال', 'Connections'), value: t('HTTPS + HSTS', 'HTTPS + HSTS') },
+              { icon: HardDrive, color: 'text-teal-400', label: t('النسخ الاحتياطي', 'Backups'), value: t('ليلياً وقبل كل إصدار', 'Nightly and before each release') },
+              { icon: Globe, color: 'text-cyan-400', label: t('النشر', 'Releases'), value: t('آلي بعد اجتياز الاختبارات', 'Automated, after tests pass') },
+              { icon: Activity, color: 'text-emerald-400', label: t('فحص الصحة', 'Health check'), value: t('بعد كل إصدار', 'After every release') },
+            ].map(({ icon: ItemIcon, color, label, value }) => (
+              <div key={label} className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                <div className="flex items-center justify-center gap-1.5 text-slate-400 text-xs mb-1">
+                  <ItemIcon className={`w-3.5 h-3.5 ${color}`} />
+                  <span>{label}</span>
+                </div>
+                <div className="text-sm font-bold text-white">{value}</div>
               </div>
-              <div className="text-sm font-bold text-white">Yemen & GCC Region</div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="flex items-center justify-center gap-1.5 text-slate-400 text-xs mb-1">
-                <Activity className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Monitoring</span>
-              </div>
-              <div className="text-sm font-bold text-emerald-400">Continuous 24/7</div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="flex items-center justify-center gap-1.5 text-slate-400 text-xs mb-1">
-                <Lock className="w-3.5 h-3.5 text-cyan-400" />
-                <span>Encryption</span>
-              </div>
-              <div className="text-sm font-bold text-white">TLS 1.3 Strict</div>
-            </div>
-
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
-              <div className="flex items-center justify-center gap-1.5 text-slate-400 text-xs mb-1">
-                <HardDrive className="w-3.5 h-3.5 text-teal-400" />
-                <span>Backups</span>
-              </div>
-              <div className="text-sm font-bold text-teal-300">Daily Encrypted</div>
-            </div>
+            ))}
           </div>
         </Reveal>
 

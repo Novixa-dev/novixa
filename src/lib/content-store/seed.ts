@@ -7,6 +7,7 @@ import {
   INSIGHTS,
 } from '@/content/data';
 import { FAQ_ITEMS } from '@/content/faq';
+import { PRODUCT_STATUS_META } from '@/lib/product-status';
 import type { CampaignItem, CaseStudyItem, CatalogItem, FaqItem, InsightItem } from './types';
 
 /**
@@ -85,7 +86,7 @@ export function buildContentSeed(now: string = new Date().toISOString()): Conten
       slug: p.slug,
       title: p.name,
       description: p.tagline,
-      categoryBadge: p.statusLabel,
+      categoryBadge: PRODUCT_STATUS_META[p.status].badge,
       tags: [p.category.ar],
       features: p.features?.ar || [],
       publicRoute: `/products/${p.slug}`,

@@ -92,9 +92,9 @@ const HUMAN_PERSPECTIVES: Record<string, HumanPerspectiveData> = {
     engineeringPhilosophyAr: 'الرعاية تبدأ بالوضوح والاطمئنان والخصوصية المشفرة',
     engineeringPhilosophyEn: 'Care begins with clarity, empathy, and encrypted privacy',
     humanFrictionAr:
-      'مريض قلق ينتظر في ردهة العيادة دون وضوح، وموظفة استقبال تتلقى مئات الاتصالات اليدوية يوميًا لتأكيد الحضور، مع نسبة إلغاء مفاجئ تصل إلى 35% وتشتت السجلات الطبية الورقية بين ثلاثة فروع مختلفة.',
+      'مريض قلق ينتظر في ردهة العيادة دون وضوح، وموظفة استقبال تتلقى مئات الاتصالات اليدوية يوميًا لتأكيد الحضور، ومواعيد تُلغى فجأة، وسجلات طبية ورقية متفرقة بين ثلاثة فروع.',
     humanFrictionEn:
-      'Anxious patients waiting in crowded lobbies while receptionists endure hundreds of repetitive reminder phone calls daily, facing a 35% no-show rate and fragmented paper charts.',
+      'Anxious patients waiting in crowded lobbies while receptionists endure hundreds of repetitive reminder phone calls daily, facing frequent no-shows and fragmented paper charts.',
     humanResolutionAr:
       'نظام حجز فائق السرعة عبر الواتساب والجوال مع دفع عربون جدية، وتذكير لطيف تلقائي بالموعد والفرع قبل 24 ساعة، مع سجل طبي سحابي مشفر يظهر أمام الطبيب بمجرد دخول المريض في أي فرع لتوفير وقت الاستماع والتشخيص.',
     humanResolutionEn:
@@ -221,7 +221,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       isActive ? 'text-cyan-300' : 'text-cyan-700'
                     }`}>
                       <Zap className="w-3 h-3" />
-                      <span>{t(cs.metrics[0]?.value + ' ' + cs.metrics[0]?.label[isRtl ? 'ar' : 'en'], cs.metrics[0]?.value + ' ' + cs.metrics[0]?.label.en)}</span>
+                      <span>{t('سيناريو توضيحي', 'Illustrative scenario')}</span>
                     </span>
                     {isActive && (
                       <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
@@ -405,7 +405,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                 <div className="lg:col-span-5 space-y-4">
                   <div className="text-xs font-mono text-slate-900 font-bold uppercase tracking-wider flex items-center gap-2">
                     <Cpu className="w-4 h-4 text-cyan-600" />
-                    <span>{t('الأثر المقاس على العمليات والعملاء:', 'Operational Impact Metrics:')}</span>
+                    <span>{t('أرقام محاكاة للسيناريو — ليست نتائج عميل:', 'Simulated scenario figures — not client results:')}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     {activeCase.metrics.map((m, mIdx) => (

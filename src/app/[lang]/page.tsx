@@ -75,7 +75,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <ServicesSummarySection />
       </div>
 
-      {/* 5. Ready Solutions: 8 Reusable Turnkey Business Software Foundations (5–14 Days) */}
+      {/* 5. Ready Solutions — each card states whether it has a live demo or is built on request */}
       <div className="defer-offscreen">
         <ReadySolutionsSection lang={lang} />
       </div>

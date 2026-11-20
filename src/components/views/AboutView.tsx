@@ -48,8 +48,8 @@ export const AboutView = ({ lang }: { lang: Language }) => {
   const growthStages = [
     { number: '01', titleAr: 'حلول العملاء (Client Solutions)', titleEn: 'Client Solutions', descAr: 'فهم عميق للاحتياجات وحل المشكلات التشغيلية المعقدة بأكواد نظيفة.', descEn: 'Solving real-world business bottlenecks with bespoke architectures.' },
     { number: '02', titleAr: 'بناء القدرات القابلة لإعادة الاستخدام', titleEn: 'Reusable Capabilities', descAr: 'استخلاص محركات برمجية معيارية للفوترة والحجوزات والمخزون.', descEn: 'Extracting modular engines for billing, inventory, and scheduling.' },
-    { number: '03', titleAr: 'الحلول البرمجية الجاهزة للتخصيص', titleEn: 'Productized Solutions', descAr: 'توفير قواعد برمجية سريعة الإطلاق (5-14 يوماً) توفر تكلفة التطوير.', descEn: 'Turnkey foundations deployed in 5–14 days saving time & capital.' },
-    { number: '04', titleAr: 'المنتجات والمنصات الملكية', titleEn: 'Proprietary Products', descAr: 'بناء منتجات سحابية مستقلة مثل Novixa Aqar وNovixa Pulse.', descEn: 'Engineering independent SaaS engines with high domain value.' },
+    { number: '03', titleAr: 'الحلول البرمجية الجاهزة للتخصيص', titleEn: 'Productized Solutions', descAr: 'أساس برمجي جاهز نهيّئه لنشاطك، فيكلّف أقل وينطلق أسرع من البناء من الصفر.', descEn: 'Ready foundations configured for your business — cheaper and faster than building from scratch.' },
+    { number: '04', titleAr: 'المنتجات والمنصات الملكية', titleEn: 'Proprietary Products', descAr: 'منتجات نطوّرها ونملكها مثل نوڤيكسا عقار ومُحجِّم.', descEn: 'Products we build and own, such as Novixa Aqar and Muhajim.' },
     { number: '05', titleAr: 'منصات SaaS السحابية متعددة المشتركين', titleEn: 'Scalable Cloud SaaS', descAr: 'التوسع بنماذج الاشتراكات الشهرية والبنية التحتية العالمية.', descEn: 'Scaling multi-tenant architectures across recurring revenue models.' },
     { number: '06', titleAr: 'التوسع الإقليمي والعالمي (GCC & Global)', titleEn: 'GCC & Global Reach', descAr: 'خدمة أسواق اليمن والسعودية والخليج والتوسع عالمياً.', descEn: 'Serving Yemen, Saudi Arabia, GCC, and global Arab enterprises.' },
   ];

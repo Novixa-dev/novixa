@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { Reveal, RevealCard, HoverLift } from '@/components/ui/Reveal';
+import { statusMeta } from '@/lib/product-status';
 
 export const ProductsSection = ({ lang }: { lang: Language }) => {
   const { language, isRtl, t } = createTranslator(lang);
@@ -59,8 +60,11 @@ export const ProductsSection = ({ lang }: { lang: Language }) => {
                   <div className={`lg:col-span-6 xl:col-span-5 space-y-6 ${isEven ? 'lg:order-1' : 'lg:order-2'}`}>
                     
 
-                    {/* Product Name & Title */}
+                    {/* Status, name & title */}
                     <div className="space-y-2">
+                      <span className={`inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full border ${statusMeta(prod).lightBadgeClass}`}>
+                        {statusMeta(prod).badge[isRtl ? 'ar' : 'en']}
+                      </span>
                       <span className="text-2xl sm:text-3xl font-extrabold font-display text-slate-900 block tracking-tight">
                         {prod.name[isRtl ? 'ar' : 'en']}
                       </span>
@@ -95,7 +99,7 @@ export const ProductsSection = ({ lang }: { lang: Language }) => {
                             <div className="text-base sm:text-lg font-bold font-display text-cyan-700">
                               {m.value[isRtl ? 'ar' : 'en']}
                             </div>
-                            <div className="text-[11px] text-slate-500 font-arabic mt-0.5 font-medium">
+                            <div className="text-[11px] text-slate-600 font-arabic mt-0.5 font-medium">
                               {m.label[isRtl ? 'ar' : 'en']}
                             </div>
                           </div>

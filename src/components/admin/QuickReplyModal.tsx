@@ -108,7 +108,7 @@ Novixa Engineering`,
 
 شكراً لاهتمامكم بحلول نوڤيكسا البرمجية الجاهزة.
 
-الأنظمة الجاهزة لدينا (نقاط البيع والمطاعم، المحركات الحجز، إدارة العقارات، والمخازن) مصممة لتطلق خلال 5 إلى 14 يوماً مع ملكية كاملة للكود والبيانات واستضافة سحابية مدارة.
+لدينا أنظمة جاهزة للتهيئة (المطاعم، الحجوزات، العقارات)، تنطلق عادةً خلال أيام إلى أسابيع حسب النطاق، مع ملكية واضحة للبيانات واستضافة مُدارة.
 
 يسعدنا ترتيب عرض توضيحي مباشر (Live Demo) لتجربة لوحة التشغيل وتخصيص النظام حسب هويتكم التشغيلية.
 
@@ -120,7 +120,7 @@ Novixa Engineering`,
 
 Thank you for your interest in Novixa's ready business platforms.
 
-Our ready-to-deploy platforms (Restaurant POS/KDS, booking engines, property and inventory suites) are built for rapid deployment within 5–14 days, offering 100% code ownership and managed infrastructure.
+Our ready-to-configure platforms (restaurants, bookings, real estate) typically go live in days to weeks depending on scope, with clear data ownership and managed hosting.
 
 We would be pleased to walk you through a live demonstration of the operations console and review your branding requirements.
 

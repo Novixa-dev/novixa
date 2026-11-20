@@ -16,6 +16,7 @@ import {
   ArrowRight,
   ArrowUpRight,
 } from 'lucide-react';
+import { statusMeta } from '@/lib/product-status';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Activity,
@@ -80,8 +81,8 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                             {prod.category[isRtl ? 'ar' : 'en']}
                           </span>
                           <span className="text-slate-300">•</span>
-                          <span className="text-[11px] font-mono text-slate-500">
-                            {prod.statusLabel[isRtl ? 'ar' : 'en']}
+                          <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full border ${statusMeta(prod).lightBadgeClass}`}>
+                            {statusMeta(prod).badge[isRtl ? 'ar' : 'en']}
                           </span>
                         </div>
                       </div>

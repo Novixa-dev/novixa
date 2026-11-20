@@ -152,7 +152,7 @@ export default async function AdminFaqPage({
                   ID: {faq.id}
                 </span>
                 <span>
-                  {t('المقابل الإنجليزي متوفر ومطابق بنسبة 100%', 'Bilingual Arabic & English verified')}
+                  {t('المقابل الإنجليزي متوفر ومطابق', 'Arabic and English versions present')}
                 </span>
               </div>
             </div>

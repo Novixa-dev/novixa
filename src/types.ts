@@ -1,6 +1,17 @@
 export type Language = 'ar' | 'en';
 
-export type ProductStatus = 'LIVE' | 'DEMO' | 'IN DEVELOPMENT' | 'PLANNED' | 'Available' | 'Early Access' | 'Coming Soon';
+/**
+ * Canonical readiness of a product. The public label, badge colour and CTA
+ * wording are all derived from this one value (`src/lib/product-status.ts`),
+ * so a card, a detail page and the footer can never disagree again — the
+ * footer once called Pulse "LIVE" while its own card said "Concept".
+ *
+ * - `AVAILABLE`   — orderable today, with a public working demo.
+ * - `FREE`        — a public tool anyone can use now, at no cost.
+ * - `GUIDED_DEMO` — orderable, but shown in a guided session, not a public demo.
+ * - `CONCEPT`     — in discovery; no working build is offered.
+ */
+export type ProductStatus = 'AVAILABLE' | 'FREE' | 'GUIDED_DEMO' | 'CONCEPT';
 
 export interface PackageTier {
   id: string;
@@ -78,8 +89,17 @@ export interface Product {
   title: { ar: string; en: string };
   description: { ar: string; en: string };
   status: ProductStatus;
-  statusLabel: { ar: string; en: string };
   category: { ar: string; en: string };
+  /** Closing call-to-action, written for this product's buyer. */
+  cta: {
+    heading: { ar: string; en: string };
+    body: { ar: string; en: string };
+  };
+  /** Heading for the role matrix, when the product has one. */
+  rolesHeading?: {
+    title: { ar: string; en: string };
+    intro: { ar: string; en: string };
+  };
   targetAudience?: { ar: string; en: string };
   problemSolved?: { ar: string; en: string };
   businessValue?: { ar: string; en: string };
@@ -134,7 +154,13 @@ export interface Industry {
   solutions: { ar: string[]; en: string[] };
   productModules: { ar: string[]; en: string[] };
   iconName: string;
-  sampleStats: { label: { ar: string; en: string }; value: string }[];
+  /**
+   * What an engagement in this sector is measured by — the metric and how it
+   * is taken. Deliberately not a result: Novixa publishes no measured client
+   * outcomes, and this card once read "achieved domain metrics" over invented
+   * percentages.
+   */
+  measuredBy: { label: { ar: string; en: string }; value: { ar: string; en: string } }[];
 }
 
 export interface CaseStudy {

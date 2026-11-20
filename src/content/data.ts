@@ -122,12 +122,12 @@ export const SERVICES: ServiceItem[] = [
       ],
     },
     deliverables: {
-      ar: ['نظام مكتمل ومخصص بهوية شركتك', 'تدريب الفريق على التشغيل', 'إطلاق سريع خلال 5-14 يوماً', 'استضافة سحابية مدارة'],
-      en: ['Branded & Localized Turnkey System', 'Staff Onboarding & Workflow Training', 'Fast Deployment within 5–14 Days', 'Managed Production Cloud Hosting'],
+      ar: ['نظام مكتمل ومخصص بهوية شركتك', 'تدريب الفريق على التشغيل', 'إطلاق خلال أيام إلى أسابيع حسب النطاق', 'استضافة سحابية مدارة'],
+      en: ['Branded & Localized Turnkey System', 'Staff Onboarding & Workflow Training', 'Launch in days to weeks, depending on scope', 'Managed Production Cloud Hosting'],
     },
     businessValue: {
-      ar: 'سرعة نزول للسوق وتوفير أكثر من 60% من تكاليف التطوير التقليدي.',
-      en: 'Fast time-to-market saving over 60% of traditional custom development costs.',
+      ar: 'إطلاق أسرع وتكلفة أقل من البناء من الصفر، لأن الأساس مبني ومختبر مسبقاً ونهيّئه لنشاطك.',
+      en: 'Faster launch and lower cost than building from scratch, because the foundation already exists and is configured for your business.',
     },
     iconName: 'LayoutGrid',
     category: 'engineering',
@@ -210,11 +210,11 @@ export const SERVICES: ServiceItem[] = [
       ],
     },
     deliverables: {
-      ar: ['تقرير تدقيق فني شامل', 'بيئة حديثة أسرع بمرات', 'بيانات مرحلة ومحققة بالكامل', 'توثيق محدث للنظام'],
-      en: ['Technical Audit & Optimization Report', 'Sub-second Modern Stack', 'Validated Migrated Database', 'Up-to-date System Specs'],
+      ar: ['تقرير تدقيق فني شامل', 'بيئة حديثة قابلة للصيانة', 'بيانات مرحلة ومحققة بالكامل', 'توثيق محدث للنظام'],
+      en: ['Technical Audit & Optimization Report', 'Maintainable modern stack', 'Validated Migrated Database', 'Up-to-date System Specs'],
     },
     businessValue: {
-      ar: 'إطالة عمر استثماراتك التقنية وخفض تكاليف الصيانة بنسبة تصل إلى 50%.',
+      ar: 'إطالة عمر استثماراتك التقنية وخفض عبء الصيانة على المدى الطويل.',
       en: 'Extending software lifespan while drastically slashing maintenance overhead.',
     },
     iconName: 'RefreshCw',
@@ -254,7 +254,7 @@ export const SERVICES: ServiceItem[] = [
         'Encrypted Object Storage & Media Pipelines (S3-Compatible)',
         'Transactional SMTP & Business Mail Setup',
         'Automated Off-site Daily Encrypted Backups',
-        'Security Hardening, Firewalls & 24/7 Uptime Monitoring',
+        'Security hardening, firewalls and automated uptime checks',
       ],
     },
     deliverables: {
@@ -285,17 +285,17 @@ export const SERVICES: ServiceItem[] = [
     scopeTitle: { ar: 'مميزات الاستضافة المدارة:', en: 'Hosting Features:' },
     capabilities: {
       ar: [
-        'خوادم سحابية مخصصة وعزل كامل للموارد (Dedicated Resources)',
-        'مراقبة حية لجاهزية النظام على مدار الساعة (Uptime & Health Monitoring)',
-        'نسخ احتياطي يومي مشفر خارج الموقع (Daily Offsite Backups)',
+        'بيئة مستقلة لكل عميل (Dedicated Environment)',
+        'مراقبة آلية لجاهزية النظام وتنبيه عند الفشل (Uptime & Health Monitoring)',
+        'نسخ احتياطي مجدول مع إجراء استعادة موثّق (Scheduled Backups)',
         'تحديثات أمنية دورية لنظام التشغيل وحزم البرامج (Security Patching)',
         'دعم فني هندسي مباشر لحل المشكلات التقنية (Direct Technical Support)',
         'تهيئة آمنة ممتثلة لسياسات الخصوصية والبيانات (Secure Configuration)',
       ],
       en: [
-        'Dedicated Cloud Resources with Zero Cross-Contamination',
+        'Dedicated environment per client',
         'Proactive Uptime & Application Health Telemetry',
-        'Automated Daily Off-Site Encrypted Backups',
+        'Automated scheduled backups with a documented restore',
         'Routine OS & Runtime Security Vulnerability Patching',
         'Direct Engineering Support for Critical Operational Incidents',
         'GCC & Regional Data Sovereignty Compliance',
@@ -429,8 +429,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'نظام متكامل يربط طلبات الطاولات والسفري بشاشات المطبخ، مع ربط بوابات الدفع وطباعة الفواتير وتحديث المخزون لحظياً.',
       en: 'Complete operational hub routing customer orders directly to kitchen displays with integrated POS, payments, and live stock sync.',
     },
-    deliveryDays: { ar: '5 إلى 14 يوماً', en: '5 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 5-14 يوماً', en: 'Ready in 5–14 Days' },
+    deliveryDays: { ar: '5–14 يوم عمل (تقديري)', en: '5–14 business days (estimate)' },
+    deliveryTimelineBadge: { ar: 'مدة تقديرية: 5–14 يوم عمل للتهيئة القياسية', en: 'Estimate: 5–14 business days for a standard setup' },
     features: {
       ar: [
         'قائمة طعام تفاعلية بالكيو آر كود (QR Menu) مع خيارات الإضافات والتعديل',
@@ -450,8 +450,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'تسريع دورة تحضير الطلبات بنسبة 50% وخفض الهدر التشغيلي للمواد.',
-      en: '50% faster order preparation cycle and drastic reduction in kitchen food waste.',
+      ar: 'طلبات تصل إلى المطبخ مرتبة بموعدها، فيقلّ الانتظار والأخطاء في نقل الطلب.',
+      en: 'Orders reach the kitchen in time order, cutting waiting and mistakes in passing orders along.',
     },
     packages: [
       {
@@ -516,7 +516,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       },
     ],
     iconName: 'UtensilsCrossed',
-    badge: { ar: 'جاهز للنشر', en: 'Turnkey Solution' },
+    badge: { ar: 'ديمو حي متاح', en: 'Live demo' },
     demoAvailable: true,
     demoUrl: 'https://pizza-demo.novixa.dev/',
     demoLabel: { ar: 'تجربة ديمو المطاعم المباشر (بيتزا نوڤا)', en: 'Try Restaurant Live Demo (Pizza Nova)' },
@@ -542,8 +542,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'بوابة حجز رقمية تسمح للعميل باختيار الخدمة والموظف والوقت المتاح بدقة، مع دفع عربون إلكتروني وتأكيد الحجز آلياً عبر الواتساب.',
       en: 'Self-service scheduling portal allowing clients to select service, provider, and time slot, with deposit payments and automated reminders.',
     },
-    deliveryDays: { ar: '5 إلى 10 أيام', en: '5 to 10 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 5-10 أيام', en: 'Ready in 5–10 Days' },
+    deliveryDays: { ar: 'بعد العرض الموجّه', en: 'After the guided demo' },
+    deliveryTimelineBadge: { ar: 'مدة تقديرية تُحدَّد بعد جلسة العرض', en: 'Estimate set after the guided demo' },
     features: {
       ar: [
         'تقويم حجز تفاعلي يمنع تضارب المواعيد نهائياً',
@@ -563,12 +563,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'تقليل نسبة التخلف عن المواعيد بنسبة 80% وتوفير وقت موظف الاستقبال.',
-      en: '80% reduction in appointment no-shows and complete elimination of manual scheduling calls.',
+      ar: 'جدول بلا تضارب، وتذكير قبل الموعد، ووقت أقل يقضيه موظف الاستقبال على الهاتف.',
+      en: 'A schedule without double-bookings, a reminder before each slot, and less reception time spent on the phone.',
     },
     iconName: 'CalendarCheck',
-    badge: { ar: 'أتمتة المواعيد', en: 'Automated Scheduling' },
-    demoAvailable: true,
+    badge: { ar: 'عرض موجّه', en: 'Guided demo' },
+    demoAvailable: false,
   },
   {
     id: 'crm-solution',
@@ -591,8 +591,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'لوحة مركزية تدير رحلة العميل من أول استفسار وحتى إصدار الفاتورة، مع متابعة أداء المناديب وتنبيهات المتابعة التلقائية.',
       en: 'Centralized sales pipeline tracking leads from discovery to quotation, with automated reminders and team activity monitoring.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'لوحة مسارات المبيعات المرئية (Visual Sales Pipeline Kanban)',
@@ -612,12 +612,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'زيادة معدل إغلاق الصفقات بنسبة 35% وتنظيم فريق المبيعات بالكامل.',
-      en: '35% higher deal closing rate and total team accountability.',
+      ar: 'كل عميل محتمل له مالك ومرحلة وموعد متابعة، فلا تضيع الفرص بين المحادثات.',
+      en: 'Every lead has an owner, a stage and a follow-up date, so opportunities stop slipping between chats.',
     },
     iconName: 'Users',
-    badge: { ar: 'نمو المبيعات', en: 'Sales Accelerator' },
-    demoAvailable: true,
+    badge: { ar: 'يُبنى عند الطلب', en: 'Built on request' },
+    demoAvailable: false,
   },
   {
     id: 'inventory-solution',
@@ -640,8 +640,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'محرك مخزون سحابي لحظي يسجل حركات الإدخال والإخراج والتحويل بين الفروع بدقة الباركود مع تنبيهات عند اقتراب النفاد.',
       en: 'Real-time multi-location inventory engine recording inbound/outbound items, transfers, and barcode scanning with automated reorder alerts.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'مزامنة لحظية للكميات بين جميع الفروع والمستودعات',
@@ -661,12 +661,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'القضاء على عجز المخزون بنسبة 95% وضبط أصول الشركة بدقة.',
-      en: '95% reduction in inventory variances and complete operational transparency.',
+      ar: 'رصيد مخزون واضح لكل صنف وموقع، وفروقات تُكتشف مبكراً بدل نهاية الشهر.',
+      en: 'A clear stock balance per item and location, with variances caught early rather than at month end.',
     },
     iconName: 'PackageCheck',
-    badge: { ar: 'ضبط العمليات', en: 'Stock Precision' },
-    demoAvailable: true,
+    badge: { ar: 'يُبنى عند الطلب', en: 'Built on request' },
+    demoAvailable: false,
   },
   {
     id: 'clinic-solution',
@@ -689,8 +689,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'نظام سحابي آمن ومشفر لإدارة ملف المريض الرقمي، التشخيصات، الروشتات، وجدول مواعيد الأطباء مع فوترة سريعة.',
       en: 'Encrypted cloud clinic software managing electronic health records (EHR), prescriptions, doctor schedules, and instant billing.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'سجل طبي إلكتروني موحد للمريض يشمل الفحوصات والتشخيص والوصفات',
@@ -710,12 +710,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'تقليل وقت خدمة المريض بنسبة 60% وأرشفة طبية محكمة 100%.',
-      en: '60% faster patient intake and 100% compliant digital medical records.',
+      ar: 'مواعيد منظمة وملف مريض واحد يمكن الرجوع إليه، بدل الدفاتر والملفات المتفرقة.',
+      en: 'Organised appointments and one patient file to refer back to, instead of scattered notebooks and folders.',
     },
     iconName: 'HeartPulse',
-    badge: { ar: 'رعاية صحية', en: 'Clinical Grade' },
-    demoAvailable: true,
+    badge: { ar: 'يُبنى عند الطلب', en: 'Built on request' },
+    demoAvailable: false,
   },
   {
     id: 'school-solution',
@@ -738,8 +738,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'منصة متكاملة تدير تسجيل الطلاب، الجداول الدراسية، الحضور والغياب، الأقساط المالية، وإصدار الشهادات والتقارير.',
       en: 'Unified educational hub managing admissions, class schedules, daily attendance, tuition installments, and certificate issuance.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'بوابة تسجيل وقبول الطلاب إلكترونياً وتوزيعهم على الفصول والقاعات',
@@ -759,12 +759,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'أتمتة العمليات الإدارية بنسبة 70% وزيادة سرعة تحصيل الرسوم.',
-      en: '70% reduction in administrative overhead and faster fee collection.',
+      ar: 'سجلات طلاب ورسوم وحضور في مكان واحد، وتقارير لا تحتاج تجميعاً يدوياً.',
+      en: 'Student, fee and attendance records in one place, and reports that need no manual compiling.',
     },
     iconName: 'GraduationCap',
-    badge: { ar: 'إدارة تعليمية', en: 'Education Core' },
-    demoAvailable: true,
+    badge: { ar: 'يُبنى عند الطلب', en: 'Built on request' },
+    demoAvailable: false,
   },
   {
     id: 'property-solution',
@@ -787,8 +787,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'منصة سحابية متخصصة لإدارة الأصول العقارية، تتبع عقود الإيجار والتحصيل، أرشفة بيانات المستأجرين، وبوابة مخصصة للوسطاء مع تكامل الخرائط.',
       en: 'Enterprise property management platform tracking lease lifecycle, automated rent collection alerts, tenant archives, and broker commission portals.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'إدارة الوحدات السكنية والتجارية وعرض الشواغر على الخرائط التفاعلية',
@@ -808,11 +808,11 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'رفع كفاءة تحصيل الإيجارات بنسبة 40% وإدارة مئات الوحدات دون فوضى.',
-      en: '40% boost in on-time rent collections and centralized management of hundreds of units.',
+      ar: 'العقارات والعقود والطلبات في نظام واحد بصلاحيات واضحة، بدل جداول الإكسل والمحادثات.',
+      en: 'Properties, leases and requests in one system with clear permissions, instead of spreadsheets and chat threads.',
     },
     iconName: 'Building2',
-    badge: { ar: 'حل عقاري جاهز', en: 'PropTech Solution' },
+    badge: { ar: 'ديمو حي متاح', en: 'Live demo' },
     demoAvailable: true,
     demoUrl: 'https://aqar-landing-page.novixa.dev/ar',
     demoLabel: { ar: 'معاينة نظام عقار والديموهات الحية', en: 'Explore Aqar System & Live Demos' },
@@ -838,8 +838,8 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ar: 'نظام تشغيل داخلي يوحد المهام الميدانية، طلبات الصرف والموافقات، والتقارير التنفيذية في واجهة واحدة آمنة وسريعة.',
       en: 'A unified operational dashboard connecting field tasks, expense approvals, inter-department requests, and executive KPIs.',
     },
-    deliveryDays: { ar: '7 إلى 14 يوماً', en: '7 to 14 Days' },
-    deliveryTimelineBadge: { ar: 'جاهز للإطلاق خلال 7-14 يوماً', en: 'Ready in 7–14 Days' },
+    deliveryDays: { ar: 'بعد تحليل النطاق', en: 'After scoping' },
+    deliveryTimelineBadge: { ar: 'يُبنى على أساسنا الهندسي — المدة بعد تحليل النطاق', en: 'Built on our foundation — timeline after scoping' },
     features: {
       ar: [
         'نظام تذاكر ومهام تشغيلية داخلية مع تتبع زمن الإنجاز (SLA)',
@@ -859,12 +859,12 @@ export const READY_SOLUTIONS: ReadySolution[] = [
       ],
     },
     businessImpact: {
-      ar: 'تسريع دورة اتخاذ القرار وتقليل وقت الموافقات اليدوية بنسبة 70%.',
-      en: '70% reduction in approval bottlenecks and total operational visibility.',
+      ar: 'طلبات وموافقات لها مسار ومسؤول وسجل، فيعرف الجميع أين يقف كل طلب.',
+      en: 'Requests and approvals with a defined path, an owner and an audit trail, so everyone knows where each request stands.',
     },
     iconName: 'ShieldCheck',
-    badge: { ar: 'تشغيل مؤسسي', en: 'Operations Engine' },
-    demoAvailable: true,
+    badge: { ar: 'يُبنى عند الطلب', en: 'Built on request' },
+    demoAvailable: false,
   },
 ];
 
@@ -888,9 +888,28 @@ export const PRODUCTS: Product[] = [
       ar: 'نوڤيكسا عقار ليس مجرد موقع إعلانات مبوبة؛ بل نظام تشغيلي متكامل قابل للتخصيص موجّه للمكاتب والشركات العقارية والوسطاء ومديري الأملاك والمطورين، لتوحيد عرض العقارات وتنظيم الأدوار والصلاحيات ومتابعة طلبات المعاينة والصيانة ضمن تجربة عربية/إنجليزية أصيلة.',
       en: 'Novixa Aqar is not a generic listing board; it is a configurable operational engine for real estate agencies, brokerages, property managers, and developers—unifying property portfolios, role-based operations, viewing coordination, and maintenance workflows in an authentic bilingual (RTL-first) architecture.',
     },
-    status: 'LIVE',
-    statusLabel: { ar: 'متاح للطلب والعرض (LIVE)', en: 'Live & Available' },
+    status: 'AVAILABLE',
     category: { ar: 'حلول العقار والاستثمار وإدارة الأملاك', en: 'PropTech & Property Management Engine' },
+    cta: {
+      heading: {
+        ar: 'جاهز لتشغيل مكتبك العقاري على عقار بهويتك؟',
+        en: 'Ready to run your real estate office on Aqar, under your own brand?',
+      },
+      body: {
+        ar: 'جرّب النسختين التجريبيتين أولاً، ثم تواصل معنا لنحدد الباقة والأدوار التي تحتاجها ونطاق التهيئة قبل أي التزام.',
+        en: 'Try the two public demos first, then talk to us to settle the package, the roles you need and the setup scope before you commit.',
+      },
+    },
+    rolesHeading: {
+      title: {
+        ar: '8 لوحات تشغيل حسب الدور + بوابة عامة للجمهور',
+        en: '8 role dashboards + a public portal',
+      },
+      intro: {
+        ar: 'كل دور يدخل لوحة مستقلة بصلاحياته فقط، والزائر يتصفح البوابة العامة دون حساب. هذه هي اللوحات الفعلية في الشيفرة:',
+        en: 'Each role signs in to its own dashboard with only its permissions; visitors browse the public portal without an account. These are the panels that exist in the code:',
+      },
+    },
     targetAudience: {
       ar: 'المكاتب والشركات العقارية، شركات الوساطة ذات الفرق المتعددة، مديرو الأملاك والوحدات المؤجرة، والمطورون العقاريون',
       en: 'Real estate agencies, multi-broker commercial brokerages, property asset managers, and real estate developers',
@@ -907,7 +926,7 @@ export const PRODUCTS: Product[] = [
       ar: [
         'إدارة العقارات والوحدات السكنية والتجارية والمخططات والصور ومحددات الموقع الجغرافي',
         'محرك بحث وتصفية متقدم حسب المدينة والحي والنوع والنطاق السعري والغرض (بيع/إيجار)',
-        'بوابة وواجهة مخصصة لكل دور تشغيلي (7 لوحات مخصصة للإدارة والوسطاء والملاك والمستأجرين)',
+        'لوحة مستقلة لكل دور تشغيلي (8 لوحات: الإدارة، الموظفون، الوكلاء، البائعون، الملاك، المشترون، المستأجرون، المقاولون) إضافة إلى البوابة العامة',
         'إدارة طلبات المعاينة الميدانية والحجوزات ومسارات التواصل المباشر مع العملاء',
         'نظام متابعة طلبات الصيانة وتتبع المقاولين وتحديث حالات الإنجاز',
         'أرشفة إلكترونية كاملة للوثائق وعقود الإيجار وسجلات الوحدات وسندات القبض',
@@ -915,7 +934,7 @@ export const PRODUCTS: Product[] = [
       en: [
         'Commercial and residential unit catalog with multimedia, floorplans, and map coordinates',
         'Advanced search and filtering by city, district, property type, price range, and intent (buy/rent)',
-        'Dedicated dashboards across 7 operational roles (executive, broker, tenant, owner, maintenance)',
+        'A separate dashboard for each of 8 roles (admin, staff, agent, seller, landlord, buyer, tenant, contractor) plus the public portal',
         'Viewing appointment scheduling and structured lead qualification workflows',
         'Maintenance ticketing system with contractor dispatch and completion logs',
         'Digital document archive for lease contracts, title deeds, and payment vouchers',
@@ -926,7 +945,7 @@ export const PRODUCTS: Product[] = [
       en: ['Real Estate Agencies', 'Commercial Brokerages', 'Property Management Companies', 'Real Estate Developers'],
     },
     metrics: [
-      { label: { ar: 'تنظيم الصلاحيات', en: 'Role Governance' }, value: { ar: '7 أدوار تشغيلية محددة', en: '7 Distinct operational roles' } },
+      { label: { ar: 'تنظيم الصلاحيات', en: 'Role Governance' }, value: { ar: '8 لوحات حسب الدور + بوابة عامة', en: '8 role dashboards + public portal' } },
       { label: { ar: 'الواجهات واللغات', en: 'Architecture' }, value: { ar: 'عربية وإنجليزية RTL / LTR', en: 'Bilingual RTL / LTR' } },
     ],
     deploymentOptions: {
@@ -981,87 +1000,99 @@ export const PRODUCTS: Product[] = [
     ],
     roles: [
       {
-        title: { ar: 'المالك / المدير العام', en: 'Executive & Owner' },
-        badge: { ar: 'إشراف استراتيجي', en: 'Executive Oversight' },
+        title: { ar: 'الإدارة', en: 'Admin' },
+        badge: { ar: 'تحكم كامل', en: 'Full control' },
         description: {
-          ar: 'نظرة عامة شاملة على المنظومة، تنظيم المسؤوليات والصلاحيات، ومتابعة مؤشرات الإشغال وحجم الطلبات دون الغرق في التفاصيل اليدوية.',
-          en: 'High-level operational overview, portfolio occupancy tracking, role delegation, and executive performance metrics without manual friction.',
+          ar: 'لوحة المالك ومدير النظام: الحسابات والأدوار والصلاحيات، تصنيفات المدن والأحياء وأنواع العقارات، مراجعة الإعلانات قبل نشرها، والمحتوى العام.',
+          en: 'For the owner and system administrator: accounts, roles and permissions, city/district and property-type taxonomy, listing moderation before publication, and public content.',
         },
         capabilities: {
-          ar: ['متابعة إجمالي العقارات المعروضة والمباعة والمؤجرة', 'إدارة وتعيين صلاحيات الفريق ومدراء النظام', 'استعراض تقارير الأداء ومسارات العمل المكتملة'],
-          en: ['Total portfolio visibility across active, leased, and sold units', 'Manage staff permissions and system admins', 'Review executive operational velocity and completed deals'],
+          ar: ['إنشاء الحسابات وتعيين الأدوار والصلاحيات', 'مراجعة الإعلانات واعتمادها أو رفضها', 'ضبط التصنيفات والصفحات العامة ونماذج التواصل'],
+          en: ['Create accounts and assign roles and permissions', 'Review, approve or reject listings', 'Configure taxonomy, public pages and contact forms'],
         },
       },
       {
-        title: { ar: 'مدير النظام التقني', en: 'System Administrator' },
-        badge: { ar: 'تحكم بالنظام', en: 'System Control' },
+        title: { ar: 'موظفو المكتب', en: 'Staff' },
+        badge: { ar: 'العمل اليومي', en: 'Daily operations' },
         description: {
-          ar: 'التحكم المركزي في حسابات المستخدمين، إعدادات الحقول العقارية، خيارات النشر، والصفحات التعريفية والقوائم.',
-          en: 'Central governance over user accounts, listing schemas, platform settings, public content, and workflow parameters.',
+          ar: 'إدخال العقارات والوحدات وتحديثها، أرشفة العقود والوثائق، ومتابعة طلبات المعاينة والعملاء.',
+          en: 'Entering and updating properties and units, archiving contracts and documents, and following up viewing requests and clients.',
         },
         capabilities: {
-          ar: ['إدارة حسابات الموظفين والوكلاء والمستخدمين', 'تخصيص تصنيفات العقارات والمدن والأحياء', 'إدارة المحتوى العام ونماذج التواصل'],
-          en: ['Manage user credentials and role assignments', 'Configure city/district taxonomy and property categories', 'Maintain public pages and inbound contact forms'],
+          ar: ['إدخال العقارات مع الصور والتفاصيل', 'أرشفة عقود الإيجار والوثائق', 'تأكيد طلبات المعاينة ومتابعتها'],
+          en: ['Register properties with photos and details', 'Archive lease contracts and documents', 'Confirm and follow up viewing requests'],
         },
       },
       {
-        title: { ar: 'موظف المكتب والعمليات', en: 'Office Operations' },
-        badge: { ar: 'إدخال ومتابعة', en: 'Daily Operations' },
+        title: { ar: 'الوكيل العقاري', en: 'Agent' },
+        badge: { ar: 'المبيعات', en: 'Sales' },
         description: {
-          ar: 'العمود الفقري للعمل اليومي: إدخال بيانات العقارات وتحديثها، أرشفة الوثائق، وجدولة ومتابعة طلبات العملاء.',
-          en: 'The core operational engine: registering listings, updating unit availability, document archiving, and viewing coordination.',
+          ar: 'يرى العقارات المسندة إليه، ويتابع الاستفسارات الواردة عليها ومراحل الصفقات.',
+          en: 'Sees the properties assigned to them and follows the inquiries and deal stages attached to them.',
         },
         capabilities: {
-          ar: ['إدخال العقارات والوحدات ورفع الصور والمخططات', 'أرشفة عقود الإيجار والوثائق وسندات القبض', 'متابعة وتأكيد طلبات المعاينة الميدانية'],
-          en: ['Register properties with multimedia and floorplans', 'Archive lease contracts, title deeds, and receipts', 'Qualify and schedule on-site client viewing requests'],
+          ar: ['الوصول إلى العقارات المسندة', 'متابعة الاستفسارات الخاصة بعروضه', 'تتبع مراحل الصفقات'],
+          en: ['Access assigned listings', 'Handle inquiries on own listings', 'Track deal stages'],
         },
       },
       {
-        title: { ar: 'المسوق / الوكيل العقاري', en: 'Agent & Broker' },
-        badge: { ar: 'بوابة المبيعات', en: 'Broker Portal' },
+        title: { ar: 'البائع', en: 'Seller' },
+        badge: { ar: 'عقارات للبيع', en: 'For sale' },
         description: {
-          ar: 'بوابة مخصصة تتيح للوكيل تصفح العقارات المصرح له بتسويقها، مشاركتها بروابط احترافية، ومتابعة استفساراته وعمولاته.',
-          en: 'Dedicated portal empowering agents to access authorized listings, share branded property links, and track attributed leads and commissions.',
+          ar: 'يعرض عقاره للبيع ويتابع حالته والعروض المقدمة عليه.',
+          en: 'Lists a property for sale and follows its status and the offers made on it.',
         },
         capabilities: {
-          ar: ['الوصول السريع لكتالوج العقارات المتاحة للبيع والإيجار', 'متابعة الاستفسارات الواردة على عروضه الخاصة', 'تتبع حالة الصفقات والعمولات المستحقة'],
-          en: ['Fast access to active buy/rent property inventory', 'Manage inbound inquiries tied to broker listings', 'Track deal progression and commission records'],
+          ar: ['متابعة حالة العقار المعروض', 'مراجعة عروض الشراء'],
+          en: ['Follow the listing status', 'Review purchase offers'],
         },
       },
       {
-        title: { ar: 'مالك العقار / البائع', en: 'Property Owner / Seller' },
-        badge: { ar: 'بوابة الملاك', en: 'Owner Portal' },
+        title: { ar: 'المالك (المؤجِّر)', en: 'Landlord' },
+        badge: { ar: 'الأملاك المؤجرة', en: 'Rentals' },
         description: {
-          ar: 'واجهة خاصة تمكن مالك العقار من متابعة حالة وحداته المعروضة وإشغالها وطلبات المعاينة الواردة عليها بشفافية تامة.',
-          en: 'Dedicated interface allowing property owners to monitor their listed units, occupancy status, and verified purchase or lease inquiries.',
+          ar: 'يتابع وحداته المؤجرة وعقودها وطلبات الصيانة عليها.',
+          en: 'Follows their rented units, the leases on them and the maintenance requests raised against them.',
         },
         capabilities: {
-          ar: ['الاطلاع على حالة العقارات الخاصة به ومستوى الإشغال', 'استعراض عروض الشراء وطلبات الإيجار المقدمة', 'تلقي إشعارات تحديث العقود والصيانة'],
-          en: ['View private listing statuses and occupancy health', 'Review submitted rental and purchase offers', 'Receive automated contract renewal notifications'],
+          ar: ['متابعة الوحدات والعقود', 'الاطلاع على طلبات الصيانة'],
+          en: ['Follow units and leases', 'See maintenance requests'],
         },
       },
       {
-        title: { ar: 'المشتري / المستأجر', en: 'Buyer & Tenant' },
-        badge: { ar: 'بوابة الجمهور', en: 'Client Experience' },
+        title: { ar: 'المشتري', en: 'Buyer' },
+        badge: { ar: 'البحث والشراء', en: 'Buying' },
         description: {
-          ar: 'واجهة عامة فائقة السرعة تتيح تصفح العقارات والبحث والفلترة الجغرافية، وحجز مواعيد المعاينة، وتقديم بلاغات الصيانة.',
-          en: 'Sub-second public portal for property discovery, map exploration, filtering, scheduling viewings, and submitting tenant maintenance tickets.',
+          ar: 'يحفظ العقارات التي تهمه، ويطلب المعاينة، ويتابع طلباته.',
+          en: 'Saves properties of interest, requests viewings and follows their requests.',
         },
         capabilities: {
-          ar: ['بحث وفلترة دقيقة حسب المدينة والحي والسعر', 'طلب معاينة ميدانية أو تواصل مباشر مع المكتب', 'تقديم ومتابعة طلبات الصيانة للوحدات المؤجرة'],
-          en: ['Precision search and filtering by geography and budget', 'Request verified on-site property viewings', 'Submit and track maintenance requests for active leases'],
+          ar: ['طلب معاينة ميدانية', 'متابعة الطلبات المقدمة'],
+          en: ['Request an on-site viewing', 'Follow submitted requests'],
         },
       },
       {
-        title: { ar: 'المقاول / فريق الصيانة', en: 'Contractor & Maintenance' },
-        badge: { ar: 'بوابة الصيانة', en: 'Maintenance Team' },
+        title: { ar: 'المستأجر', en: 'Tenant' },
+        badge: { ar: 'الإيجار', en: 'Renting' },
         description: {
-          ar: 'لوحة مخصصة للفرق الفنية والمقاولين لاستقبال البلاغات المسندة إليهم، وتحديث حالة المعالجة ورفع تقارير الإنجاز.',
-          en: 'Dedicated portal for maintenance dispatch, receiving assigned work tickets, updating resolution stages, and attaching inspection logs.',
+          ar: 'يرى عقد إيجاره ويقدّم طلبات الصيانة ويتابع حالتها.',
+          en: 'Sees their lease, submits maintenance requests and follows their status.',
         },
         capabilities: {
-          ar: ['استعراض طلبات الصيانة المفتوحة والمسندة إليه', 'تحديث مراحل العمل من الاستلام حتى الإنجاز', 'إرفاق فواتير وتقارير الإصلاح الميداني'],
-          en: ['Access assigned open maintenance tickets', 'Update job progress from dispatch to completion', 'Attach repair cost estimates and completion photos'],
+          ar: ['الاطلاع على عقد الإيجار', 'تقديم طلب صيانة ومتابعته'],
+          en: ['View the lease', 'Submit and track a maintenance request'],
+        },
+      },
+      {
+        title: { ar: 'المقاول / الصيانة', en: 'Contractor' },
+        badge: { ar: 'الصيانة', en: 'Maintenance' },
+        description: {
+          ar: 'يستقبل أعمال الصيانة المسندة إليه ويحدّث حالتها حتى الإنجاز.',
+          en: 'Receives the maintenance jobs assigned to them and updates their status through to completion.',
+        },
+        capabilities: {
+          ar: ['استعراض الأعمال المسندة', 'تحديث مراحل العمل حتى الإنجاز'],
+          en: ['See assigned jobs', 'Update job progress to completion'],
         },
       },
     ],
@@ -1123,7 +1154,7 @@ export const PRODUCTS: Product[] = [
         features: {
           ar: [
             'كافة ميزات باقة الأعمال',
-            'تفعيل لوحات التشغيل الـ 7 لجميع الأدوار',
+            'تفعيل لوحات الأدوار الثماني كاملة',
             'بوابة الملاك والمستأجرين وبوابة فرق الصيانة',
             'إدارة تذاكر الصيانة والبلاغات الفنية ومتابعة الإنجاز',
             'تقارير الإشغال والعائد الاستثماري على العقارات',
@@ -1131,7 +1162,7 @@ export const PRODUCTS: Product[] = [
           ],
           en: [
             'Everything in Business Tier',
-            'Full 7-role operational dashboards activated',
+            'All 8 role dashboards activated',
             'Owner, Tenant, and Contractor maintenance portals',
             'Maintenance ticketing system & dispatch tracking',
             'Occupancy analytics & portfolio reporting',
@@ -1212,8 +1243,8 @@ export const PRODUCTS: Product[] = [
         tagline: { ar: 'للشركات المتوسطة مع تفعيل كافة الأدوار', en: 'For multi-role operations & portfolios' },
         idealFor: { ar: 'إدارة الأملاك والمحافظ المؤجرة المتعددة', en: 'Multi-property asset managers' },
         features: {
-          ar: ['تفعيل الأدوار الـ 7 كاملة', 'إدارة تذاكر الصيانة والبلاغات', 'دعم فني متقدم ونسخ احتياطي يومي'],
-          en: ['All 7 operational roles unlocked', 'Maintenance ticketing & dispatch', 'Advanced support & daily backups'],
+          ar: ['تفعيل لوحات الأدوار الثماني كاملة', 'إدارة تذاكر الصيانة والبلاغات', 'دعم فني متقدم ونسخ احتياطي يومي'],
+          en: ['All 8 role dashboards unlocked', 'Maintenance ticketing & dispatch', 'Advanced support & daily backups'],
         },
       },
     ],
@@ -1244,8 +1275,8 @@ export const PRODUCTS: Product[] = [
           en: 'Is Novixa Aqar merely a property listing classifieds website?',
         },
         answer: {
-          ar: 'لا؛ نوڤيكسا عقار نظام تشغيلي متكامل يجمع بين البوابة العامة للجمهور و7 لوحات تشغيل حسب الدور (المدير، الوكلاء، الملاك، المستأجرين، الصيانة)، بالإضافة إلى إدارة طلبات المعاينة وأرشفة العقود وسندات القبض.',
-          en: 'No; Novixa Aqar is a complete operational management system that unifies a public-facing portal with 7 role-based dashboards (executives, brokers, owners, tenants, maintenance dispatch), viewing coordination, and lease record vaults.',
+          ar: 'لا؛ نوڤيكسا عقار نظام تشغيلي متكامل يجمع بين البوابة العامة للجمهور و8 لوحات تشغيل حسب الدور (الإدارة، الموظفون، الوكلاء، البائعون، الملاك، المشترون، المستأجرون، المقاولون)، بالإضافة إلى إدارة طلبات المعاينة وأرشفة العقود وسندات القبض.',
+          en: 'No; Novixa Aqar is a complete operational management system that unifies a public-facing portal with 8 role dashboards (admin, staff, agent, seller, landlord, buyer, tenant, contractor), viewing coordination, and lease record vaults.',
         },
       },
       {
@@ -1296,73 +1327,84 @@ export const PRODUCTS: Product[] = [
     slug: 'restaurant',
     name: { ar: 'Novixa Restaurant', en: 'Novixa Restaurant' },
     tagline: {
-      ar: 'منصة تشغيل وإدارة المبيعات للمطاعم والمقاهي متعددة الفروع',
-      en: 'Multi-branch cloud POS & order orchestration platform',
+      ar: 'طلب مسبق واستلام دون انتظار، وشاشة مطبخ، وأدوات مدير — لمطعمك على الويب',
+      en: 'Order ahead, pick up without waiting, a kitchen display and manager tools — your restaurant on the web',
     },
     title: {
-      ar: 'نظام تشغيل المطاعم الحديث: قائمة رقمية، طلبات طاولات، ومزامنة مطبخ',
-      en: 'Cloud POS & KDS System for High-Volume Restaurants & Cafes',
+      ar: 'نظام الطلب والتشغيل للمطاعم على الويب: قائمة رقمية، طلب مسبق، وشاشة مطبخ',
+      en: 'Web ordering and operations for restaurants: digital menu, order-ahead and a kitchen display',
     },
     description: {
-      ar: 'نظام رقمي شامل يربط شاشات المطبخ، طلبات الكيو آر (QR)، بوابات الدفع السريعة، والمخزون المباشر دون الحاجة لأجهزة معقدة.',
-      en: 'An end-to-end restaurant operating system connecting Kitchen Display Systems (KDS), QR table orders, loyalty, and inventory in real time.',
+      ar: 'منصة ويب للمطاعم والمقاهي: يتصفح الزبون القائمة ويخصّص طلبه ويحدد موعد الاستلام، فيصل الطلب إلى شاشة المطبخ ويُحضَّر في الوقت المناسب، ويتابع المدير الطلبات والقائمة والقسائم من لوحته. يُهيّأ لكل مطعم بهويته ونطاقه.',
+      en: 'A web platform for restaurants and cafes: the customer browses the menu, customises the order and picks a collection time; the order lands on the kitchen display and is prepared on time, while the manager runs orders, menu and coupons from a dashboard. Set up per restaurant under its own brand and domain.',
     },
-    status: 'LIVE',
-    statusLabel: { ar: 'متاح للطلب والعرض (LIVE)', en: 'Live & Available' },
+    status: 'AVAILABLE',
     category: { ar: 'حلول الضيافة والمطاعم', en: 'Hospitality Tech' },
+    cta: {
+      heading: {
+        ar: 'تريد طلباً مسبقاً وشاشة مطبخ لمطعمك؟',
+        en: 'Want order-ahead and a kitchen display for your restaurant?',
+      },
+      body: {
+        ar: 'جرّب مطعم «بيتزا نوڤا» التجريبي كزبون، ثم أخبرنا عن قائمتك وطريقة الدفع والاستلام لديك لنحدد ما يُهيّأ جاهزاً وما يحتاج تطويراً.',
+        en: 'Try the “Pizza Nova” sample restaurant as a customer, then tell us about your menu, payment and pickup flow so we can scope what is configured and what needs building.',
+      },
+    },
     targetAudience: {
-      ar: 'المطاعم الفاخرة، سلاسل الوجبات السريعة، المقاهي المختصة، والمطابخ السحابية',
-      en: 'Fine dining, fast food chains, specialty cafes, and cloud kitchens',
+      ar: 'المطاعم والمقاهي ومطابخ الوجبات السريعة التي تريد استقبال الطلبات مسبقاً من الويب',
+      en: 'Restaurants, cafes and quick-service kitchens that want to take orders ahead on the web',
     },
     problemSolved: {
-      ar: 'تأخر وصول الطلبات للمطبخ في الذروة، ضياع تتبع هدر المكونات، وبطء دورة الدفع.',
-      en: 'Kitchen order delays, untracked ingredient waste, and slow checkout lines.',
+      ar: 'طلبات متفرقة عبر الهاتف والواتساب، وطوابير عند الاستلام، ومطبخ لا يعرف متى سيصل الزبون.',
+      en: 'Orders scattered across phone calls and WhatsApp, queues at pickup, and a kitchen that does not know when the customer will arrive.',
     },
     businessValue: {
-      ar: 'تسريع خدمة الطاولات بنسبة 50% وضبط دقيق للمخزون لمنع هدر الأرباح.',
-      en: '50% faster table turnover and precision inventory tracking.',
+      ar: 'طلبات منظمة بموعد استلام محدد، فيُحضَّر الطلب في وقته ويقلّ الانتظار والأخطاء في نقل الطلب.',
+      en: 'Structured orders with a set collection time, so food is prepared on time and there is less waiting and fewer transcription mistakes.',
     },
     features: {
       ar: [
-        'قائمة طعام رقمية تفاعلية تفهم اختيارات الزبون وتسمح بالدفع المباشر',
-        'شاشة المطبخ KDS المباشرة لتنفيذ الطلبات بحسب وقت الورود والأولوية',
-        'ربط نقاط البيع الدفع المباشر والطباعة اللاسلكية للفواتير',
-        'تقارير أصناف المبيعات والهدر اليومي وتنبيهات نواقص المكونات',
-        'إدارة الفروع المتعددة بنظام سحابي موحد',
+        'قائمة رقمية مع خيارات وإضافات لكل صنف',
+        'طلب مسبق مع اختيار موعد الاستلام، وتحضير يبدأ في الوقت المناسب',
+        'تعريف الزبون برقم الهاتف دون تسجيل معقد',
+        'الدفع نقداً عند الاستلام أو بالتحويل المحلي حسب إعداد المطعم',
+        'شاشة مطبخ (KDS) لمتابعة الطلبات حسب الموعد والحالة',
+        'تتبّع حالة الطلب للزبون، ولوحة مدير للطلبات والقائمة والقسائم',
       ],
       en: [
-        'Dynamic QR digital menu with customization add-ons and instant checkout',
-        'Real-time Kitchen Display System (KDS) order routing and prep timers',
-        'Integrated cloud POS and wireless receipt printing',
-        'Ingredient-level inventory tracking and waste alerts',
-        'Multi-branch cloud management from a single master dashboard',
+        'Digital menu with options and add-ons per item',
+        'Order-ahead with a chosen pickup time; preparation starts on schedule',
+        'Customer identified by phone number, no heavy sign-up',
+        'Cash on pickup or local bank transfer, as each restaurant configures',
+        'Kitchen display (KDS) that tracks orders by time and status',
+        'Order tracking for the customer, and a manager dashboard for orders, menu and coupons',
       ],
     },
     targetIndustries: {
-      ar: ['المطاعم الفاخرة', 'سلاسل الوجبات السريعة', 'المقاهي المختصة', 'سلاسل المطابخ السحابية'],
-      en: ['Fine Dining', 'Fast Food Chains', 'Specialty Coffee', 'Cloud Kitchens'],
+      ar: ['المطاعم', 'المقاهي', 'الوجبات السريعة', 'المخابز والحلويات'],
+      en: ['Restaurants', 'Cafes', 'Quick Service', 'Bakeries & Desserts'],
     },
     metrics: [
-      { label: { ar: 'مسار الطلب', en: 'Order routing' }, value: { ar: 'من الطاولة إلى شاشة المطبخ مباشرة', en: 'Table to kitchen display, directly' } },
-      { label: { ar: 'المخزون', en: 'Inventory' }, value: { ar: 'تتبّع المكونات وتنبيهات النقص', en: 'Ingredient tracking with low-stock alerts' } },
+      { label: { ar: 'مسار الطلب', en: 'Order flow' }, value: { ar: 'من الزبون إلى شاشة المطبخ مباشرة', en: 'Customer to kitchen display, directly' } },
+      { label: { ar: 'الاستلام', en: 'Pickup' }, value: { ar: 'موعد يحدده الزبون مسبقاً', en: 'A time the customer picks in advance' } },
     ],
     deploymentOptions: {
-      ar: ['استضافة سحابية مخصصة وعزل للمؤسسات', 'دعم العمل دون إنترنت محلياً مع المزامنة'],
-      en: ['Managed Cloud Environment', 'Offline-First Local Sync Capability'],
+      ar: ['استضافة مدارة من نوڤيكسا على نطاق مطعمك', 'تعدد الفروع ونقاط البيع والمخزون: تُدرس كتطوير إضافي حسب الحاجة'],
+      en: ['Managed hosting by Novixa on your restaurant’s domain', 'Multi-branch, POS and inventory: scoped as additional development when needed'],
     },
     customizationOptions: {
-      ar: ['قوائم مخصصة وتصميم علامة تجارية', 'ربط طابعات المطبخ وشبكات الدفع'],
-      en: ['Custom Menu Hierarchy & Branding', 'Kitchen Hardware & Payment Integrations'],
+      ar: ['القائمة والهوية والألوان', 'طرق الدفع والاستلام المعتمدة لديك'],
+      en: ['Menu, branding and colours', 'The payment and pickup methods you accept'],
     },
     supportIncluded: {
-      ar: ['تدريب كامل لطاقم الكاشير والمطبخ', 'دعم فني مستمر وتحديثات أسبوعية'],
-      en: ['Staff & Kitchen Training Onboarding', 'Continuous Technical SLA & Upgrades'],
+      ar: ['تدريب طاقم الاستقبال والمطبخ', 'دعم فني وتحديثات حسب اتفاقية الخدمة'],
+      en: ['Training for front-of-house and kitchen staff', 'Technical support and updates under the service agreement'],
     },
     demoUrl: 'https://pizza-demo.novixa.dev/',
-    demoLabel: { ar: 'تجربة النظام المباشر (بيتزا نوڤا)', en: 'Try Live System (Pizza Nova)' },
+    demoLabel: { ar: 'جرّب المطعم التجريبي (بيتزا نوڤا)', en: 'Try the sample restaurant (Pizza Nova)' },
     demoLinks: [
       {
-        label: { ar: 'نظام مطعم بيتزا نوڤا (ديمو الطلب المسبق والقائمة الرقمية)', en: 'Pizza Nova Live Ordering & Digital Menu Demo' },
+        label: { ar: 'بيتزا نوڤا — مطعم تجريبي ببيانات وهمية (الطلب المسبق والقائمة)', en: 'Pizza Nova — sample restaurant with synthetic data (order-ahead & menu)' },
         url: 'https://pizza-demo.novixa.dev/',
       },
     ],
@@ -1382,12 +1424,21 @@ export const PRODUCTS: Product[] = [
       en: 'Automated Booking & Schedule Management System',
     },
     description: {
-      ar: 'حل مخصص للعيادات، الصالونات، الفنادق والمراكز التي تعتمد على الجدولة. يتيح للعميل اختيار الوقت والدفع وتلقي التذكير تلقائياً.',
-      en: 'Engineered for service businesses, clinics, and venues to handle seamless calendar bookings, deposit payments, and WhatsApp status alerts.',
+      ar: 'نظام حجز مواعيد للعيادات والصالونات والمراكز التي تعمل بالمواعيد: يختار العميل الخدمة ومقدّمها والوقت المتاح، ويتلقى تأكيداً وتذكيراً، ويدير الفريق الجداول من لوحة واحدة.',
+      en: 'Appointment booking for clinics, salons and appointment-led centres: the customer picks the service, the provider and an open slot, receives a confirmation and a reminder, and the team runs the schedules from one dashboard.',
     },
-    status: 'DEMO',
-    statusLabel: { ar: 'عرض تجريبي متاح (DEMO)', en: 'Demo Available' },
+    status: 'GUIDED_DEMO',
     category: { ar: 'منصات التشغيل والخدمات', en: 'Service Automation' },
+    cta: {
+      heading: {
+        ar: 'تريد أن ترى نظام الحجوزات على مواعيدك أنت؟',
+        en: 'Want to see the booking system on your own schedule?',
+      },
+      body: {
+        ar: 'لا توجد نسخة تجريبية عامة بعد؛ نعرض النظام في جلسة موجّهة على مثال قريب من نشاطك، ونحدد معك قنوات التذكير وطريقة العربون المناسبة.',
+        en: 'There is no public demo yet; we walk you through it in a guided session on an example close to your business, and settle the reminder channels and deposit method with you.',
+      },
+    },
     targetAudience: {
       ar: 'المراكز الطبية والعيادات، مراكز التجميل والاسترخاء، المعاهد، واستوديوهات التصوير',
       en: 'Medical clinics, wellness & beauty centers, academies, and photo studios',
@@ -1397,21 +1448,21 @@ export const PRODUCTS: Product[] = [
       en: 'Ending double-bookings, customer no-shows, and manual scheduling chats.',
     },
     businessValue: {
-      ar: 'خفض نسبة الغياب بـ 80% وتأكيد الحجوزات بعربون فوري دون تدخل بشري.',
-      en: '80% no-show drop with automated deposits and WhatsApp sync.',
+      ar: 'جدول واضح بلا تضارب، وتذكير قبل الموعد، وخيار عربون يقلّل الحجوزات غير الجادة.',
+      en: 'A clear schedule without double-bookings, a reminder before each appointment, and an optional deposit that discourages casual no-shows.',
     },
     features: {
       ar: [
         'مزامنة فورية للتقويم مع تحديد أوقات العمل والراحة للموظفين',
-        'دفع العربون الإلكتروني لتأكيد جدية الحجز ومنع الإلغاء المفاجئ',
-        'إرسال رسائل التذكير وتأكيد الحضور عبر الواتساب آلياً',
+        'خيار عربون لتأكيد الحجز (طريقة الدفع تُحدَّد عند التنفيذ)',
+        'رسائل تأكيد وتذكير بالموعد عبر القناة التي تُعتمد عند التنفيذ',
         'لوحة تحكم لإدارة مقدمي الخدمة والأقسام والصالات',
         'سجل كامل لبيانات العملاء وحساب العائد على كل موظف',
       ],
       en: [
         'Live calendar synchronization with custom working slots and breaks',
-        'Upfront online deposit locks to prevent cancellations',
-        'Automated WhatsApp & SMS appointment reminders',
+        'Optional deposit to confirm a booking (payment method agreed at setup)',
+        'Confirmation and reminder messages over the channel agreed at setup',
         'Multi-staff & resource availability allocation',
         'Client profile management and revenue tracking per service provider',
       ],
@@ -1421,7 +1472,7 @@ export const PRODUCTS: Product[] = [
       en: ['Medical Clinics', 'Hotels & Resorts', 'Beauty & Wellness', 'Training Centers'],
     },
     metrics: [
-      { label: { ar: 'تأكيد المواعيد', en: 'Appointment confirmation' }, value: { ar: 'تذكير تلقائي عبر الواتساب ودفع عربون', en: 'Automatic WhatsApp reminders and deposits' } },
+      { label: { ar: 'تأكيد المواعيد', en: 'Appointment confirmation' }, value: { ar: 'تأكيد وتذكير قبل الموعد', en: 'Confirmation and reminder before each slot' } },
     ],
     demoUrl: '/contact',
     accentColor: '#0EA5E9',
@@ -1440,12 +1491,21 @@ export const PRODUCTS: Product[] = [
       en: 'Enterprise Employee Sentiment & Operational Intelligence Platform',
     },
     description: {
-      ar: 'منصة سحابية مخصصة للشركات تحول الملاحظات والمقترحات والشكاوى اليومية للموظفين إلى مؤشرات قياس أداء واضحة وتوصيات قابلة للتنفيذ.',
-      en: 'A modern B2B SaaS platform that captures real-time employee feedback, anonymizes concerns, and categorizes operational gaps into actionable dashboards.',
+      ar: 'مفهوم منتج قيد الاكتشاف: قناة يرسل فيها الموظفون ملاحظاتهم ومقترحاتهم، تُصنَّف وتُتابَع حتى الإغلاق، وتصل إلى الإدارة كمؤشرات واضحة. لا يوجد إصدار عامل بعد، والوصف أدناه هو النطاق المقترح لا ميزات مُسلَّمة.',
+      en: 'A product concept in discovery: a channel where employees send feedback and suggestions that are categorised, tracked to closure and surfaced to management as clear indicators. There is no working release yet; what follows is the proposed scope, not shipped features.',
     },
-    status: 'IN DEVELOPMENT',
-    statusLabel: { ar: 'مفهوم معماري قيد التطوير (CONCEPT)', en: 'Concept Architecture' },
-    category: { ar: 'منصات SaaS الإدارية', en: 'Enterprise SaaS' },
+    status: 'CONCEPT',
+    category: { ar: 'مفهوم منتج — قيد الاكتشاف', en: 'Product concept — in discovery' },
+    cta: {
+      heading: {
+        ar: 'هل تحتاج مؤسستك قناة منظمة لملاحظات الموظفين؟',
+        en: 'Does your organisation need a structured channel for staff feedback?',
+      },
+      body: {
+        ar: 'نبض ما زال مفهوماً ولم يُطلق بعد. إن كانت لديك هذه الحاجة فأخبرنا بها: نتحدث مع المؤسسات المهتمة قبل البناء، أو نبني لك حلاً مخصصاً.',
+        en: 'Pulse is still a concept and has not been released. If you have this need, tell us: we talk to interested organisations before building, or we build a custom solution for you.',
+      },
+    },
     targetAudience: {
       ar: 'الشركات والمؤسسات الكبرى، المستشفيات، سلاسل الفروع، والشركات التقنية',
       en: 'Enterprises, hospital chains, retail networks, and technology firms',
@@ -1460,13 +1520,13 @@ export const PRODUCTS: Product[] = [
     },
     features: {
       ar: [
-        'جمع الآراء والحلول بسرية تامة أو بهوية معلنة مع حماية الهوية',
+        'مشاركة باسم أو دون اسم (نموذج حماية الهوية يُصمَّم ويُراجَع قبل أي إطلاق)',
         'تصنيف الملاحظات آلياً (تشغيلي، بيئة عمل، مقترحات نمو)',
         'لوحة قيادة للإدارة مع مؤشر صحة بيئة العمل (Pulse Score)',
         'نظام التصويت والتعليقات التفاعلية ومتابعة حالة معالجة المشكلات',
       ],
       en: [
-        'Anonymized & attributed employee feedback channels',
+        'Named or unnamed feedback (the identity-protection model is designed and reviewed before any release)',
         'Automated classification of topics (Operations, Culture, Growth Ideas)',
         'Executive Pulse Score dashboard and sentiment trends',
         'Internal upvoting and priority resolution tracking',
@@ -1498,11 +1558,20 @@ export const PRODUCTS: Product[] = [
     },
     description: {
       ar: 'أداة سحابية حرة طوّرها مختبر نوڤيكسا لمعالجة وتوضيح وضغط الصور وتحويل الصيغ (WebP, SVG, AVIF, PNG, JPG, ICO, PDF) محلياً داخل المتصفح بأمان وسرعة فائقة دون رفع أي ملف إلى خوادم خارجية، مع دعم معايير الهوية الوطنية ومتاجر سلة وزد.',
-      en: 'A free, privacy-first SaaS utility engineered by Novixa Lab. It compresses, sharpens, resizes, and converts images across WebP, AVIF, PNG, JPG, ICO, and PDF 100% inside your browser with zero server uploads.',
+      en: 'A free, privacy-first tool built by Novixa. It compresses, sharpens, resizes and converts images across WebP, AVIF, PNG, JPG, SVG, ICO and PDF inside your browser, without uploading the files to a server, with presets for ID photos and Salla/Zid stores.',
     },
-    status: 'LIVE',
-    statusLabel: { ar: 'متاح مجاناً للجميع (FREE)', en: 'Free Community Release' },
+    status: 'FREE',
     category: { ar: 'أدوات معالجة الصور الرقمية', en: 'Browser Image Engine' },
+    cta: {
+      heading: {
+        ar: 'جرّب مُحجِّم الآن — مجاناً ودون تسجيل',
+        en: 'Try Muhajim now — free, no sign-up',
+      },
+      body: {
+        ar: 'افتح الأداة وعالج صورك مباشرة. لديك ملاحظة أو صيغة تحتاجها؟ راسلنا.',
+        en: 'Open the tool and process your images straight away. Missing a format or have feedback? Write to us.',
+      },
+    },
     targetAudience: {
       ar: 'المطورون، أصحاب المتاجر الإلكترونية، المصممون، ورواد الأعمال',
       en: 'Developers, e-commerce store owners, designers, and creators',
@@ -1538,8 +1607,8 @@ export const PRODUCTS: Product[] = [
       { label: { ar: 'الخصوصية', en: 'Privacy' }, value: { ar: 'معالجة داخل المتصفح بدون رفع', en: 'Client-side only, no uploads' } },
     ],
     deploymentOptions: {
-      ar: ['متاح مباشرة عبر الويب', 'كود متاح للمراجعة والتطوير'],
-      en: ['Direct Web Access', 'Repository available for community audit'],
+      ar: ['متاح مباشرة عبر الويب دون تثبيت'],
+      en: ['Runs on the web, nothing to install'],
     },
     customizationOptions: {
       ar: ['استخدام فوري بدون قيود', 'إمكانية إرسال المقترحات والتحسينات'],
@@ -1550,7 +1619,7 @@ export const PRODUCTS: Product[] = [
       en: ['Community updates and ongoing iterations'],
     },
     demoUrl: 'https://muhajim.novixa.dev/',
-    demoLabel: { ar: 'تجربة الأداة مباشرة (مجاناً 100%)', en: 'Launch Muhajim Web App (Free)' },
+    demoLabel: { ar: 'افتح مُحجِّم (مجاناً)', en: 'Open Muhajim (free)' },
     demoLinks: [
       {
         label: { ar: 'تشغيل أداة مُحجِّم مباشرة في المتصفح', en: 'Open Muhajim In-Browser Engine' },
@@ -1576,9 +1645,9 @@ export const SOLUTIONS: SolutionCategory[] = [
       ar: ['إدارة الفروع المتعددة والمستودعات', 'ربط الدفع الإلكتروني والفوترة الذكية', 'تحليلات تشغيلية مباشرة ولوحات قيادة', 'نظام صلاحيات متقدم وإدارة الموظفين'],
       en: ['Multi-branch & inventory sync', 'Smart billing & payment gateway integration', 'Live operational metrics & dashboards', 'Role-based access & staff workflows'],
     },
-    businessImpact: { ar: 'تقليل الأخطاء التشغيلية بنسبة 65% وتسريع تنفيذ الطلبات', en: '65% reduction in operational friction & accelerated fulfillment' },
+    businessImpact: { ar: 'أخطاء تشغيلية أقل وطلبات تُنفَّذ بمسار واضح', en: 'Fewer operational errors and orders that follow a clear path' },
     iconName: 'Building2',
-    badge: { ar: 'الأكثر طلباً للشركات', en: 'Enterprise Grade' },
+    badge: { ar: 'للشركات متعددة الأقسام', en: 'Multi-department' },
   },
   {
     id: 'saas',
@@ -1604,7 +1673,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       ar: ['تجربة تسوق فائقة السرعة وشاشات سلسة', 'تكامل مباشر مع شركات الشحن والربط البنكي', 'إدارة سلة المشتريات المعقدة والخصومات', 'نظام إدارة العروض والولاء المتقدم'],
       en: ['Sub-second load speeds & seamless checkout', 'Logistics API & ERP inventory sync', 'Dynamic discounting & promotional engine', 'Custom loyalty & rewards programs'],
     },
-    businessImpact: { ar: 'زيادة معدل التحويل وسرعة إتمام الشراء دون انقطاع', en: 'Higher conversion rates and zero checkout downtime' },
+    businessImpact: { ar: 'تجربة شراء أوضح وأسرع، ومخزون واحد للمتجر والمعرض', en: 'A clearer, faster checkout and one stock for the store and the shop floor' },
     iconName: 'ShoppingCart',
     badge: { ar: 'نمو المبيعات', en: 'High Conversion' },
   },
@@ -1618,7 +1687,7 @@ export const SOLUTIONS: SolutionCategory[] = [
       ar: ['حجز فوري مع منع التعارض الزمني', 'إشعارات واتساب وتنبيهات تأكيد المواعيد', 'إدارة الموارد والصالات والموظفين', 'دفع عربون وإدارة الإلغاء الذكية'],
       en: ['Real-time slot locking with zero conflicts', 'Automated WhatsApp & SMS reminders', 'Resource & staff scheduling dashboard', 'Deposit locks & cancellation logic'],
     },
-    businessImpact: { ar: 'القضاء على تداخل المواعيد وتقليل نسبة عدم الحضور بـ 80%', en: '80% drop in no-shows and complete schedule clarity' },
+    businessImpact: { ar: 'جدول بلا تداخل وتذكير قبل كل موعد', en: 'A schedule without overlaps and a reminder before every appointment' },
     iconName: 'CalendarCheck',
     badge: { ar: 'أتمتة التشغيل', en: 'Automated Flow' },
   },
@@ -1653,13 +1722,13 @@ export const INDUSTRIES: Industry[] = [
       en: ['Unified Kitchen Display System (KDS)', 'Self-service QR ordering & instant payment', 'Automated ingredient depletion tracking'],
     },
     productModules: {
-      ar: ['Novixa Restaurant POS', 'QR Menu Engine', 'Multi-Branch Inventory Sync'],
-      en: ['Novixa Restaurant POS', 'QR Menu Engine', 'Multi-Branch Inventory Sync'],
+      ar: ['Novixa Restaurant', 'شاشة المطبخ (KDS)', 'الطلب المسبق والاستلام'],
+      en: ['Novixa Restaurant', 'Kitchen display (KDS)', 'Order-ahead & pickup'],
     },
     iconName: 'Utensils',
-    sampleStats: [
-      { label: { ar: 'تقليل زحام الطلبات', en: 'Rush Queue Speed' }, value: '2.5x' },
-      { label: { ar: 'تقليل دقة الهدر', en: 'Waste Precision' }, value: '-30%' },
+    measuredBy: [
+      { label: { ar: 'زمن التحضير', en: 'Preparation time' }, value: { ar: 'من وصول الطلب إلى جاهزيته', en: 'From order received to order ready' } },
+      { label: { ar: 'دقة الطلب', en: 'Order accuracy' }, value: { ar: 'نسبة الطلبات المُسلَّمة دون تعديل', en: 'Share of orders delivered without correction' } },
     ],
   },
   {
@@ -1676,13 +1745,13 @@ export const INDUSTRIES: Industry[] = [
       en: ['Automated deposit verify & SMS/WhatsApp sync', 'Unified encrypted electronic patient record (EHR)', 'Patient portal for lab results and prescription access'],
     },
     productModules: {
-      ar: ['Novixa Medical Booking', 'Patient File Manager', 'WhatsApp Health Bot'],
-      en: ['Novixa Medical Booking', 'Patient File Manager', 'WhatsApp Health Bot'],
+      ar: ['Novixa Booking (عرض موجّه)', 'ملف المريض (تطوير مخصص)', 'تذكير المواعيد'],
+      en: ['Novixa Booking (guided demo)', 'Patient file (custom build)', 'Appointment reminders'],
     },
     iconName: 'HeartPulse',
-    sampleStats: [
-      { label: { ar: 'انخفاض الغياب عن المواعيد', en: 'No-Show Reduction' }, value: '80%' },
-      { label: { ar: 'سرعة استرجاع السجل', en: 'File Access Time' }, value: 'Sub-second' },
+    measuredBy: [
+      { label: { ar: 'الحضور', en: 'Attendance' }, value: { ar: 'نسبة المواعيد التي حضرها المريض', en: 'Share of appointments the patient attended' } },
+      { label: { ar: 'الوصول للملف', en: 'File access' }, value: { ar: 'زمن العثور على ملف المريض', en: 'Time to find a patient file' } },
     ],
   },
   {
@@ -1699,13 +1768,13 @@ export const INDUSTRIES: Industry[] = [
       en: ['Real-time multi-location inventory reconciliation', 'Ultra-fast headless commerce checkout', 'Single customer ID & universal loyalty balance'],
     },
     productModules: {
-      ar: ['Novixa Headless Commerce', 'Retail POS Gateway', 'Loyalty Pulse'],
-      en: ['Novixa Headless Commerce', 'Retail POS Gateway', 'Loyalty Pulse'],
+      ar: ['متجر إلكتروني مخصص', 'ربط نقطة البيع بالمخزون', 'برنامج ولاء برقم الهاتف'],
+      en: ['Custom online store', 'POS-to-stock integration', 'Phone-number loyalty programme'],
     },
     iconName: 'Store',
-    sampleStats: [
-      { label: { ar: 'سرعة التحميل', en: 'Page Speed' }, value: '0.4s' },
-      { label: { ar: 'زيادة العودة للشراء', en: 'Repeat Sales' }, value: '+24%' },
+    measuredBy: [
+      { label: { ar: 'سرعة الصفحات', en: 'Page speed' }, value: { ar: 'مؤشرات Core Web Vitals على أجهزة الزوار', en: 'Core Web Vitals on visitors’ devices' } },
+      { label: { ar: 'تطابق المخزون', en: 'Stock match' }, value: { ar: 'الفرق بين مخزون المتجر والمعرض', en: 'Gap between online and in-store stock' } },
     ],
   },
   {
@@ -1722,13 +1791,13 @@ export const INDUSTRIES: Industry[] = [
       en: ['Central property dashboard with live occupancy maps', 'Automated rent reminders via WhatsApp', 'Dedicated broker portal with commission logic'],
     },
     productModules: {
-      ar: ['Novixa Aqar', 'Broker Hub', 'Rent Collection Engine'],
-      en: ['Novixa Aqar', 'Broker Hub', 'Rent Collection Engine'],
+      ar: ['Novixa Aqar', 'لوحة الوكلاء', 'العقود وطلبات الصيانة'],
+      en: ['Novixa Aqar', 'Agent dashboard', 'Leases & maintenance requests'],
     },
     iconName: 'Building2',
-    sampleStats: [
-      { label: { ar: 'سرعة التحصيل', en: 'Collection Speed' }, value: '+40%' },
-      { label: { ar: 'أرشفة العقود', en: 'Document Accuracy' }, value: '100%' },
+    measuredBy: [
+      { label: { ar: 'التحصيل في موعده', en: 'On-time collection' }, value: { ar: 'نسبة الإيجارات المحصَّلة قبل الاستحقاق', en: 'Share of rent collected by its due date' } },
+      { label: { ar: 'متابعة الطلبات', en: 'Request follow-up' }, value: { ar: 'زمن الرد على طلب المعاينة', en: 'Time to answer a viewing request' } },
     ],
   },
 ];
@@ -1750,16 +1819,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     caseStudyType: 'Product Demonstration',
     caseStudyTypeLabel: { ar: 'عرض توضيحي لمنتج (Product Demo)', en: 'Product Demonstration' },
     challenge: {
-      ar: 'كان مركز بلاك سبايدر يعاني من تكدس المشتركين في عطلة نهاية الأسبوع، وصعوبة إدارة حجز غرف VIP، فضلاً عن التأخير في تقديم الوجبات والمشروبات أثناء اللعب مما كان يتسبب في ضياع إيرادات تشغيلية.',
-      en: 'Black Spider struggled with weekend customer congestion, manual VIP room scheduling, untracked extra playing minutes, and delayed F&B fulfillment during active gameplay.',
+      ar: 'سيناريو العرض: صالة ألعاب تزدحم في عطلة نهاية الأسبوع، وتُدار حجوزات غرف VIP يدوياً، وتتأخر طلبات الوجبات أثناء اللعب.',
+      en: 'Demo scenario: a gaming lounge that gets crowded at weekends, books VIP rooms by hand, and serves food late during play.',
     },
     strategy: {
       ar: 'تصميم منصة نظام تشغيل ألعاب مخصص يدمج شاشات الحجز المسبق عبر الجوال، مع نظام توقيت أجهزة تلقائي ورابط طلبات سريعة من شاشة اللاعب.',
       en: 'Engineered an integrated gaming lounge platform combining web pre-booking, automated PC station time locks, and in-seat QR refreshment ordering.',
     },
     solution: {
-      ar: 'قمنا ببناء منصة رقمية شملت متجر حجز أونلاين، لوحة تحكم الصالة المباشرة، ونظام بطولات تلقائي يربط شاشات العرض المركزية بالنتائج.',
-      en: 'Delivered a full-stack system featuring an online seat booking portal, live arena operator dashboard, and dynamic tournament bracket system.',
+      ar: 'يعرض النموذج حجز المقاعد أونلاين، ولوحة تشغيل للصالة، وجدول بطولات — كعرض لإمكانات المنتج لا كمشروع مُسلَّم لعميل.',
+      en: 'The demonstration shows online seat booking, a lounge operator dashboard and a tournament bracket — a showcase of product capability, not a project delivered to a client.',
     },
     features: {
       ar: [
@@ -1796,12 +1865,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     caseStudyType: 'Concept',
     caseStudyTypeLabel: { ar: 'معمارية مفاهيمية (Concept Architecture)', en: 'Concept Architecture' },
     challenge: {
-      ar: 'كانت المواعيد تلغى بنسبة تصل إلى 35% لغياب التنبيه الذكي وتشتت ملفات المرضى بين ثلاثة فروع مختلفة.',
-      en: 'Aura Medical experienced a 35% appointment no-show rate and lacked a unified medical history system across three specialized clinic branches.',
+      ar: 'سيناريو مفاهيمي: سلسلة عيادات افتراضية بثلاثة فروع، يتغيب مرضاها عن المواعيد لغياب التذكير، وتتوزع ملفاتهم بين الفروع.',
+      en: 'Concept scenario: a hypothetical three-branch clinic group whose patients miss appointments for lack of reminders, with records split across branches.',
     },
     strategy: {
       ar: 'بناء منصة حجز ذكية تلزم العميل بتأكيد الجدية عبر دفع عربون رمزي مع إرسال تذكير تلقائي وتوفير ملف طبي مشفر.',
-      en: 'Built an automated appointment platform with deposit verification, dynamic WhatsApp reminders, and encrypted patient file access.',
+      en: 'An appointment platform with deposit confirmation, reminders before each visit, and controlled access to a shared patient file.',
     },
     solution: {
       ar: 'نظام حجز فائق السرعة يتيح اختيار الطبيب والفرع والوقت المناسب، مع ربط كامل بالواتساب ولوحة الطبيب المباشرة.',
@@ -1822,7 +1891,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     technologies: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS', 'WhatsApp Business API'],
     metrics: [
       { label: { ar: 'انخفاض الغياب عن المواعيد', en: 'No-Show Rate Drop' }, value: '85%' },
-      { label: { ar: 'رضا المرضى الموثق', en: 'Patient Satisfaction' }, value: '98%' },
+      { label: { ar: 'رضا المرضى (هدف السيناريو)', en: 'Patient satisfaction (scenario target)' }, value: '98%' },
     ],
     heroImageTag: 'AURA_MEDICAL_SCREENSHOT',
   },
@@ -1839,8 +1908,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     caseStudyType: 'Prototype',
     caseStudyTypeLabel: { ar: 'نموذج هندسي أولي (Engineering Prototype)', en: 'Engineering Prototype' },
     challenge: {
-      ar: 'تأخر تحديث مواقع السائقين وتخارج العملاء نتيجة غياب التتبع المباشر للطلبات الميدانية.',
-      en: 'Delayed driver location updates and customer friction caused by zero real-time visibility into active delivery routes.',
+      ar: 'سيناريو النموذج الأولي: شركة توصيل لا ترى مواقع سائقيها لحظياً، فيكثر سؤال العملاء عن طلباتهم.',
+      en: 'Prototype scenario: a delivery operation with no live view of its drivers, so customers keep asking where their orders are.',
     },
     strategy: {
       ar: 'بناء غرفة قيادة رقمية لتتبع الأسطول مع تطبيق جوال مبسط للسائقين للتحديث بدون تعقيد.',
@@ -1965,11 +2034,11 @@ export const INSIGHTS: InsightArticle[] = [
     content: {
       ar: [
         'في بداية نمو الأعمال، قد تكون الأنظمة الجاهزة الخيار الأسرع للبدء بتكلفة منخفضة. ولكن عندما تمتلك الشركة متطلبات تشغيلية فريدة أو فروعاً متعددة، يظهر السؤال: هل نبني من الصفر أم نهيئ حلاً جاهزاً؟',
-        'في نوڤيكسا، نقدم كلا الخيارين: إذا كانت حاجتك ضمن الأنشطة الشائعة (مطاعم، حجوزات، عقارات، مخازن)، فإن حلولنا الجاهزة توفر 60% من التكلفة وتطلق في أيام. أما إذا كان نموذج عملك ابتكارياً ومعقداً، فإن البناء المخصص يمنحك أصلاً تقنياً تمتلكه بالكامل.',
+        'في نوڤيكسا، نقدم كلا الخيارين: إذا كانت حاجتك ضمن الأنشطة الشائعة (مطاعم، حجوزات، عقارات، مخازن)، فإن حلولنا الجاهزة تكلّف أقل بكثير من البناء من الصفر وتنطلق في أيام إلى أسابيع. أما إذا كان نموذج عملك ابتكارياً ومعقداً، فإن البناء المخصص يمنحك أصلاً تقنياً تمتلكه بالكامل.',
       ],
       en: [
         'In early business stages, off-the-shelf software offers fast onboarding. However, as operations scale, businesses face the choice between custom development and configurable ready software.',
-        'At Novixa, we offer both: our ready-made foundations get you live in 5–14 days for standard verticals (restaurants, bookings, real estate, inventory), while our custom engineering delivers proprietary assets for unique workflows.',
+        'At Novixa, we offer both: our ready-made foundations get you live in days to weeks for standard verticals (restaurants, bookings, real estate, inventory), while our custom engineering delivers proprietary assets for unique workflows.',
       ],
     },
   },

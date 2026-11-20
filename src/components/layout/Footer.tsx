@@ -4,7 +4,8 @@ import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from '../../context/LanguageContext';
 import { Logo } from '../ui/Logo';
-import { BRAND_INFO } from '../../content/data';
+import { BRAND_INFO, PRODUCTS, READY_SOLUTIONS, SERVICES } from '../../content/data';
+import { statusMeta } from '@/lib/product-status';
 import { CONTACT_EMAIL } from '@/lib/contact-channels';
 import { SOCIAL_LINKS } from '../../data/navigation';
 import {
@@ -19,6 +20,10 @@ import {
   Cpu,
   Zap,
 } from 'lucide-react';
+
+/** The footer lists the services and the solutions that have something to show. */
+const FOOTER_SERVICES = SERVICES;
+const FOOTER_SOLUTIONS = READY_SOLUTIONS.filter((solution) => solution.demoUrl);
 
 const socialIconMap = {
   Facebook: Facebook,
@@ -89,41 +94,16 @@ export const Footer: React.FC = () => {
             </p>
             <nav aria-label={t('الخدمات الهندسية', 'Engineering Services')}>
               <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('تطوير البرمجيات المخصصة', 'Custom Software Development')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('حلول برمجيات الأعمال', 'Business Software Solutions')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('تحديث وترقية الأنظمة القديمة', 'System Modernization')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300 flex items-center gap-1.5">
-                    <span>{t('النشر والبنية التحتية السحابية', 'Deployment & Cloud Infrastructure')}</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('الاستضافة المدارة للبرمجيات', 'Managed Software Hosting')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('الصيانة والدعم الفني (SLA)', 'Maintenance & SLA Support')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/services`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('الأتمتة وتكامل الـ APIs والواتساب', 'Automation & WhatsApp Integrations')}
-                  </Link>
-                </li>
+                {FOOTER_SERVICES.map((service) => (
+                  <li key={service.id}>
+                    <Link
+                      href={`/${language}/services/${service.slug}`}
+                      className="hover:text-blue-400 transition-colors text-slate-300"
+                    >
+                      {t(service.title.ar, service.title.en)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </nav>
           </div>
@@ -135,48 +115,32 @@ export const Footer: React.FC = () => {
             </p>
             <nav aria-label={t('الحلول الجاهزة والمنتجات', 'Solutions & Products')}>
               <ul className="space-y-2 text-xs">
-                <li>
-                  <Link href={`/${language}/solutions`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('نظام إدارة المطاعم والمقاهي (5-14 يوماً)', 'Restaurant System (5–14d)')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/solutions`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('نظام حجز المواعيد والجدولة (5-10 أيام)', 'Booking & Scheduling Hub')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/solutions`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('نظام إدارة المخزون والمستودعات', 'Multi-Branch Inventory')}
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/solutions`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    {t('نظام العيادات والملف الطبي', 'Medical Clinic & Patient Hub')}
-                  </Link>
-                </li>
-                <li className="pt-2 border-t border-slate-800/80">
-                  <Link href={`/${language}/products/aqar`} className="hover:text-blue-400 transition-colors text-slate-300 font-semibold flex items-center justify-between">
-                    <span>Novixa Aqar (عقار)</span>
-                    <span className="text-[10px] bg-teal-950 text-teal-300 px-1.5 py-0.5 rounded border border-teal-800">LIVE</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/products/pulse`} className="hover:text-blue-400 transition-colors text-slate-300 font-semibold flex items-center justify-between">
-                    <span>Novixa Pulse (نبض)</span>
-                    <span className="text-[10px] bg-blue-950 text-blue-300 px-1.5 py-0.5 rounded border border-blue-800">LIVE</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/products/restaurant`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    Novixa Restaurant POS
-                  </Link>
-                </li>
-                <li>
-                  <Link href={`/${language}/products/booking`} className="hover:text-blue-400 transition-colors text-slate-300">
-                    Novixa Booking Engine
-                  </Link>
-                </li>
+                {FOOTER_SOLUTIONS.map((solution) => (
+                  <li key={solution.id}>
+                    <Link
+                      href={`/${language}/solutions/${solution.slug}`}
+                      className="hover:text-blue-400 transition-colors text-slate-300"
+                    >
+                      {t(solution.name.ar, solution.name.en)}
+                    </Link>
+                  </li>
+                ))}
+                {PRODUCTS.map((product, index) => {
+                  const meta = statusMeta(product);
+                  return (
+                    <li key={product.id} className={index === 0 ? 'pt-2 border-t border-slate-800/80' : undefined}>
+                      <Link
+                        href={`/${language}/products/${product.slug}`}
+                        className="hover:text-blue-400 transition-colors text-slate-300 font-semibold flex items-center justify-between gap-2"
+                      >
+                        <span translate="no">{product.name.en}</span>
+                        <span className={`text-[10px] px-1.5 py-0.5 rounded border whitespace-nowrap ${meta.darkBadgeClass}`}>
+                          {t(meta.badge.ar, meta.badge.en)}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           </div>
@@ -333,7 +297,7 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-4 text-slate-300">
             <span className="inline-flex items-center gap-1">
               <Terminal className="w-3.5 h-3.5 text-blue-500" />
-              <span>{t('صُنعت بأعلى معايير هندسة البرمجيات للأعمال', 'Software Engineering & Digital Products · novixa.dev')}</span>
+              <span>{t('هندسة برمجيات ومنتجات رقمية · المكلا، حضرموت', 'Software engineering & digital products · Mukalla, Hadramout')}</span>
             </span>
           </div>
         </div>

@@ -26,6 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { hasPublicBuild, statusMeta } from '@/lib/product-status';
 import { Language } from '@/types';
 
 export function generateStaticParams() {
@@ -68,7 +69,7 @@ export async function generateMetadata({
 
   return constructMetadata({
     title: `${name} — ${isAr ? product.tagline.ar : product.tagline.en}`,
-    eyebrow: product.statusLabel[isAr ? 'ar' : 'en'],
+    eyebrow: statusMeta(product).label[isAr ? 'ar' : 'en'],
     description: desc,
     lang,
     path: `products/${slug}`,
@@ -89,6 +90,8 @@ export default async function ProductDetailPage({
   if (!product) {
     notFound();
   }
+
+  const status = statusMeta(product);
 
   const productJsonLd = generateProductJsonLd({
     name: product.name[isAr ? 'ar' : 'en'],
@@ -144,7 +147,7 @@ export default async function ProductDetailPage({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 text-right rtl:text-right ltr:text-left">
         {/* Breadcrumb Navigation */}
         <nav aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
-          <ol className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+          <ol className="flex items-center gap-2 text-xs text-slate-600 font-mono">
             <li>
               <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
@@ -174,8 +177,8 @@ export default async function ProductDetailPage({
                 <span className="px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-xs font-semibold text-cyan-800 font-arabic">
                   {product.category[isAr ? 'ar' : 'en']}
                 </span>
-                <span className="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-mono text-slate-700">
-                  {product.statusLabel[isAr ? 'ar' : 'en']}
+                <span className={`px-3 py-1 rounded-full border text-xs font-semibold ${status.lightBadgeClass}`}>
+                  {status.label[isAr ? 'ar' : 'en']}
                 </span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-display text-slate-900 tracking-tight leading-snug">
@@ -209,7 +212,7 @@ export default async function ProductDetailPage({
                   href={`/${lang}/contact?product=${product.id}`}
                   className="px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-[#38BDF8]/20 transition-all flex items-center gap-2 cursor-pointer"
                 >
-                  <span>{isAr ? 'طلب عرض تجريبي واستشارة' : 'Request Product Demo'}</span>
+                  <span>{status.requestCta[isAr ? 'ar' : 'en']}</span>
                   <ArrowIcon className="w-4 h-4" />
                 </Link>
               )}
@@ -239,19 +242,20 @@ export default async function ProductDetailPage({
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
             <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3 text-white">
               <div className="space-y-0.5">
-                <span className="text-xs text-cyan-300 font-mono font-medium block">
-                  {isAr ? 'بيئة تشغيلية حقيقية' : 'Live Interactive Environment'}
+                <span className="text-xs text-cyan-300 font-medium block">
+                  {hasPublicBuild(product)
+                    ? product.category[isAr ? 'ar' : 'en']
+                    : isAr
+                      ? 'صورة توضيحية — ليست لقطة من نظام قائم'
+                      : 'Illustrative image — not a screenshot of a shipped system'}
                 </span>
                 <p className="text-sm sm:text-base font-bold font-display">
                   {product.name[isAr ? 'ar' : 'en']}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-xs font-mono text-emerald-300">
-                  {isAr ? 'الخوادم مستقرة 200 OK' : 'Cloud Status 200 OK'}
-                </span>
-              </div>
+              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${status.darkBadgeClass}`}>
+                {status.badge[isAr ? 'ar' : 'en']}
+              </span>
             </div>
           </div>
 
@@ -301,15 +305,13 @@ export default async function ProductDetailPage({
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                   <h2 className="text-base sm:text-lg font-bold text-slate-900 font-display">
-                    {isAr
-                      ? 'البوابات والنسخ الحية المتاحة للتجربة الفورية'
-                      : 'Live Interactive Prototypes & Subdomain Portals'}
+                    {isAr ? 'النسخ التجريبية العامة' : 'Public demos'}
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 font-arabic">
                   {isAr
-                    ? 'يمكنك فحص الأنظمة الحية وتجربة تدفقات العمل لكل بوابة مباشرة عبر الروابط الرسمية:'
-                    : 'Test end-to-end workflows and portal interfaces directly across our official subdomains:'}
+                    ? 'جرّب سير العمل بنفسك. البيانات داخل هذه النسخ وهمية لأغراض العرض فقط.'
+                    : 'Try the workflows yourself. The data inside these demos is synthetic, for demonstration only.'}
                 </p>
               </div>
 
@@ -329,8 +331,8 @@ export default async function ProductDetailPage({
                           <span className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-mono text-cyan-800 font-semibold">
                             {hostname}
                           </span>
-                          <span className="text-[10px] font-medium text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                            {isAr ? 'نشط 200 OK' : 'Active'}
+                          <span className="text-[10px] font-medium text-slate-700 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                            {isAr ? 'بيانات وهمية' : 'Synthetic data'}
                           </span>
                         </div>
                         <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-600 font-arabic transition-colors leading-snug">
@@ -339,7 +341,7 @@ export default async function ProductDetailPage({
                       </div>
 
                       <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between text-xs font-bold text-[#0284C7] group-hover:text-[#0369A1]">
-                        <span>{isAr ? 'فتح البوابة الحية' : 'Launch Portal'}</span>
+                        <span>{isAr ? 'فتح النسخة التجريبية' : 'Open the demo'}</span>
                         <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                       </div>
                     </a>
@@ -349,22 +351,18 @@ export default async function ProductDetailPage({
             </div>
           )}
 
-          {/* 7 Roles Architecture Matrix (If available) */}
-          {product.roles && product.roles.length > 0 && (
+          {/* Role matrix — heading and count come from the product data */}
+          {product.roles && product.roles.length > 0 && product.rolesHeading && (
             <div className="pt-8 border-t border-slate-100 space-y-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <Users className="w-5 h-5 text-blue-600" />
                   <h2 className="text-base sm:text-lg font-bold text-slate-900 font-display">
-                    {isAr
-                      ? 'مصفوفة الأدوار والصلاحيات المخصصة (7 بوابات تشغيلية)'
-                      : 'Role-Based Portals & Access Control Matrix (7 Portals)'}
+                    {product.rolesHeading.title[isAr ? 'ar' : 'en']}
                   </h2>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 font-arabic">
-                  {isAr
-                    ? 'صممت المنظومة لتخدم كامل سلسلة القيمة العقارية عبر واجهات مستقلة وصلاحيات أمان صارمة:'
-                    : 'Engineered to empower the entire real estate value chain with dedicated user portals and granular RBAC:'}
+                  {product.rolesHeading.intro[isAr ? 'ar' : 'en']}
                 </p>
               </div>
 
@@ -377,9 +375,9 @@ export default async function ProductDetailPage({
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between">
                         <span className="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold flex items-center justify-center font-mono">
-                          0{idx + 1}
+                          {String(idx + 1).padStart(2, '0')}
                         </span>
-                        <span className="text-[10px] font-mono text-slate-500 uppercase">
+                        <span className="text-[10px] font-mono text-slate-600 uppercase">
                           {r.title.en}
                         </span>
                       </div>
@@ -448,7 +446,7 @@ export default async function ProductDetailPage({
 
               {product.metrics && product.metrics.length > 0 && (
                 <div className="pt-4 border-t border-slate-200 space-y-2.5">
-                  <span className="text-[10px] text-slate-500 font-mono uppercase font-semibold block">
+                  <span className="text-[10px] text-slate-600 font-mono uppercase font-semibold block">
                     {isAr ? 'مؤشرات القدرات التشغيلية:' : 'Operational highlights:'}
                   </span>
                   <div className="grid grid-cols-1 gap-2">
@@ -498,7 +496,7 @@ export default async function ProductDetailPage({
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold text-slate-500 uppercase">
+                        <span className="text-xs font-mono font-bold text-slate-600 uppercase">
                           Tier 0{idx + 1}
                         </span>
                         <span className="px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 font-display">
@@ -525,7 +523,7 @@ export default async function ProductDetailPage({
                           </li>
                         ))}
                       </ul>
-                      <div className="pt-2 text-[10px] text-slate-500 font-arabic border-t border-slate-100">
+                      <div className="pt-2 text-[10px] text-slate-600 font-arabic border-t border-slate-100">
                         <span className="font-semibold">{isAr ? 'ملائم لـ: ' : 'Ideal for: '}</span>
                         {isAr ? tier.idealFor.ar : tier.idealFor.en}
                       </div>
@@ -584,7 +582,7 @@ export default async function ProductDetailPage({
                           </li>
                         ))}
                       </ul>
-                      <div className="pt-2 text-[10px] text-slate-500 font-arabic border-t border-blue-100">
+                      <div className="pt-2 text-[10px] text-slate-600 font-arabic border-t border-blue-100">
                         <span className="font-semibold">{isAr ? 'ملائم لـ: ' : 'Ideal for: '}</span>
                         {isAr ? tier.idealFor.ar : tier.idealFor.en}
                       </div>
@@ -701,14 +699,10 @@ export default async function ProductDetailPage({
           <div className="p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-950 text-white space-y-4">
             <div className="space-y-2">
               <h2 className="text-lg sm:text-xl font-bold font-display">
-                {isAr
-                  ? 'جاهز لنشر منظومتك العقارية أو تخصيص نسختك الخاصة؟'
-                  : 'Ready to deploy or customize your operational system?'}
+                {product.cta.heading[isAr ? 'ar' : 'en']}
               </h2>
               <p className="text-xs sm:text-sm text-slate-300 font-arabic max-w-2xl leading-relaxed">
-                {isAr
-                  ? 'تواصل معنا مباشرة لنناقش متطلباتك التشغيلية، ونختار الحزمة المناسبة لنشاطك، ونبدأ في تهيئة بيئة العمل ونشر النظام خلال الجدول الزمني المحدد.'
-                  : 'Get in touch directly to discuss your operational requirements, choose the right delivery package, and provision your isolated environment.'}
+                {product.cta.body[isAr ? 'ar' : 'en']}
               </p>
             </div>
 
@@ -737,7 +731,7 @@ export default async function ProductDetailPage({
         <div className="pt-2">
           <Link
             href={`/${lang}/products`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-cyan-700 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-cyan-700 transition-colors"
           >
             <ArrowIcon className="w-4 h-4" />
             <span>{isAr ? 'العودة لكتالوج المنتجات والمنصات' : 'Back to Product Catalog'}</span>

@@ -53,13 +53,13 @@ export const SolutionsView: React.FC = () => {
         {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <h1 className="text-2xl sm:text-4xl lg:text-4xl font-extrabold font-display text-slate-900 tracking-tight leading-snug">
-            {t('قواعد برمجية مجربة تطلق أعمالك في أيام معدودة.', 'Turnkey software foundations engineered for fast launch.')}
+            {t('أساس برمجي جاهز نهيّئه لنشاطك بدل البناء من الصفر.', 'A ready software foundation, configured for your business instead of built from scratch.')}
           </h1>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed font-arabic max-w-2xl mx-auto">
             {t(
-              'بدلاً من البدء من الصفر وتحمل تكاليف باهظة وأشهر من الانتظار، نوفر أنظمة تشغيل متكاملة للقطاعات الأكثر طلباً، قابلة للتهيئة والتخصيص بهويتك ونشرها خلال 5 إلى 14 يوماً.',
-              'Instead of starting every business project from scratch, Novixa provides proven software foundations configured, branded, localized, and deployed in 5–14 days.'
+              'بعض هذه الحلول له نسخة تجريبية حية اليوم (المطاعم والعقارات)، وأحدها يُعرض في جلسة موجّهة، والبقية نبنيها عند الطلب على أساسنا الهندسي. كل بطاقة توضّح حالتها.',
+              'Some of these solutions have a live public demo today (restaurants and real estate), one is shown in a guided session, and the rest we build on request on our engineering foundation. Each card states which.'
             )}
           </p>
         </div>

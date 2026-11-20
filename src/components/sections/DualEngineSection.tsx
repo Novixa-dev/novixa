@@ -117,7 +117,7 @@ export const DualEngineSection = ({ lang }: { lang: Language }) => {
 
             {/* Bottom Card Actions */}
             <div className="pt-4 border-t border-slate-100 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+              <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                 <span>{t('نموذج التسعير والتسليم:', 'Engagement Model:')}</span>
                 <span className="text-blue-700 font-bold">{t('نطاق مخصص / تسليم مرحلي', 'Custom Scope / Phased Sprints')}</span>
               </div>
@@ -154,7 +154,7 @@ export const DualEngineSection = ({ lang }: { lang: Language }) => {
                 <p className="text-slate-600 text-sm leading-relaxed font-arabic">
                   {t(
                     'قواعد برمجية مجربة ومكتملة الميزات للأنشطة التجارية الشائعة (المطاعم، الحجوزات، المتاجر، العيادات، العقارات) نخصصها بهويتك وننشرها على نطاقك خلال أيام معدودة.',
-                    'Production-tested turnkey software foundations for standard business verticals, configured with your branding and deployed on your domain in 5–14 days.'
+                    'Tested software foundations for common business types, configured with your branding and deployed on your domain in a matter of days.'
                   )}
                 </p>
               </div>
@@ -195,7 +195,7 @@ export const DualEngineSection = ({ lang }: { lang: Language }) => {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
-                    <span>{t('توفير أكثر من 60% من تكاليف التطوير البرمجي من الصفر مع الحفاظ على الجودة', 'Save over 60% compared to ground-up bespoke development')}</span>
+                    <span>{t('تكلفة أقل بكثير من البناء من الصفر، لأن الأساس مبني ومختبر مسبقاً', 'Costs far less than a ground-up build, because the foundation already exists')}</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
@@ -212,8 +212,8 @@ export const DualEngineSection = ({ lang }: { lang: Language }) => {
             {/* Bottom Card Actions */}
             <div className="pt-4 border-t border-slate-100 space-y-3">
               <div className="flex items-center justify-between text-xs font-mono text-slate-500">
-                <span>{t('فترة التسليم النموذجية:', 'Delivery Timeline:')}</span>
-                <span className="text-teal-700 font-bold">{t('5 - 14 يوماً عمل', '5–14 Business Days')}</span>
+                <span>{t('المدة المستهدفة للتهيئة القياسية:', 'Target for a standard setup:')}</span>
+                <span className="text-teal-700 font-bold">{t('5–14 يوم عمل', '5–14 business days')}</span>
               </div>
               <Link
                 href={`/${language}/solutions`}

@@ -109,7 +109,7 @@ export const MaintenanceSupportSection = ({ lang }: { lang: Language }) => {
                 {t('ضمان الاستجابة السريعة للحالات الطارئة', 'Rapid Incident SLA Response Guarantee')}
               </div>
               <div className="text-xs text-slate-500 font-arabic font-medium">
-                {t('استجابة هندسية مباشرة خلال أقل من ساعتين للحالات الحرجة مع مراقبة حية على مدار الساعة.', 'Engineering triage within < 2 hours for critical incidents with 24/7 automated telemetry.')}
+                {t('أوقات الاستجابة للحالات الحرجة ونطاق المراقبة مكتوبة في اتفاقية الخدمة، لا وعوداً عامة.', 'Response times for critical incidents and the monitoring scope are written into the service agreement, not left as general promises.')}
               </div>
             </div>
           </div>
