@@ -179,8 +179,8 @@ export function AdminShell({
             >
               <Database className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" aria-hidden="true" />
               {t(
-                'لا توجد قاعدة بيانات مضبوطة (DATABASE_URL). الطلبات الجديدة تُرسَل بالبريد فقط ولا تُحفظ هنا.',
-                'No database is configured (DATABASE_URL). New enquiries are emailed only and are not stored here.'
+                'لا توجد قاعدة بيانات مضبوطة (DATABASE_URL). الطلبات الجديدة تُرسَل بالبريد فقط ولا تُحفظ هنا، وتعديلات المحتوى والشركاء تُمحى عند إعادة تشغيل الخادم.',
+                'No database is configured (DATABASE_URL). New enquiries are emailed only and are not stored here, and content and partner edits are lost when the server restarts.'
               )}
             </div>
           )}

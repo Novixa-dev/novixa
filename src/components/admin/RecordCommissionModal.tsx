@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Plus, X, DollarSign, Calculator } from 'lucide-react';
 import { recordCommissionAction } from '@/app/admin/actions';
 import type { PartnerItem } from '@/lib/content-store';
+import { commissionCents, formatCents, percentToBasisPoints, usdToCents } from '@/lib/content-store/money';
 
 interface RecordCommissionModalProps {
   partners: PartnerItem[];
@@ -13,14 +14,19 @@ interface RecordCommissionModalProps {
 export function RecordCommissionModal({ partners, lang }: RecordCommissionModalProps) {
   const [open, setOpen] = useState(false);
   const [selectedPartnerId, setSelectedPartnerId] = useState(partners[0]?.id || '');
-  const [saleAmount, setSaleAmount] = useState<number>(10000);
+  const [saleAmount, setSaleAmount] = useState<number>(0);
+  const [rateOverride, setRateOverride] = useState<number | null>(null);
 
   const isAr = lang === 'ar';
   const t = (ar: string, en: string) => (isAr ? ar : en);
 
   const currentPartner = partners.find((p) => p.id === selectedPartnerId) || partners[0];
-  const rate = currentPartner?.defaultCommissionRate || 30;
-  const calculatedCommission = Math.round(saleAmount * (rate / 100));
+  // The partner's agreed rate, unless this sale was agreed differently.
+  const rate = currentPartner?.defaultCommissionRate ?? 0;
+  const appliedRate = rateOverride ?? rate;
+  // Same integer-cent arithmetic the server records, so the preview matches the ledger.
+  const previewCents =
+    saleAmount > 0 && appliedRate > 0 ? commissionCents(usdToCents(saleAmount), percentToBasisPoints(appliedRate)) : 0;
 
   return (
     <>
@@ -77,7 +83,7 @@ export function RecordCommissionModal({ partners, lang }: RecordCommissionModalP
                 <select
                   name="partnerId"
                   value={selectedPartnerId}
-                  onChange={(e) => setSelectedPartnerId(e.target.value)}
+                  onChange={(e) => { setSelectedPartnerId(e.target.value); setRateOverride(null); }}
                   required
                   className="w-full rounded-xl border border-white/[0.08] bg-slate-800/80 px-3.5 py-2.5 text-white focus:border-blue-500 focus:outline-none"
                 >
@@ -100,7 +106,9 @@ export function RecordCommissionModal({ partners, lang }: RecordCommissionModalP
                     value={saleAmount}
                     onChange={(e) => setSaleAmount(Number(e.target.value) || 0)}
                     required
-                    min={1}
+                    min={0.01}
+                    step={0.01}
+                    inputMode="decimal"
                     className="w-full rounded-xl border border-white/[0.08] bg-slate-800/80 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none font-mono"
                   />
                 </div>
@@ -113,8 +121,11 @@ export function RecordCommissionModal({ partners, lang }: RecordCommissionModalP
                     name="commissionRate"
                     defaultValue={rate}
                     key={rate}
-                    min={1}
+                    onChange={(e) => setRateOverride(e.target.value ? Number(e.target.value) : null)}
+                    min={0.01}
                     max={100}
+                    step={0.01}
+                    inputMode="decimal"
                     className="w-full rounded-xl border border-white/[0.08] bg-slate-800/80 px-3.5 py-2.5 text-white placeholder-slate-400 focus:border-blue-500 focus:outline-none font-mono"
                   />
                 </div>
@@ -129,7 +140,7 @@ export function RecordCommissionModal({ partners, lang }: RecordCommissionModalP
                   </span>
                 </div>
                 <div className="font-display text-base font-bold text-emerald-400 font-mono">
-                  ${calculatedCommission.toLocaleString()} USD
+                  {formatCents(previewCents)}
                 </div>
               </div>
 

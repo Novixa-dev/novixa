@@ -177,7 +177,28 @@ export interface CampaignApplicationItem {
 export type CampaignApplicationInput = Omit<CampaignApplicationItem, 'id' | 'submittedAt'>;
 
 /* =========================================================================
-   7. ContentStore Master Interface
+   7. Admin audit trail
+   ========================================================================= */
+
+/**
+ * One privileged change: who did what to which record. Kept for publishing,
+ * partner and financial actions. Never holds secrets or a lead's personal
+ * details — `summary` is a short human description, not a payload dump.
+ */
+export interface AuditEntry {
+  id: string;
+  at: string;
+  actor: string;
+  action: string;
+  entity: string;
+  entityId: string;
+  summary?: string;
+}
+
+export type AuditInput = Omit<AuditEntry, 'id' | 'at'>;
+
+/* =========================================================================
+   8. ContentStore Master Interface
    ========================================================================= */
 
 export interface ContentStore {
@@ -216,10 +237,17 @@ export interface ContentStore {
   getPartner(id: string): Promise<PartnerItem | null>;
   createPartner(input: PartnerInput): Promise<PartnerItem>;
   updatePartner(id: string, patch: Partial<PartnerInput>): Promise<PartnerItem | null>;
+
+  /** Refuses (false) while the partner has commission history: suspend them instead. */
   deletePartner(id: string): Promise<boolean>;
 
   listCommissions(partnerId?: string): Promise<CommissionItem[]>;
+  /**
+   * Records a commission in `pending_review`. The amount is recomputed from the
+   * sale and rate in integer cents; a caller-supplied amount is ignored.
+   */
   recordCommission(input: CommissionInput): Promise<CommissionItem>;
+  /** Null when the record does not exist or the lifecycle forbids the move (see money.ts). */
   updateCommissionStatus(id: string, status: CommissionStatus, notes?: string): Promise<CommissionItem | null>;
 
   // Community Campaigns & Applications
@@ -232,4 +260,8 @@ export interface ContentStore {
   listApplications(campaignId?: string): Promise<CampaignApplicationItem[]>;
   createApplication(input: CampaignApplicationInput): Promise<CampaignApplicationItem>;
   updateApplicationStatus(id: string, status: ApplicationStatus, internalNotes?: string): Promise<CampaignApplicationItem | null>;
+
+  // Audit trail
+  logAudit(input: AuditInput): Promise<void>;
+  listAudit(limit?: number): Promise<AuditEntry[]>;
 }

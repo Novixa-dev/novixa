@@ -1,13 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import {
-  SERVICES,
-  READY_SOLUTIONS,
-  PRODUCTS,
-  INDUSTRIES,
-  CASE_STUDIES,
-  INSIGHTS,
-} from '@/content/data';
-import { FAQ_ITEMS } from '@/content/faq';
+import { buildContentSeed } from './seed';
+import { canTransitionCommission, centsToUsd, commissionCents, percentToBasisPoints, usdToCents } from './money';
 import type {
   CatalogInput,
   CatalogItem,
@@ -31,6 +24,8 @@ import type {
   CampaignApplicationItem,
   ApplicationStatus,
   ContentStore,
+  AuditEntry,
+  AuditInput,
 } from './types';
 
 /**
@@ -49,206 +44,19 @@ export class MemoryContentStore implements ContentStore {
   private readonly commissions = new Map<string, CommissionItem>();
   private readonly campaigns = new Map<string, CampaignItem>();
   private readonly applications = new Map<string, CampaignApplicationItem>();
+  private readonly audit: AuditEntry[] = [];
 
   constructor() {
     this.seed();
   }
 
   private seed(): void {
-    const now = new Date().toISOString();
-
-    // 1. Seed Services
-    SERVICES.forEach((s) => {
-      const id = `service-${s.id}`;
-      this.catalog.set(id, {
-        id,
-        kind: 'service',
-        slug: s.slug,
-        title: s.title,
-        description: s.subtitle,
-        categoryBadge: s.categoryBadge,
-        tags: s.deliverables.ar || [],
-        features: s.capabilities.ar || [],
-        publicRoute: `/services/${s.slug}`,
-        status: 'active',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 2. Seed Solutions
-    READY_SOLUTIONS.forEach((s) => {
-      const id = `solution-${s.id}`;
-      this.catalog.set(id, {
-        id,
-        kind: 'solution',
-        slug: s.slug,
-        title: s.name,
-        description: s.tagline,
-        categoryBadge: s.badge,
-        tags: [s.deliveryTimelineBadge.ar],
-        features: s.features.ar || [],
-        deliveryTimelineBadge: s.deliveryTimelineBadge,
-        publicRoute: `/solutions/${s.slug}`,
-        status: 'active',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 3. Seed Products
-    PRODUCTS.forEach((p) => {
-      const id = `product-${p.id}`;
-      this.catalog.set(id, {
-        id,
-        kind: 'product',
-        slug: p.slug,
-        title: p.name,
-        description: p.tagline,
-        categoryBadge: p.statusLabel,
-        tags: [p.category.ar],
-        features: p.features?.ar || [],
-        publicRoute: `/products/${p.slug}`,
-        status: 'active',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 4. Seed Industries
-    INDUSTRIES.forEach((ind) => {
-      const id = `industry-${ind.id}`;
-      this.catalog.set(id, {
-        id,
-        kind: 'industry',
-        slug: ind.slug,
-        title: ind.name,
-        description: ind.description,
-        categoryBadge: { ar: 'قطاع متخصص', en: 'Industry Vertical' },
-        tags: ind.productModules.ar || [],
-        features: ind.solutions.ar || [],
-        publicRoute: `/industries/${ind.slug}`,
-        status: 'active',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 5. Seed FAQs
-    FAQ_ITEMS.forEach((faq, index) => {
-      this.faqs.set(faq.id, {
-        id: faq.id,
-        topic: faq.topic,
-        question: faq.question,
-        answer: faq.answer,
-        order: index + 1,
-        status: 'published',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 6. Seed Insights
-    INSIGHTS.forEach((ins) => {
-      this.insights.set(ins.id, {
-        id: ins.id,
-        slug: ins.slug,
-        title: ins.title,
-        excerpt: ins.excerpt,
-        category: ins.category,
-        readTime: ins.readTime,
-        date: ins.date,
-        authorName: ins.author.name,
-        authorRole: ins.author.role,
-        status: 'published',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 7. Seed Case Studies
-    CASE_STUDIES.forEach((cs) => {
-      this.caseStudies.set(cs.id, {
-        id: cs.id,
-        slug: cs.slug,
-        client: cs.client,
-        title: cs.title,
-        industry: cs.industry,
-        location: cs.location,
-        caseStudyTypeLabel: cs.caseStudyTypeLabel,
-        challenge: cs.challenge,
-        solution: cs.solution,
-        technologies: cs.technologies,
-        statusLabel: cs.caseStudyTypeLabel,
-        status: 'published',
-        createdAt: now,
-        updatedAt: now,
-      });
-    });
-
-    // 8. Seed Default Approved Community Campaigns (Master Prompt §13)
-    const eventCampaign: CampaignItem = {
-      id: 'campaign-events',
-      slug: 'community-events-websites',
-      title: {
-        ar: 'مواقع مجانية للفعاليات والمبادرات المعرفية والشبابية',
-        en: 'Free Websites for Community & Scientific Events',
-      },
-      description: {
-        ar: 'مبادرة نوڤيكسا لتطوير منصات ويب احترافية مخصصة للفعاليات والمؤتمرات غير الربحية في حضرموت واليمن.',
-        en: 'Novixa initiative granting custom event landing pages to non-profit scientific and cultural youth events.',
-      },
-      eligibility: {
-        ar: 'فعاليات ومؤتمرات علمية وثقافية ومبادرات شبابية غير ربحية ذات أثر مجتمعي واضح.',
-        en: 'Non-profit academic, cultural, or youth initiatives with verified community impact.',
-      },
-      quotaLimit: 5,
-      status: 'active',
-      startDate: '2026-10-01',
-      endDate: '2026-12-31',
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.campaigns.set(eventCampaign.id, eventCampaign);
-
-    const devGiftCampaign: CampaignItem = {
-      id: 'campaign-dev-gifts',
-      slug: 'developer-gifts-portfolio',
-      title: {
-        ar: 'هدية نوڤيكسا التقنية — مواقع شخصية للمطورين والطلاب المتميزين',
-        en: 'A Technical Gift from Novixa — Personal Websites for Developers',
-      },
-      description: {
-        ar: 'مساعدة مطوري البرمجيات والطلاب الواعدين في بناء ملف أعمال رقمي (Portfolio) احترافي يدعم انطلاقتهم المهنية.',
-        en: 'Helping promising software developers and students craft verified portfolio websites.',
-      },
-      eligibility: {
-        ar: 'مطورون وطلاب علوم حاسوب يمتلكون مشاريع برمجية حقيقية ويرغبون في بوابة عرض احترافية.',
-        en: 'Developers and CS students with active repositories seeking professional career portfolios.',
-      },
-      quotaLimit: 10,
-      status: 'active',
-      startDate: '2026-10-01',
-      endDate: '2026-11-30',
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.campaigns.set(devGiftCampaign.id, devGiftCampaign);
-
-    // 9. Seed Default Partner Reference (Master Prompt §12 - 30% baseline)
-    const initialPartner: PartnerItem = {
-      id: 'partner-default',
-      name: 'شريك استشاري معتمد',
-      email: 'partners@novixa.dev',
-      company: 'شبكة شركاء الأعمال',
-      referralCode: 'NVX-PARTNER-30',
-      defaultCommissionRate: 30,
-      status: 'active',
-      agreementNotes: 'الاتفاقية الافتراضية المعتمدة بنسبة عمولة 30% على صفقات التراخيص والحلول المؤهلة',
-      createdAt: now,
-      updatedAt: now,
-    };
-    this.partners.set(initialPartner.id, initialPartner);
+    const seed = buildContentSeed();
+    for (const item of seed.catalog) this.catalog.set(item.id, item);
+    for (const item of seed.faqs) this.faqs.set(item.id, item);
+    for (const item of seed.insights) this.insights.set(item.id, item);
+    for (const item of seed.caseStudies) this.caseStudies.set(item.id, item);
+    for (const item of seed.campaigns) this.campaigns.set(item.id, item);
   }
 
   /* ================= CATALOG CRUD ================= */
@@ -505,6 +313,9 @@ export class MemoryContentStore implements ContentStore {
   }
 
   async deletePartner(id: string): Promise<boolean> {
+    for (const commission of this.commissions.values()) {
+      if (commission.partnerId === id) return false;
+    }
     return this.partners.delete(id);
   }
 
@@ -519,8 +330,13 @@ export class MemoryContentStore implements ContentStore {
   async recordCommission(input: CommissionInput): Promise<CommissionItem> {
     const now = new Date().toISOString();
     const id = `comm-${randomUUID().slice(0, 8)}`;
+    const saleCents = usdToCents(input.saleAmountUsd);
     const item: CommissionItem = {
       ...input,
+      saleAmountUsd: centsToUsd(saleCents),
+      commissionAmountUsd: centsToUsd(commissionCents(saleCents, percentToBasisPoints(input.commissionRate))),
+      status: 'pending_review',
+      paidAt: undefined,
       id,
       recordedAt: now,
     };
@@ -530,7 +346,7 @@ export class MemoryContentStore implements ContentStore {
 
   async updateCommissionStatus(id: string, status: CommissionStatus, notes?: string): Promise<CommissionItem | null> {
     const existing = this.commissions.get(id);
-    if (!existing) return null;
+    if (!existing || !canTransitionCommission(existing.status, status)) return null;
     const updated: CommissionItem = {
       ...existing,
       status,
@@ -620,5 +436,16 @@ export class MemoryContentStore implements ContentStore {
     };
     this.applications.set(id, updated);
     return updated;
+  }
+
+  /* ================= AUDIT ================= */
+
+  async logAudit(input: AuditInput): Promise<void> {
+    this.audit.unshift({ ...input, id: `audit-${randomUUID().slice(0, 8)}`, at: new Date().toISOString() });
+    if (this.audit.length > 500) this.audit.length = 500;
+  }
+
+  async listAudit(limit = 50): Promise<AuditEntry[]> {
+    return this.audit.slice(0, limit);
   }
 }

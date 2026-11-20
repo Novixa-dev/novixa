@@ -613,3 +613,83 @@ If these are real commitments, keep them and record them in `IMPLEMENTATION_PLAN
 - **Lead CSVs** (`novixa-*-leads.csv`) with business phone numbers sit in the repository root. The repo is private today; move them out before it ever becomes public.
 - `npm run format:check` reports 181 unformatted files; CI does not run it. Either run `npm run format` once in its own commit or drop the script.
 
+
+---
+
+## 7. Audit entry — 2026-11-20: the admin's content side
+
+**Scope:** the admin dashboard's content, partner and campaign modules, against `main` @ `65512b2`.
+- **Baseline before changes:** typecheck and lint clean, 165 unit tests, build clean, 180 browser tests (12 skipped).
+- **After:** 176 unit tests + 23 PostgreSQL integration tests (191 run together against a real PostgreSQL 16), and 189 browser tests (the same 12 skipped). Lighthouse on `/ar/faq` and `/en/faq`: 100/100/100 (accessibility, best practices, SEO).
+
+### P0-3 · Everything edited in the admin's content modules vanished on restart — FIXED
+
+**Affected modules:** catalog, FAQs, articles, case studies, partners, commissions and campaigns. All of them were held only in process memory (`MemoryContentStore`). Every deploy, crash or restart silently threw away every edit, partner and commission. The commission ledger was a financial record with no durable storage at all.
+
+`docs/ADMIN_CRUD_ARCHITECTURE.md` described a `PostgresContentStore`; no such class existed.
+
+**Fix:** it now does (`src/lib/content-store/postgres-store.ts`, migration 3).
+- `DATABASE_URL` selects it, exactly as for leads.
+- Content documents are stored as JSONB.
+- The ledger has its own table: integer cents, basis points, CHECK constraints, and a foreign key that stops a partner with history from being deleted.
+- Reads and writes go through a transaction with `FOR UPDATE`, so two admins saving at once cannot lose an edit.
+- **Seeding:** the seed comes from the site's own content and is idempotent through a `content_seeds` register. An edited seed is never overwritten, and a deleted one never comes back.
+
+All of this is proven against a real PostgreSQL (`tests/content-store.integration.test.ts`).
+
+### P1-13 · Commission money was floating-point and could skip review — FIXED
+
+**Before:**
+- Amounts were `Number()` dollars multiplied by `rate / 100`.
+- A new commission was created already `approved`.
+- Any status could be set from any status: "paid" straight from review, or back out of "reversed".
+- A rate above 100 % was accepted.
+- A new partner silently defaulted to 30 % when no rate was given.
+
+**Now:**
+- Amounts are parsed from the typed text into integer cents and basis points, and computed with integer arithmetic, rounding half up (`src/lib/content-store/money.ts`).
+- Every commission starts in `pending_review`.
+- An explicit lifecycle is enforced by both stores:
+  - `approved → paid`
+  - `paid → reversed` (for refunds)
+  - nothing ever leaves `reversed`
+- The admin offers only the moves the lifecycle allows.
+- Totals are summed in cents and exclude reversed entries.
+- The preview in the form uses the same arithmetic as the ledger. The browser test checks that USD 1,234.56 at 30 % gives USD 370.37 in both places.
+
+### P1-14 · A fabricated partner and unconfirmed public campaigns were seeded — FIXED
+
+The store seeded a "certified advisory partner" at `partners@novixa.dev`, which exists neither as a partner nor as a mailbox. It also seeded two community campaigns as **active**, with quotas of 5 and 10 places and closing dates. Those are public promises the owner has not confirmed (master prompt §13).
+- The partner seed is removed.
+- The campaigns are seeded as drafts.
+- A unit test fails if either comes back.
+
+### P1-15 · Publishing an FAQ would have broken the public FAQ page — FIXED before it shipped
+
+Making admin-edited FAQs reach `/[lang]/faq` exposed a framework behaviour. With `dynamicParams = false` on the `[lang]` layout:
+- every ISR regeneration of the route failed silently (stuck on `STALE`);
+- an on-demand `revalidatePath` after an admin save answered **404** (`NoFallbackError`).
+
+**Fix:** the FAQ page now renders per request instead (one small store read), with three supporting changes:
+- **Unknown locales:** `src/middleware.ts` answers them with a real 404. A request-time page no longer gets that from the layout, and `/xx/faq` had become a soft 404 served with status 200.
+- **Metadata:** `htmlLimitedBots: /.*/` keeps it in `<head>`. Streamed metadata had dropped SEO to 91: Lighthouse found no meta description.
+- **Resilience:** the page falls back to the source FAQs if the store is unreachable.
+
+`e2e/admin-content.spec.ts` drives the whole path, verified at three viewports:
+1. Write a draft and a published FAQ in the admin.
+2. Only the published one appears publicly.
+3. Both edits appear in the audit trail.
+
+### P2-21 · No record of who changed what — FIXED
+
+Every create, update and delete in the content, partner, commission, campaign and application modules now writes an audit entry: actor, action, record, short summary, never personal data. The entries are shown on `/admin/system`. On Postgres they persist in `admin_audit_log`. An audit write that fails is logged and never reverses the change it describes.
+
+### P2-22 · Admin form values were trusted — FIXED
+
+Catalog kinds, FAQ topics and every status were cast from form input without a check. They are now constrained to their known values, with a safe fallback (drafts rather than published for case studies and campaigns).
+
+### Open — not changed in this pass
+
+- **Public pages other than the FAQ still render from `src/content/data.ts`.** Editing a catalog item, article or case study in the admin is stored durably, but does not yet change the public page. The admin says so nowhere yet; that wiring is the next slice: services, products, articles and work, page by page, each with its 404 guard and a browser test.
+- **Campaign applications** have an admin review workflow, but no public application form submits into it yet.
+- **Admin modals** do not declare `role="dialog"` or trap focus (only `QuickReplyModal` does).

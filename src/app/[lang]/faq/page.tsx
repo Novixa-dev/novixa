@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import {
   constructMetadata,
   generateBreadcrumbJsonLd,
@@ -9,6 +10,17 @@ import { FAQ_ITEMS, FAQ_TOPICS, type FaqItem } from '@/content/faq';
 import { getContentStore } from '@/lib/content-store';
 import { MessageSquare } from 'lucide-react';
 import { Language } from '@/types';
+
+// FAQs are edited in the admin, so the page renders per request from the
+// content store (a single small read) and an admin's save is visible on the
+// next page view.
+//
+// Not ISR: with `dynamicParams = false` on the [lang] layout, every
+// regeneration of this route failed — background revalidation left it STALE
+// forever, and the on-demand revalidation after an admin save answered 404
+// (NoFallbackError). Reproduced on Next.js 15.5.27; see
+// e2e/admin-content.spec.ts, which now guards the whole path.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: paramLang } = await params;
@@ -28,15 +40,24 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 export default async function FaqPage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: paramLang } = await params;
+  // Unknown locales never reach here: src/middleware.ts answers them with a
+  // real 404. This is the backstop if the matcher is ever narrowed.
+  if (paramLang !== 'ar' && paramLang !== 'en') notFound();
   const lang: Language = paramLang === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
   const locale = isAr ? 'ar' : 'en';
 
-  const store = getContentStore();
-  const storedFaqs = await store.listFaqs();
-  const activeFaqs = storedFaqs.length > 0
-    ? storedFaqs.filter((f) => f.status !== 'draft')
-    : FAQ_ITEMS;
+  // The admin's published FAQs. If the store cannot be read (database down
+  // during a revalidation), the page falls back to the source FAQs rather than
+  // failing — a slightly stale FAQ beats a broken one.
+  let storedFaqs: Awaited<ReturnType<ReturnType<typeof getContentStore>['listFaqs']>> = [];
+  try {
+    storedFaqs = await getContentStore().listFaqs();
+  } catch (error) {
+    console.error('[faq] content store unavailable, serving source FAQs:', error);
+  }
+  const published = storedFaqs.filter((f) => f.status === 'published');
+  const activeFaqs = storedFaqs.length > 0 ? published : FAQ_ITEMS;
 
   // Built from the same array the page renders, so the markup cannot drift
   // away from the visible answers.

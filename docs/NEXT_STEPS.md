@@ -33,8 +33,8 @@ Read these in this order:
 
 | Item | State |
 |---|---|
-| Code | Production-ready with enhanced Lead Operations Console, priority triage, activity timeline, quick response templates, and UTM marketing attribution. |
-| Verification | Typecheck and lint clean; **159** unit tests passing (13 test files), **8** PostgreSQL integration tests, **171** E2E tests |
+| Code | Production-ready. Lead operations console; **admin content, partners, commission ledger and campaigns now persist in PostgreSQL** (they were memory-only until 2026-11-20 — `PRODUCTION_AUDIT.md` §7), with an audit trail on `/admin/system`. |
+| Verification | Typecheck and lint clean; **176** unit tests, **23** PostgreSQL integration tests (leads + admin content store), **189** E2E tests (12 skipped) — 2026-11-20 |
 | CI | `.github/workflows/ci.yml`: green |
 | Deploy pipeline | `.github/workflows/deploy.yml` + `deploy/` with zero-downtime blue/green Docker deployment and automatic migrations. |
 | Live today | `https://novixa.dev/ar` is **LIVE** and verified healthy (`/api/health` 200 OK with PostgreSQL and mailcow SMTP active). |

@@ -15,7 +15,8 @@ import { requireAdmin } from '@/lib/auth/admin';
 import { AdminShell } from '@/components/admin/AdminShell';
 import { getLeadStore } from '@/lib/leads';
 import { getMailer } from '@/lib/mail';
-import { getAdminLang, translator } from '../i18n';
+import { getContentStore } from '@/lib/content-store';
+import { formatDateTime, getAdminLang, translator } from '../i18n';
 
 export default async function AdminSystemPage() {
   const session = await requireAdmin();
@@ -30,6 +31,15 @@ export default async function AdminSystemPage() {
     ? await store.health()
     : { ok: false, detail: t('غير مضبوطة', 'not configured') };
   const dbLatencyMs = Date.now() - t0;
+
+  const contentStore = getContentStore();
+  let auditTrail: Awaited<ReturnType<typeof contentStore.listAudit>> = [];
+  let auditError = false;
+  try {
+    auditTrail = await contentStore.listAudit(30);
+  } catch {
+    auditError = true;
+  }
 
   const build = process.env.NEXT_PUBLIC_BUILD_SHA || process.env.BUILD_SHA || '';
   const nodeVersion = process.version;
@@ -253,6 +263,58 @@ export default async function AdminSystemPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* Admin audit trail: publishing, partner and ledger changes */}
+        <section className="glass-card rounded-2xl border border-white/[0.08] p-5 space-y-3" aria-labelledby="audit-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="audit-heading" className="font-display text-sm font-bold text-white leading-snug flex items-center gap-2">
+              <ShieldCheck className="h-4 w-4 text-blue-400" aria-hidden="true" />
+              {t('سجل التغييرات الإدارية', 'Admin audit trail')}
+            </h2>
+            <span className="text-xs text-slate-400">
+              {contentStore.kind === 'postgres'
+                ? t('محفوظ في قاعدة البيانات', 'Stored in the database')
+                : t('في الذاكرة — يُمحى عند إعادة التشغيل', 'In memory — erased on restart')}
+            </span>
+          </div>
+          {auditError ? (
+            <p role="alert" className="text-sm text-rose-300">
+              {t('تعذّرت قراءة السجل من قاعدة البيانات.', 'The audit trail could not be read from the database.')}
+            </p>
+          ) : auditTrail.length === 0 ? (
+            <p className="text-sm text-slate-400">
+              {t(
+                'لا تغييرات مسجلة بعد. يُسجَّل هنا كل إنشاء وتعديل وحذف في المحتوى والشركاء والعمولات، مع من قام به ومتى.',
+                'No changes recorded yet. Every create, edit and delete of content, partners and commissions is recorded here, with who made it and when.'
+              )}
+            </p>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-start text-xs">
+                <thead className="text-slate-400">
+                  <tr className="border-b border-white/[0.06]">
+                    <th scope="col" className="py-2 pe-3 text-start font-medium">{t('الوقت', 'When')}</th>
+                    <th scope="col" className="py-2 pe-3 text-start font-medium">{t('الإجراء', 'Action')}</th>
+                    <th scope="col" className="py-2 pe-3 text-start font-medium">{t('السجل', 'Record')}</th>
+                    <th scope="col" className="py-2 pe-3 text-start font-medium">{t('التفاصيل', 'Details')}</th>
+                    <th scope="col" className="py-2 text-start font-medium">{t('بواسطة', 'By')}</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.04]">
+                  {auditTrail.map((entry) => (
+                    <tr key={entry.id}>
+                      <td className="py-2 pe-3 whitespace-nowrap text-slate-300">{formatDateTime(new Date(entry.at), lang)}</td>
+                      <td className="py-2 pe-3 font-mono text-blue-300" translate="no">{entry.action}</td>
+                      <td className="py-2 pe-3 font-mono text-slate-300" translate="no">{entry.entityId}</td>
+                      <td className="py-2 pe-3 text-slate-200">{entry.summary ?? '—'}</td>
+                      <td className="py-2 text-slate-400" translate="no">{entry.actor}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </section>
 
         {/* Git & Deployment Information */}

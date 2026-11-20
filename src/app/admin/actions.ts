@@ -18,6 +18,13 @@ import {
   type CampaignStatus,
   type ApplicationStatus,
 } from '@/lib/content-store';
+import {
+  centsToUsd,
+  basisPointsToPercent,
+  isCommissionStatus,
+  parseRateToBasisPoints,
+  parseUsdToCents,
+} from '@/lib/content-store/money';
 import { ADMIN_LANG_COOKIE } from './i18n';
 
 export interface LoginState {
@@ -36,6 +43,39 @@ function secureCookies(): boolean {
 function safeNext(value: FormDataEntryValue | null): string {
   const next = typeof value === 'string' ? value : '';
   return next.startsWith('/admin') && !next.startsWith('//') ? next : '/admin';
+}
+
+/** A form value constrained to a known set; anything else becomes the fallback. */
+function oneOf<T extends string>(value: FormDataEntryValue | null, allowed: readonly T[], fallback: T): T {
+  return typeof value === 'string' && (allowed as readonly string[]).includes(value) ? (value as T) : fallback;
+}
+
+const CATALOG_KINDS = ['service', 'solution', 'product', 'industry'] as const;
+const CATALOG_STATUSES = ['active', 'draft', 'archived'] as const;
+const FAQ_TOPICS = ['engagement', 'delivery', 'ownership', 'operations', 'general'] as const;
+const PUBLISH_STATUSES = ['published', 'draft'] as const;
+const CASE_STUDY_STATUSES = ['published', 'draft', 'archived'] as const;
+const PARTNER_STATUSES = ['active', 'pending', 'suspended'] as const;
+const CAMPAIGN_STATUSES = ['active', 'closed', 'draft'] as const;
+const APPLICATION_STATUSES = ['new', 'in_review', 'accepted', 'waitlisted', 'rejected'] as const;
+
+/**
+ * Records a privileged change in the admin audit trail. A failure to write the
+ * trail is logged, never thrown: the change itself already happened, and
+ * reporting it as failed would invite a duplicate.
+ */
+async function audit(actor: string, action: string, entity: string, entityId: string, summary?: string): Promise<void> {
+  try {
+    await getContentStore().logAudit({ actor, action, entity, entityId, summary });
+  } catch (error) {
+    console.error('[admin] audit write failed:', action, entityId, error);
+  }
+}
+
+/** Drops any cached copy of the public FAQ so an admin change shows on the next view. */
+function revalidatePublicFaq(): void {
+  revalidatePath('/ar/faq');
+  revalidatePath('/en/faq');
 }
 
 export async function login(_previous: LoginState, form: FormData): Promise<LoginState> {
@@ -261,8 +301,8 @@ export async function updateLeadDetails(form: FormData): Promise<void> {
    ========================================================================= */
 
 export async function createCatalogItemAction(form: FormData): Promise<void> {
-  await requireAdmin();
-  const kind = (String(form.get('kind') ?? 'service')) as CatalogKind;
+  const session = await requireAdmin();
+  const kind: CatalogKind = oneOf(form.get('kind'), CATALOG_KINDS, 'service');
   const slug = String(form.get('slug') ?? '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
   const titleAr = String(form.get('titleAr') ?? '').trim();
   const titleEn = String(form.get('titleEn') ?? '').trim();
@@ -283,7 +323,7 @@ export async function createCatalogItemAction(form: FormData): Promise<void> {
 
   const publicRoute = `/${kind === 'service' ? 'services' : kind === 'solution' ? 'solutions' : kind === 'product' ? 'products' : 'industries'}/${slug}`;
 
-  await getContentStore().createCatalog({
+  const created = await getContentStore().createCatalog({
     kind,
     slug,
     title: { ar: titleAr, en: titleEn },
@@ -292,14 +332,15 @@ export async function createCatalogItemAction(form: FormData): Promise<void> {
     tags,
     features,
     publicRoute,
-    status: (form.get('status') as 'active' | 'archived') || 'active',
+    status: oneOf(form.get('status'), CATALOG_STATUSES, 'active'),
   });
 
+  await audit(session.email, 'catalog.create', 'catalog', created.id, titleEn);
   revalidatePath('/admin/services');
 }
 
 export async function updateCatalogItemAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
@@ -307,7 +348,7 @@ export async function updateCatalogItemAction(form: FormData): Promise<void> {
   const titleEn = String(form.get('titleEn') ?? '').trim();
   const descAr = String(form.get('descAr') ?? '').trim();
   const descEn = String(form.get('descEn') ?? '').trim();
-  const status = (String(form.get('status') ?? 'active')) as 'active' | 'archived';
+  const status = oneOf(form.get('status'), CATALOG_STATUSES, 'active');
 
   const tags = String(form.get('tags') ?? '')
     .split(/[,;\n]/)
@@ -328,16 +369,17 @@ export async function updateCatalogItemAction(form: FormData): Promise<void> {
     status,
   });
 
+  await audit(session.email, 'catalog.update', 'catalog', id, `${titleEn} · ${status}`);
   revalidatePath('/admin/services');
 }
 
 export async function deleteCatalogItemAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deleteCatalog(id);
+  if (await getContentStore().deleteCatalog(id)) await audit(session.email, 'catalog.delete', 'catalog', id);
   revalidatePath('/admin/services');
 }
 
@@ -346,8 +388,8 @@ export async function deleteCatalogItemAction(form: FormData): Promise<void> {
    ========================================================================= */
 
 export async function createFaqAction(form: FormData): Promise<void> {
-  await requireAdmin();
-  const topic = (String(form.get('topic') ?? 'engagement')) as FaqTopic;
+  const session = await requireAdmin();
+  const topic: FaqTopic = oneOf(form.get('topic'), FAQ_TOPICS, 'engagement');
   const qAr = String(form.get('questionAr') ?? '').trim();
   const qEn = String(form.get('questionEn') ?? '').trim();
   const aAr = String(form.get('answerAr') ?? '').trim();
@@ -356,29 +398,31 @@ export async function createFaqAction(form: FormData): Promise<void> {
 
   if (!qAr || !qEn || !aAr || !aEn) return;
 
-  await getContentStore().createFaq({
+  const created = await getContentStore().createFaq({
     topic,
     question: { ar: qAr, en: qEn },
     answer: { ar: aAr, en: aEn },
     order: Number.isNaN(order) ? 1 : order,
-    status: (form.get('status') as 'published' | 'draft') || 'published',
+    status: oneOf(form.get('status'), PUBLISH_STATUSES, 'published'),
   });
 
+  await audit(session.email, 'faq.create', 'faq', created.id, qEn);
   revalidatePath('/admin/faq');
+  revalidatePublicFaq();
 }
 
 export async function updateFaqAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  const topic = (String(form.get('topic') ?? 'engagement')) as FaqTopic;
+  const topic: FaqTopic = oneOf(form.get('topic'), FAQ_TOPICS, 'engagement');
   const qAr = String(form.get('questionAr') ?? '').trim();
   const qEn = String(form.get('questionEn') ?? '').trim();
   const aAr = String(form.get('answerAr') ?? '').trim();
   const aEn = String(form.get('answerEn') ?? '').trim();
   const order = Number(form.get('order') ?? 1);
-  const status = (form.get('status') as 'published' | 'draft') || 'published';
+  const status = oneOf(form.get('status'), PUBLISH_STATUSES, 'published');
 
   await getContentStore().updateFaq(id, {
     topic,
@@ -388,17 +432,20 @@ export async function updateFaqAction(form: FormData): Promise<void> {
     status,
   });
 
+  await audit(session.email, 'faq.update', 'faq', id, `${qEn} · ${status}`);
   revalidatePath('/admin/faq');
+  revalidatePublicFaq();
 }
 
 export async function deleteFaqAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deleteFaq(id);
+  if (await getContentStore().deleteFaq(id)) await audit(session.email, 'faq.delete', 'faq', id);
   revalidatePath('/admin/faq');
+  revalidatePublicFaq();
 }
 
 /* =========================================================================
@@ -406,7 +453,7 @@ export async function deleteFaqAction(form: FormData): Promise<void> {
    ========================================================================= */
 
 export async function createInsightAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const slug = String(form.get('slug') ?? '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
   const titleAr = String(form.get('titleAr') ?? '').trim();
   const titleEn = String(form.get('titleEn') ?? '').trim();
@@ -419,7 +466,7 @@ export async function createInsightAction(form: FormData): Promise<void> {
 
   if (!slug || !titleAr || !titleEn) return;
 
-  await getContentStore().createInsight({
+  const created = await getContentStore().createInsight({
     slug,
     title: { ar: titleAr, en: titleEn },
     excerpt: { ar: excerptAr, en: excerptEn },
@@ -428,14 +475,15 @@ export async function createInsightAction(form: FormData): Promise<void> {
     date: new Date().toISOString().slice(0, 10),
     authorName: { ar: 'فريق هندسة نوڤيكسا', en: 'Novixa Engineering' },
     authorRole: { ar: 'استشارات برمجية', en: 'Software Practice' },
-    status: (form.get('status') as 'published' | 'draft') || 'published',
+    status: oneOf(form.get('status'), PUBLISH_STATUSES, 'published'),
   });
 
+  await audit(session.email, 'insight.create', 'insight', created.id, titleEn);
   revalidatePath('/admin/insights');
 }
 
 export async function updateInsightAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
@@ -443,7 +491,7 @@ export async function updateInsightAction(form: FormData): Promise<void> {
   const titleEn = String(form.get('titleEn') ?? '').trim();
   const excerptAr = String(form.get('excerptAr') ?? '').trim();
   const excerptEn = String(form.get('excerptEn') ?? '').trim();
-  const status = (form.get('status') as 'published' | 'draft') || 'published';
+  const status = oneOf(form.get('status'), PUBLISH_STATUSES, 'published');
 
   await getContentStore().updateInsight(id, {
     title: { ar: titleAr, en: titleEn },
@@ -451,16 +499,17 @@ export async function updateInsightAction(form: FormData): Promise<void> {
     status,
   });
 
+  await audit(session.email, 'insight.update', 'insight', id, `${titleEn} · ${status}`);
   revalidatePath('/admin/insights');
 }
 
 export async function deleteInsightAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deleteInsight(id);
+  if (await getContentStore().deleteInsight(id)) await audit(session.email, 'insight.delete', 'insight', id);
   revalidatePath('/admin/insights');
 }
 
@@ -469,7 +518,7 @@ export async function deleteInsightAction(form: FormData): Promise<void> {
    ========================================================================= */
 
 export async function createCaseStudyAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const slug = String(form.get('slug') ?? '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
   const client = String(form.get('client') ?? '').trim();
   const titleAr = String(form.get('titleAr') ?? '').trim();
@@ -488,7 +537,7 @@ export async function createCaseStudyAction(form: FormData): Promise<void> {
     .map((t) => t.trim())
     .filter(Boolean);
 
-  await getContentStore().createCaseStudy({
+  const created = await getContentStore().createCaseStudy({
     slug,
     client,
     title: { ar: titleAr, en: titleEn },
@@ -499,14 +548,15 @@ export async function createCaseStudyAction(form: FormData): Promise<void> {
     solution: { ar: solutionAr, en: solutionEn },
     technologies,
     statusLabel: { ar: statusLabelAr, en: statusLabelEn },
-    status: (form.get('status') as 'published' | 'draft' | 'archived') || 'published',
+    status: oneOf(form.get('status'), CASE_STUDY_STATUSES, 'draft'),
   });
 
+  await audit(session.email, 'case_study.create', 'case_study', created.id, titleEn);
   revalidatePath('/admin/work');
 }
 
 export async function updateCaseStudyAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
@@ -516,7 +566,7 @@ export async function updateCaseStudyAction(form: FormData): Promise<void> {
   const challengeEn = String(form.get('challengeEn') ?? '').trim();
   const solutionAr = String(form.get('solutionAr') ?? '').trim();
   const solutionEn = String(form.get('solutionEn') ?? '').trim();
-  const status = (form.get('status') as 'published' | 'draft' | 'archived') || 'published';
+  const status = oneOf(form.get('status'), CASE_STUDY_STATUSES, 'draft');
 
   await getContentStore().updateCaseStudy(id, {
     title: { ar: titleAr, en: titleEn },
@@ -525,16 +575,17 @@ export async function updateCaseStudyAction(form: FormData): Promise<void> {
     status,
   });
 
+  await audit(session.email, 'case_study.update', 'case_study', id, `${titleEn} · ${status}`);
   revalidatePath('/admin/work');
 }
 
 export async function deleteCaseStudyAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deleteCaseStudy(id);
+  if (await getContentStore().deleteCaseStudy(id)) await audit(session.email, 'case_study.delete', 'case_study', id);
   revalidatePath('/admin/work');
 }
 
@@ -543,96 +594,116 @@ export async function deleteCaseStudyAction(form: FormData): Promise<void> {
    ========================================================================= */
 
 export async function createPartnerAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const name = String(form.get('name') ?? '').trim();
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   const company = String(form.get('company') ?? '').trim() || undefined;
   const referralCode = String(form.get('referralCode') ?? '').trim().toUpperCase();
-  const rate = Number(form.get('rate') ?? 30);
+  const rateBp = parseRateToBasisPoints(String(form.get('rate') ?? ''));
   const agreementNotes = String(form.get('notes') ?? '').trim() || undefined;
 
-  if (!name || !email || !referralCode) return;
+  // No default rate: a partner's terms are whatever was actually agreed.
+  if (!name || !email || !referralCode || rateBp === null) return;
 
-  await getContentStore().createPartner({
+  const created = await getContentStore().createPartner({
     name,
     email,
     company,
     referralCode,
-    defaultCommissionRate: Number.isNaN(rate) || rate <= 0 ? 30 : rate,
-    status: 'active',
+    defaultCommissionRate: basisPointsToPercent(rateBp),
+    status: oneOf(form.get('status'), PARTNER_STATUSES, 'active'),
     agreementNotes,
   });
 
+  await audit(session.email, 'partner.create', 'partner', created.id, `${name} · ${created.defaultCommissionRate}%`);
   revalidatePath('/admin/affiliates');
 }
 
 export async function updatePartnerAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
   const name = String(form.get('name') ?? '').trim();
   const email = String(form.get('email') ?? '').trim().toLowerCase();
-  const rate = Number(form.get('rate') ?? 30);
-  const status = (form.get('status') as PartnerStatus) || 'active';
+  const rateBp = parseRateToBasisPoints(String(form.get('rate') ?? ''));
+  const status: PartnerStatus = oneOf(form.get('status'), PARTNER_STATUSES, 'active');
+  if (!name || !email || rateBp === null) return;
   const agreementNotes = String(form.get('notes') ?? '').trim() || undefined;
 
   await getContentStore().updatePartner(id, {
     name,
     email,
-    defaultCommissionRate: Number.isNaN(rate) || rate <= 0 ? 30 : rate,
+    defaultCommissionRate: basisPointsToPercent(rateBp),
     status,
     agreementNotes,
   });
 
+  await audit(session.email, 'partner.update', 'partner', id, `${name} · ${basisPointsToPercent(rateBp)}% · ${status}`);
   revalidatePath('/admin/affiliates');
 }
 
 export async function deletePartnerAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deletePartner(id);
+  const store = getContentStore();
+  if (await store.deletePartner(id)) {
+    await audit(session.email, 'partner.delete', 'partner', id);
+  } else if (await store.updatePartner(id, { status: 'suspended' })) {
+    // A partner with commission history is never deleted — the ledger must keep
+    // pointing at someone. Suspending is the closest honest equivalent.
+    await audit(session.email, 'partner.suspend', 'partner', id, 'has commission history; suspended instead of deleted');
+  }
   revalidatePath('/admin/affiliates');
 }
 
 export async function recordCommissionAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const partnerId = String(form.get('partnerId') ?? '').trim();
   const partner = await getContentStore().getPartner(partnerId);
   if (!partner) return;
 
   const leadId = String(form.get('leadId') ?? '').trim() || undefined;
-  const saleAmountUsd = Number(form.get('saleAmountUsd') ?? 0);
-  const commissionRate = Number(form.get('commissionRate') ?? partner.defaultCommissionRate);
-  if (saleAmountUsd <= 0 || commissionRate <= 0) return;
+  // Integer cents and basis points from the typed text — never a float multiply.
+  const saleCents = parseUsdToCents(String(form.get('saleAmountUsd') ?? ''));
+  const rateInput = String(form.get('commissionRate') ?? '').trim();
+  const rateBp = rateInput ? parseRateToBasisPoints(rateInput) : parseRateToBasisPoints(String(partner.defaultCommissionRate));
+  if (saleCents === null || rateBp === null) return;
 
-  const commissionAmountUsd = Math.round((saleAmountUsd * (commissionRate / 100)) * 100) / 100;
-
-  await getContentStore().recordCommission({
+  const recorded = await getContentStore().recordCommission({
     partnerId,
     partnerName: partner.name,
     leadId,
-    saleAmountUsd,
-    commissionRate,
-    commissionAmountUsd,
-    status: 'approved',
+    saleAmountUsd: centsToUsd(saleCents),
+    commissionRate: basisPointsToPercent(rateBp),
+    commissionAmountUsd: 0, // recomputed by the store in cents
+    status: 'pending_review',
     notes: String(form.get('notes') ?? '').trim() || undefined,
   });
 
+  await audit(
+    session.email,
+    'commission.record',
+    'commission',
+    recorded.id,
+    `${partner.name} · sale ${recorded.saleAmountUsd.toFixed(2)} USD @ ${recorded.commissionRate}% = ${recorded.commissionAmountUsd.toFixed(2)} USD`
+  );
   revalidatePath('/admin/affiliates');
 }
 
 export async function updateCommissionStatusAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
-  const status = String(form.get('status') ?? '') as CommissionStatus;
+  const rawStatus = form.get('status');
   const notes = String(form.get('notes') ?? '').trim() || undefined;
-  if (!id || !status) return;
+  if (!id || !isCommissionStatus(rawStatus)) return;
+  const status: CommissionStatus = rawStatus;
 
-  await getContentStore().updateCommissionStatus(id, status, notes);
+  const updated = await getContentStore().updateCommissionStatus(id, status, notes);
+  if (updated) await audit(session.email, `commission.${status}`, 'commission', id, notes);
   revalidatePath('/admin/affiliates');
 }
 
@@ -641,7 +712,7 @@ export async function updateCommissionStatusAction(form: FormData): Promise<void
    ========================================================================= */
 
 export async function createCampaignAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const slug = String(form.get('slug') ?? '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-');
   const titleAr = String(form.get('titleAr') ?? '').trim();
   const titleEn = String(form.get('titleEn') ?? '').trim();
@@ -653,21 +724,22 @@ export async function createCampaignAction(form: FormData): Promise<void> {
 
   if (!slug || !titleAr || !titleEn) return;
 
-  await getContentStore().createCampaign({
+  const created = await getContentStore().createCampaign({
     slug,
     title: { ar: titleAr, en: titleEn },
     description: { ar: descAr, en: descEn },
     eligibility: { ar: eligAr, en: eligEn },
     quotaLimit: Number.isNaN(quota) ? 10 : quota,
-    status: (form.get('status') as CampaignStatus) || 'active',
+    status: oneOf(form.get('status'), CAMPAIGN_STATUSES, 'draft'),
     startDate: new Date().toISOString().slice(0, 10),
   });
 
+  await audit(session.email, 'campaign.create', 'campaign', created.id, titleEn);
   revalidatePath('/admin/campaigns');
 }
 
 export async function updateCampaignAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
@@ -675,7 +747,7 @@ export async function updateCampaignAction(form: FormData): Promise<void> {
   const titleEn = String(form.get('titleEn') ?? '').trim();
   const descAr = String(form.get('descAr') ?? '').trim();
   const descEn = String(form.get('descEn') ?? '').trim();
-  const status = (form.get('status') as CampaignStatus) || 'active';
+  const status: CampaignStatus = oneOf(form.get('status'), CAMPAIGN_STATUSES, 'draft');
 
   await getContentStore().updateCampaign(id, {
     title: { ar: titleAr, en: titleEn },
@@ -683,27 +755,30 @@ export async function updateCampaignAction(form: FormData): Promise<void> {
     status,
   });
 
+  await audit(session.email, 'campaign.update', 'campaign', id, `${titleEn} · ${status}`);
   revalidatePath('/admin/campaigns');
 }
 
 export async function deleteCampaignAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   if (form.get('confirm') !== 'yes') return;
   const id = String(form.get('id') ?? '');
   if (!id) return;
 
-  await getContentStore().deleteCampaign(id);
+  if (await getContentStore().deleteCampaign(id)) await audit(session.email, 'campaign.delete', 'campaign', id);
   revalidatePath('/admin/campaigns');
 }
 
 export async function updateApplicationStatusAction(form: FormData): Promise<void> {
-  await requireAdmin();
+  const session = await requireAdmin();
   const id = String(form.get('id') ?? '');
-  const status = String(form.get('status') ?? 'new') as ApplicationStatus;
+  const status: ApplicationStatus = oneOf(form.get('status'), APPLICATION_STATUSES, 'new');
   const notes = String(form.get('notes') ?? '').trim() || undefined;
   if (!id) return;
 
-  await getContentStore().updateApplicationStatus(id, status, notes);
+  if (await getContentStore().updateApplicationStatus(id, status, notes)) {
+    await audit(session.email, `application.${status}`, 'application', id);
+  }
   revalidatePath('/admin/campaigns');
 }
 
