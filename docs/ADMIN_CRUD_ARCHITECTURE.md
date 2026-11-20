@@ -4,6 +4,10 @@
 **تاريخ التحديث:** أكتوبر ٢٠٢٦  
 **الحالة:** معمارية معتمدة للتنفيذ الفوري
 
+> **حالة التنفيذ (٢٠٢٦-١١-٢٠):** أصبح `PostgresContentStore` موجوداً فعلاً (`src/lib/content-store/postgres-store.ts`، الترحيل رقم 3) — قبل ذلك كان كل ما يُعدَّل هنا يُحفظ في الذاكرة فقط ويُمحى عند إعادة التشغيل. العمولات تُحسب الآن بالسنتات كأعداد صحيحة وتبدأ «قيد المراجعة»، وكل تغيير يُسجَّل في سجل التدقيق. التفاصيل بالإنجليزية في `docs/PRODUCTION_AUDIT.md` §7.
+>
+> **Implementation status (2026-11-20):** `PostgresContentStore` now exists (migration 3). Until this date every edit here lived in memory and was lost on restart. Commissions are integer cents and start in review; every change is audited. Details: `docs/PRODUCTION_AUDIT.md` §7.
+
 ---
 
 ## ١. الرؤية الهندسية (Architectural Vision)
