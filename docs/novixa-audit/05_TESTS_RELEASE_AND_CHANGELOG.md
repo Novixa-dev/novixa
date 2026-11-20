@@ -28,7 +28,8 @@ Post-deploy verification is recorded in the changelog row below.
 
 | Date | Commit | Scope | Verification |
 |---|---|---|---|
-| 2026-11-21 | (this commit) | `fix(content)`: product registry with canonical statuses; Aqar 8 roles; per-product CTAs; removal of fake server status, invented percentages, false hosting region/24-7 claims; honest Restaurant/Booking/Pulse/Muhajim copy; solutions demo availability; industries "what we measure"; case figures labelled simulated; footer from data; claims tests; `docs/novixa-audit/` | Local: typecheck, lint, 193 unit tests, build, HTTP + browser smoke. Live: see next row once deployed. |
+| 2026-11-21 | `c4ed9b1` | `fix(content)`: product registry with canonical statuses; Aqar 8 roles; per-product CTAs; removal of fake server status, invented percentages, false hosting region/24-7 claims; honest Restaurant/Booking/Pulse/Muhajim copy; solutions demo availability; industries "what we measure"; case figures labelled simulated; footer from data; claims tests; `docs/novixa-audit/` | Local: typecheck, lint, 193 unit tests, build, HTTP + browser smoke. Live: see next row. |
+| 2026-11-21 | `c4ed9b1` live | CI run 44826878456 **success** (incl. Postgres integration + E2E); Deploy run 44827848759 **success**; `/api/health` reports `c4ed9b1feeb7` | Live HTTP checks on 6 pages: no LIVE badge, no `200 OK`, no real-estate CTA outside Aqar, Aqar shows 8 roles, industries show "what we measure", case figures labelled simulated, no `60%`, no "Yemen & GCC Region". Lighthouse (accessibility / best-practices / SEO): `/ar/products/aqar` 100/100/100, `/en/products/pulse` 100/100/100. |
 
 ## Progress log
 
@@ -37,7 +38,7 @@ Post-deploy verification is recorded in the changelog row below.
 - **Phase 02 (positioning & content):** P0 content fixes done; FAQ expansion and client-work section open (P1-03, P1-04).
 - **Phase 03 (design system):** no change this round by decision D-01.
 - **Phase 04 (implementation):** P0 + P1-01/P1-02 done.
-- **Phase 05 (quality):** local gates green; CI pending at push.
-- **Phase 06 (release):** pending CI/Deploy.
+- **Phase 05 (quality):** local gates and CI green; Lighthouse 100/100/100 on two changed pages.
+- **Phase 06 (release):** deployed and verified on https://novixa.dev (`c4ed9b1`).
 
-**Next exact action:** after deploy, run `npx lighthouse https://novixa.dev/ar/products/aqar --only-categories=accessibility,best-practices,seo` and record scores here; then pick P1-03 (FAQ).
+**Next exact action:** P1-03 (plain-language FAQ on price, ownership, hosting, after launch), then the owner decisions DEC-001…DEC-005 in `04_…`.
