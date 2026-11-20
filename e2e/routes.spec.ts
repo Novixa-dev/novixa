@@ -48,6 +48,13 @@ test.describe('routing', () => {
     expect(response.status()).toBe(404);
   });
 
+  test('a request-time page still 404s for an unknown locale', async ({ request }) => {
+    // /[lang]/faq renders per request (it shows admin-edited FAQs), which
+    // bypasses the layout's dynamicParams guard — the page guards itself.
+    const response = await request.get('/xx/faq', { maxRedirects: 0 });
+    expect(response.status()).toBe(404);
+  });
+
   test('an unknown page under a valid locale 404s', async ({ request }) => {
     const response = await request.get('/ar/this-page-does-not-exist', { maxRedirects: 0 });
     expect(response.status()).toBe(404);

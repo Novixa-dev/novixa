@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
    */
   output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   reactStrictMode: true,
+  // Metadata in <head> for every client, not streamed into <body>. Next 15
+  // streams it on request-time pages for any user agent it does not recognise
+  // as a bot, and /[lang]/faq became request-time (admin-edited FAQs):
+  // Lighthouse then found no meta description (SEO 91), and so would any link
+  // preview crawler missing from Next's bot list. Prerendered pages are
+  // unaffected either way.
+  htmlLimitedBots: /.*/,
   // `X-Powered-By: Next.js` tells a scanner which framework to look for
   // exploits against, and buys the visitor nothing.
   poweredByHeader: false,
