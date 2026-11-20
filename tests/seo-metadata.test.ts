@@ -63,7 +63,7 @@ describe('constructMetadata', () => {
     expect(md.alternates?.languages).toMatchObject({
       ar: 'https://novixa.dev/ar/services',
       en: 'https://novixa.dev/en/services',
-      'x-default': 'https://novixa.dev/ar/services',
+      'x-default': 'https://novixa.dev/services',
     });
   });
 

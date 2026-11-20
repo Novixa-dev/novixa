@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { Language } from '../types';
+import { LOCALE_COOKIE } from '@/lib/locale-negotiation';
 
 interface LanguageContextType {
   language: Language;
@@ -57,6 +58,20 @@ function swapLocaleInPath(pathname: string | null, target: Language): string {
   return `/${target}`;
 }
 
+/**
+ * Remembers an explicit language switch for a year, so the next visit to
+ * novixa.dev (or any unprefixed link) opens in that language rather than in
+ * the one guessed from the browser or country. Read by src/middleware.ts.
+ */
+function rememberLanguage(lang: Language) {
+  try {
+    const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${LOCALE_COOKIE}=${lang}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+  } catch {
+    // Cookies blocked: the switch still works for this visit.
+  }
+}
+
 export const LanguageProvider: React.FC<{
   initialLang?: Language;
   children: React.ReactNode;
@@ -74,6 +89,7 @@ export const LanguageProvider: React.FC<{
 
     const setLanguage = (lang: Language) => {
       if (lang === language) return;
+      rememberLanguage(lang);
       router.push(swapLocaleInPath(pathname, lang));
     };
 
