@@ -142,7 +142,9 @@ export function constructMetadata({
       languages: {
         ar: alternateAr,
         en: alternateEn,
-        'x-default': `${baseUrl}/ar${cleanPath}`,
+        // The unprefixed URL: src/middleware.ts sends each visitor to their
+        // own language, which is what x-default is for.
+        'x-default': `${baseUrl}${cleanPath || '/'}`,
       },
     },
     openGraph: {

@@ -115,6 +115,18 @@ test('switching locale keeps you on the same page', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 });
 
+test('switching language is remembered for the next visit to the bare domain', async ({ page, context }) => {
+  await page.goto('/ar/solutions');
+  await page.getByRole('button', { name: /Switch to English|English/i }).first().click();
+  await page.waitForURL('**/en/solutions');
+  const cookie = (await context.cookies()).find((c) => c.name === 'NEXT_LOCALE');
+  expect(cookie?.value).toBe('en');
+  // A later visit to the unprefixed domain, even from an Arabic browser, opens in English.
+  await page.setExtraHTTPHeaders({ 'accept-language': 'ar' });
+  await page.goto('/');
+  await expect(page).toHaveURL(/\/en$/);
+});
+
 test('no page scrolls horizontally', async ({ page }) => {
   // Horizontal overflow is the classic RTL regression: one fixed width or a
   // non-logical margin and the whole page drifts sideways on mobile.

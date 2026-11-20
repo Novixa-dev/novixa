@@ -37,7 +37,7 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       ar: 'ما الذي نجمعه من هذا الموقع، ولماذا، وكم نحتفظ به، وكيف تطلب حذفه.',
       en: 'What this site collects, why, how long it is kept, and how to have it deleted.',
     },
-    updated: '2026-10-07',
+    updated: '2026-11-20',
     sections: [
       {
         heading: { ar: 'ما الذي نجمعه', en: 'What we collect' },
@@ -45,11 +45,13 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
           ar: [
             'نجمع فقط ما تكتبه بنفسك في نموذج «ابدأ مشروعك» أو نموذج التواصل: الاسم، البريد الإلكتروني، رقم الهاتف أو الواتساب، اسم الشركة إن ذكرته، ووصف احتياجك ومشكلتك التشغيلية.',
             'لا نطلب ولا نخزّن بيانات بطاقات دفع على هذا الموقع، ولا نستخدم ملفات تعريف ارتباط للتتبع الإعلاني أو لبناء ملفات اهتمامات.',
+            'نعرض الموقع بلغة متصفحك أو بلدك عند زيارتك الأولى (من إعداد لغة المتصفح ومن رمز البلد الذي ترسله شبكة التوزيع Cloudflare)، دون تخزين أي من ذلك. وإن غيّرت اللغة بنفسك نحفظ اختيارك في ملف تعريف ارتباط واحد (NEXT_LOCALE) لمدة سنة، فقط لنفتح لك الموقع بها في المرة القادمة.',
             'تُسجَّل بيانات تقنية أساسية عند الطلب — مثل عنوان IP المُرسِل — لغرض واحد: الحد من إرسال النماذج الآلية المتكررة. لا تُستخدم لتحديد هويتك ولا تُربط بملفك.',
           ],
           en: [
             'We collect only what you type into the "Start your project" or contact form: your name, email, phone or WhatsApp number, company name if you give one, and your description of your need and operational problem.',
             'We do not request or store payment card details on this site, and we do not use cookies for advertising tracking or interest profiling.',
+            'On your first visit we show the site in your browser\'s language, or your country\'s (from the browser language setting and the country code our network provider Cloudflare sends), without storing either. If you switch language yourself, one cookie (NEXT_LOCALE) remembers that choice for a year, only so the site opens in it next time.',
             'Basic technical data is recorded with a submission — such as the sending IP address — for one purpose: limiting repeated automated form submissions. It is not used to identify you and is not tied to a profile.',
           ],
         },

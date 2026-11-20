@@ -55,7 +55,8 @@ function entry(path: string, priority: number, changeFrequency: RouteSpec['chang
       languages: {
         ar: `${baseUrl}/ar${suffix}`,
         en: `${baseUrl}/en${suffix}`,
-        'x-default': `${baseUrl}/ar${suffix}`,
+        // Unprefixed: redirected per visitor to their language by src/middleware.ts.
+        'x-default': `${baseUrl}${suffix || '/'}`,
       },
     },
   };

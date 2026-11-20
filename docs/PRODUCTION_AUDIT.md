@@ -693,3 +693,34 @@ Catalog kinds, FAQ topics and every status were cast from form input without a c
 - **Public pages other than the FAQ still render from `src/content/data.ts`.** Editing a catalog item, article or case study in the admin is stored durably, but does not yet change the public page. The admin says so nowhere yet; that wiring is the next slice: services, products, articles and work, page by page, each with its 404 guard and a browser test.
 - **Campaign applications** have an admin review workflow, but no public application form submits into it yet.
 - **Admin modals** do not declare `role="dialog"` or trap focus (only `QuickReplyModal` does).
+
+---
+
+## 8. Audit entry — 2026-11-20: language by visitor
+
+**Before:** `https://novixa.dev/` (and `/services`, `/contact`, `/about-us`, …) redirected **permanently (308) to Arabic for everyone**, through `next.config.ts` redirects. An English-speaking buyer landed on Arabic. Worse, the permanent redirect told browsers and caches never to ask again.
+
+**Now:** `src/middleware.ts` redirects those URLs with a **307** that nothing may cache (`Cache-Control: private, no-store`; `Vary: Accept-Language, Cookie, CF-IPCountry`). The target is chosen by `src/lib/locale-negotiation.ts`, in this order:
+1. The visitor's own earlier choice: a `NEXT_LOCALE` cookie, set only when they use the language switch.
+2. Their browser or device language (`Accept-Language`), by weight.
+3. Their country (`CF-IPCountry`, which Cloudflare adds in front of novixa.dev): Arab League members get Arabic, everyone else English. Cloudflare's `XX` (unknown) and `T1` (Tor) count as no country.
+4. Arabic otherwise.
+
+**Unchanged:** URLs that already carry `/ar` or `/en` are never redirected, so a shared link opens in its own language.
+
+**Supporting changes:**
+- hreflang `x-default` now points at the unprefixed, language-adaptive URL, as Google recommends for a locale-detecting root, in both the page metadata and the sitemap.
+- The privacy policy discloses the cookie and the two signals used.
+- The two root-level `team`/`contact` redirect pages are removed as dead code.
+
+**Tests:** 7 unit tests for the negotiation rules. 11 browser tests per viewport:
+- Arabic and English browsers.
+- An English phone in Saudi Arabia → English.
+- A French browser in Yemen → Arabic.
+- No signal at all → Arabic.
+- A saved choice beating the browser.
+- Unprefixed sections and an alias.
+- Prefixed URLs untouched.
+- The switch remembered on the next visit.
+
+**Known limit:** browsers that cached the old permanent 308 for `/` keep going to `/ar` until their cache expires; the switch on the page still works for them.

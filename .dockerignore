@@ -17,3 +17,12 @@ playwright-report
 coverage
 deploy
 e2e
+# Business and working files that are not part of the site. The builder stage
+# copies the whole context (COPY . .), so without these the lead lists — with
+# phone numbers — and 12 MB of candidate images rode into every build and the
+# CI layer cache.
+novixa-images-to-use
+*.csv
+novixa-lead-research.md
+novixa_site_improvement_master_prompt_en.md
+NOVIXA_COMPANY_CONTEXT.md
