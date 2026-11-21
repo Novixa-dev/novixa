@@ -7,6 +7,36 @@ import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { Language } from '@/types';
 import { AdrSnippetCard } from '@/components/ui/AdrSnippetCard';
 
+type Block =
+  | { kind: 'heading'; text: string }
+  | { kind: 'paragraph'; text: string }
+  | { kind: 'list'; items: string[] };
+
+/**
+ * Article blocks (see src/content/insights.ts): "## " is a heading, lines
+ * starting "- " are list items (consecutive list blocks merge), anything
+ * else is a paragraph.
+ */
+function toBlocks(raw: string[]): Block[] {
+  const blocks: Block[] = [];
+  for (const entry of raw) {
+    if (entry.startsWith('## ')) {
+      blocks.push({ kind: 'heading', text: entry.slice(3).trim() });
+    } else if (entry.startsWith('- ')) {
+      const items = entry
+        .split('\n')
+        .map((line) => line.replace(/^- /, '').trim())
+        .filter(Boolean);
+      const last = blocks[blocks.length - 1];
+      if (last?.kind === 'list') last.items.push(...items);
+      else blocks.push({ kind: 'list', items });
+    } else {
+      blocks.push({ kind: 'paragraph', text: entry });
+    }
+  }
+  return blocks;
+}
+
 export function generateStaticParams() {
   const languages = ['ar', 'en'];
   const params: { lang: string; slug: string }[] = [];
@@ -80,7 +110,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-right rtl:text-right ltr:text-left">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+        <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
           <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
           <span>/</span>
           <Link href={`/${lang}/insights`} className="hover:text-slate-900 transition-colors">{isAr ? 'المعرفة' : 'Insights'}</Link>
@@ -91,7 +121,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
         {/* Article Header Card */}
         <article className="rounded-2xl p-6 sm:p-10 border border-slate-200/90 bg-white shadow-[0_4px_25px_-4px_rgba(15,23,42,0.05)] space-y-6">
           <div className="flex items-center justify-end flex-wrap gap-3 border-b border-slate-100 pb-4">
-            <div className="flex items-center gap-4 text-xs font-mono text-slate-500">
+            <div className="flex items-center gap-4 text-xs font-mono text-slate-600">
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-slate-400" />
                 <span>{article.readTime[isAr ? 'ar' : 'en']}</span>
@@ -108,18 +138,31 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
             {article.excerpt[isAr ? 'ar' : 'en']}
           </p>
 
-          <div className="space-y-4 pt-2 text-sm sm:text-base text-slate-700 font-arabic leading-relaxed">
-            {article.content[isAr ? 'ar' : 'en'].map((p, i) => (
-              <p key={i} className="bg-slate-50/70 p-5 rounded-xl border border-slate-200/80">
-                {p}
-              </p>
-            ))}
+          <div className="space-y-5 pt-2 text-base sm:text-[17px] text-slate-700 font-arabic leading-loose max-w-[70ch]">
+            {toBlocks(article.content[isAr ? 'ar' : 'en']).map((block, i) =>
+              block.kind === 'heading' ? (
+                <h2
+                  key={i}
+                  className="pt-4 text-xl sm:text-2xl font-bold font-display text-slate-900 leading-snug"
+                >
+                  {block.text}
+                </h2>
+              ) : block.kind === 'list' ? (
+                <ul key={i} className="space-y-2 ps-5 list-disc marker:text-cyan-600">
+                  {block.items.map((item, j) => (
+                    <li key={j}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p key={i}>{block.text}</p>
+              )
+            )}
           </div>
 
           {/* Architecture Decision Record (ADR) Interactive Card */}
           <AdrSnippetCard slug={slug} isAr={isAr} />
 
-          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+          <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-600 font-mono">
             <span>{article.author.name[isAr ? 'ar' : 'en']} • {article.author.role[isAr ? 'ar' : 'en']}</span>
             <Link
               href={`/${lang}/start-project`}
@@ -135,7 +178,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
         <div className="pt-2">
           <Link
             href={`/${lang}/insights`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
           >
             <ArrowIcon className="w-4 h-4" />
             <span>{isAr ? 'العودة لمكتبة المقالات' : 'Back to Insights Library'}</span>

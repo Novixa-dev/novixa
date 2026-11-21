@@ -6,7 +6,6 @@ import {
   Industry,
   CaseStudy,
   ProcessStep,
-  InsightArticle,
 } from '../types';
 
 export const BRAND_INFO = {
@@ -2054,66 +2053,8 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-export const INSIGHTS: InsightArticle[] = [
-  {
-    id: 'custom-vs-ready',
-    slug: 'custom-vs-ready',
-    title: {
-      ar: 'كيف تختار بين بناء نظام مخصص أو تهيئة حل برمجي جاهز لأعمالك؟',
-      en: 'Custom Software vs. Ready-Made Solutions: How to choose the right path for your business?',
-    },
-    category: { ar: 'تقنية الأعمال', en: 'Business Tech' },
-    readTime: { ar: '5 دقائق قراءة', en: '5 min read' },
-    date: '2026-08-01',
-    excerpt: {
-      ar: 'دليل عملي للمدراء والمؤسسين للمقارنة بين تكلفة ووقت البناء المخصص وسرعة انطلاق الحلول الجاهزة القابلة للتخصيص.',
-      en: 'A practical guide for executives comparing the ROI, timeline, and capabilities of bespoke engineering versus configurable turnkey software.',
-    },
-    author: {
-      name: { ar: 'فريق هندسة نوڤيكسا', en: 'Novixa Engineering Team' },
-      role: { ar: 'استشارات الهندسة البرمجية', en: 'Software Engineering Practice' },
-    },
-    content: {
-      ar: [
-        'في بداية نمو الأعمال، قد تكون الأنظمة الجاهزة الخيار الأسرع للبدء بتكلفة منخفضة. ولكن عندما تمتلك الشركة متطلبات تشغيلية فريدة أو فروعاً متعددة، يظهر السؤال: هل نبني من الصفر أم نهيئ حلاً جاهزاً؟',
-        'في نوڤيكسا، نقدم كلا الخيارين: إذا كانت حاجتك ضمن الأنشطة الشائعة (مطاعم، حجوزات، عقارات، مخازن)، فإن حلولنا الجاهزة تكلّف أقل بكثير من البناء من الصفر وتنطلق في أيام إلى أسابيع. أما إذا كان نموذج عملك ابتكارياً ومعقداً، فإن البناء المخصص يمنحك أصلاً تقنياً تمتلكه بالكامل.',
-      ],
-      en: [
-        'In early business stages, off-the-shelf software offers fast onboarding. However, as operations scale, businesses face the choice between custom development and configurable ready software.',
-        'At Novixa, we offer both: our ready-made foundations get you live in days to weeks for standard verticals (restaurants, bookings, real estate, inventory), while our custom engineering delivers proprietary assets for unique workflows.',
-      ],
-    },
-  },
-  {
-    id: 'multi-tenant-saas',
-    slug: 'multi-tenant-saas',
-    title: {
-      ar: 'هندسة منصات SaaS متعددة المستأجرين (Multi-Tenant): كيف تبني منتجاً يتوسع إقليمياً وعالمياً؟',
-      en: 'Multi-Tenant SaaS Architecture: How to build software engineered for regional and global scale?',
-    },
-    category: { ar: 'هندسة البرمجيات', en: 'Software Engineering' },
-    readTime: { ar: '7 دقائق قراءة', en: '7 min read' },
-    date: '2026-07-20',
-    excerpt: {
-      ar: 'المبادئ الهندسية الأساسية لعزل بيانات المستخدمين، حماية الأمان، وضمان سرعة الاستجابة الفائقة عند خدمة آلاف الشركات.',
-      en: 'Core engineering principles for tenant isolation, data privacy, and sub-second performance when serving thousands of B2B accounts.',
-    },
-    author: {
-      name: { ar: 'فريق المعمارية السحابية', en: 'Cloud Architecture Team' },
-      role: { ar: 'هندسة البرمجيات السحابية', en: 'Cloud Software Engineering' },
-    },
-    content: {
-      ar: [
-        'تصميم منصات Multi-Tenant يتطلب تفكيراً مختلفاً عن التطبيقات العادية. التحدي الأكبر لا يكمن فقط في جودة الواجهة، بل في كيفية ضمان عزل البيانات بين المشتركين (Tenant Isolation) بدون إجهاد قواعد البيانات.',
-        'نعتمد في نوڤيكسا على نمط المعمارية السحابية الحديثة المقترنة بالتحقق الآلي من الهوية، وتوزيع البيانات الذكي لضمان أعلى معايير الأمان دون التضحية بمرونة التطوير.',
-      ],
-      en: [
-        'Designing multi-tenant platforms requires an architectural mindset distinct from single-tenant web apps. The primary challenge is enforcing absolute tenant data isolation without overloading database pools.',
-        'At Novixa, we employ clean schema boundary patterns paired with strict security middleware and automated caching layers to guarantee high standards of data safety.',
-      ],
-    },
-  },
-];
+// Articles live in their own file; re-exported so existing imports keep working.
+export { INSIGHTS } from './insights';
 
 export const FOUNDER_INFO = {
   name: { ar: 'فريق تأسيس نوڤيكسا', en: 'Novixa Engineering Founders' },

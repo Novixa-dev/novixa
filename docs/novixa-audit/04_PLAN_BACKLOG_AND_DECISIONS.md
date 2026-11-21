@@ -34,7 +34,7 @@ Single source: `src/lib/product-status.ts`. Consumers: product cards (home + `/p
 | P1-04 | P1 | Client work section (Hadramout Center, HRC) | Owner permission + approved facts | BLOCKED (DEC-001) |
 | P1-05 | P1 | Real product screenshots from the demos on product pages | 4 real captures (aqar-demo, aqar-demo2, pizza-demo, muhajim) in a browser frame with "synthetic data" caption; Booking/Pulse show an honest no-screenshot panel; 4.9 MB of stock photos and the fake-dashboard generator removed; re-capture with `node scripts/capture-product-screenshots.mjs` | DONE |
 | BACKLOG-A11Y-01 | P2 | Replace remaining `text-slate-500` used on text | grep returns only icon/divider uses | OPEN |
-| P2-01 | P2 | Arabic long-form insights (2 → 6+) | Each with author-free byline, date, real examples | OPEN |
+| P2-01 | P2 | Arabic long-form insights (2 → 6+) | 6 articles (2 rewritten, 4 new): build-or-buy, Arabic-first, how novixa.dev ships, WhatsApp-to-system, questions before signing, multi-tenant isolation; headings/lists rendering; ADR card only where it serves the article | DONE |
 | P2-02 | P2 | `noindex` or canonical for `novixa-work-os.novixa.dev` root and `hrc.novixa.dev` | Owner decision, other repos | BLOCKED (DEC-002) |
 | P3-01 | P3 | "Lab" page for side projects (Hakeem Games, Chronoscope) | Only if owner confirms ownership and wants them shown | BLOCKED (DEC-004) |
 

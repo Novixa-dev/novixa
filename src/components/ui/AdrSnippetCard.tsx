@@ -8,64 +8,66 @@ interface AdrSnippetCardProps {
   isAr: boolean;
 }
 
-const ADR_BLUEPRINTS: Record<string, { code: string; titleAr: string; titleEn: string; status: string }> = {
+/**
+ * A copyable decision template for the articles where one is genuinely
+ * useful. Articles without an entry show no card — the card used to fall back
+ * to an unrelated block (microservices, RabbitMQ, a "p99 < 15ms" nobody
+ * measured) on every article.
+ */
+const ADR_BLUEPRINTS: Record<
+  string,
+  { code: string; titleAr: string; titleEn: string; status: string }
+> = {
   'custom-vs-ready': {
-    titleAr: 'وثيقة القرار المعماري (ADR-001): استراتيجية بناء الأصل البرمجي المخصص',
-    titleEn: 'Architecture Decision Record (ADR-001): Custom Engine Isolation',
-    status: 'EXAMPLE / ILLUSTRATIVE',
-    code: `architecture_decision_record:
-  id: ADR-001
-  status: Accepted
-  pattern: Domain-Driven Modular Monolith -> Microservices
-  boundaries:
-    data_isolation: PostgreSQL Row-Level Security (RLS)
-    cqrs: Decoupled Read Replicas for High Concurrency
-    messaging: RabbitMQ / Redis Streams Event-Driven
-  data_residency:
-    primary: <region chosen with the client>
-    failover: <second region, if the client needs one>
-  availability_target: <agreed per engagement>`,
+    titleAr: 'قالب قرار: نظام مخصص أم حل جاهز؟ (انسخه واملأه لمشروعك)',
+    titleEn: 'Decision template: custom system or ready solution? (copy and fill in)',
+    status: 'TEMPLATE',
+    code: `decision: build_or_configure
+date: <YYYY-MM-DD>
+questions:
+  1_similar_to_competitors:   <yes | partly | no>   # common workflow?
+  2_where_is_our_edge:        <describe the logic no product has>
+  3_must_integrate_with:
+    - <payment gateway / accounting / SMS / government platform>
+  4_ownership_after_delivery:
+    code: <we own | vendor owns, we license>
+    data_export: <format and how many days>
+  5_year_two:
+    updates_by: <vendor | us | contracted team>
+    yearly_cost_items:
+      - <hosting>
+      - <support agreement>
+outcome: <ready solution | custom build in stages | existing market tool>
+reason: <one paragraph>`,
   },
   'multi-tenant-saas': {
-    titleAr: 'وثيقة القرار المعماري (ADR-002): معمارية العزل التام لمنصات SaaS متعددة المشتركين',
-    titleEn: 'Architecture Decision Record (ADR-002): Zero-Leakage Multi-Tenant Isolation',
-    status: 'EXAMPLE / ILLUSTRATIVE',
-    code: `architecture_decision_record:
-  id: ADR-002
-  status: Accepted
-  tenant_context:
-    resolution: AsyncLocalStorage Context Propagation
-    header: x-novixa-tenant-uuid
-  isolation_layers:
-    db: Shared Multi-Tenant with Tenant-Partitioned Tables
-    cache: Redis Namespaced Keys (tenant:{id}:cache)
-    storage: S3/Cloud Storage Sub-Path Encrypted Keys
-  scale_target:
-    concurrency: 10,000+ RPS
-    p99_latency: < 25ms`,
-  },
-  'api-orchestration': {
-    titleAr: 'وثيقة القرار المعماري (ADR-003): بنية تدفق ومعالجة الأحداث (Event-Driven) وتكامل الأنظمة',
-    titleEn: 'Architecture Decision Record (ADR-003): Distributed Event-Driven & Stream Integration Pipeline',
-    status: 'EXAMPLE / ILLUSTRATIVE',
-    code: `architecture_decision_record:
-  id: ADR-003
-  status: Accepted
-  event_streaming:
-    broker: High-Throughput Event Broker (Zero Data Loss)
-    serialization: Protocol Buffers / Strongly-Typed Schemas
-    consumer_groups: Auto-Scaling Background Workers
-  resilience_bounds:
-    dead_letter_queue: Automated Error Routing & Retries
-    idempotency_key: Header Deduplication
-    p99_delivery_latency: < 15ms`,
+    titleAr: 'سجل قرار معماري (مثال): اختيار نمط عزل البيانات',
+    titleEn: 'Architecture decision record (example): choosing a data-isolation pattern',
+    status: 'EXAMPLE',
+    code: `id: ADR-tenant-isolation
+status: <proposed | accepted>
+context:
+  expected_customers_in_2_years: <number>
+  data_location_requirements: <none | country/provider per customer>
+  per_customer_restore_needed: <yes | no>
+options:
+  shared_db_with_tenant_id:   cheapest, one migration, needs enforced filtering
+  schema_per_tenant:          stronger isolation, migrations run per schema
+  deployment_per_tenant:      strongest isolation, highest operating cost
+decision: <option>
+enforcement:
+  - tenant filter applied in one central layer
+  - PostgreSQL row-level security policies (if shared_db)
+  - cross-tenant read tests that must fail
+  - audit log for support/admin access
+  - documented per-customer export and deletion`,
   },
 };
 
 export const AdrSnippetCard: React.FC<AdrSnippetCardProps> = ({ slug, isAr }) => {
   const [copied, setCopied] = useState(false);
 
-  const adr = ADR_BLUEPRINTS[slug] || ADR_BLUEPRINTS['custom-vs-ready'];
+  const adr = ADR_BLUEPRINTS[slug];
 
   const handleCopy = async () => {
     try {
@@ -76,6 +78,8 @@ export const AdrSnippetCard: React.FC<AdrSnippetCardProps> = ({ slug, isAr }) =>
       console.error('Copy failed', err);
     }
   };
+
+  if (!adr) return null;
 
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl text-right rtl:text-right ltr:text-left my-6">
@@ -91,7 +95,9 @@ export const AdrSnippetCard: React.FC<AdrSnippetCardProps> = ({ slug, isAr }) =>
             onClick={handleCopy}
             className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 hover:text-white transition-colors cursor-pointer"
             title="Copy Blueprint"
-            aria-label={copied ? (isAr ? 'تم النسخ!' : 'Copied!') : (isAr ? 'نسخ المخطط' : 'Copy Blueprint')}
+            aria-label={
+              copied ? (isAr ? 'تم النسخ!' : 'Copied!') : isAr ? 'نسخ المخطط' : 'Copy Blueprint'
+            }
           >
             {copied ? (
               <>
@@ -109,7 +115,10 @@ export const AdrSnippetCard: React.FC<AdrSnippetCardProps> = ({ slug, isAr }) =>
       </div>
 
       {/* Code Body */}
-      <div className="p-4 overflow-x-auto text-xs font-mono text-slate-200 bg-slate-950/90 leading-relaxed text-left" dir="ltr">
+      <div
+        className="p-4 overflow-x-auto text-xs font-mono text-slate-200 bg-slate-950/90 leading-relaxed text-left"
+        dir="ltr"
+      >
         <pre>
           <code>{adr.code}</code>
         </pre>
@@ -119,7 +128,11 @@ export const AdrSnippetCard: React.FC<AdrSnippetCardProps> = ({ slug, isAr }) =>
       <div className="px-4 py-2 bg-slate-900/40 border-t border-slate-800/60 flex items-center justify-between text-[11px] font-mono text-slate-400">
         <span className="flex items-center gap-1.5">
           <Shield className="w-3.5 h-3.5 text-blue-400" />
-          <span>{isAr ? 'مثال توضيحي لقرار معماري، وليس سجلاً لنظام عميل' : 'An illustrative example, not a record of a client system'}</span>
+          <span>
+            {isAr
+              ? 'مثال توضيحي لقرار معماري، وليس سجلاً لنظام عميل'
+              : 'An illustrative example, not a record of a client system'}
+          </span>
         </span>
         <span className="hidden sm:inline text-slate-400">YAML</span>
       </div>
