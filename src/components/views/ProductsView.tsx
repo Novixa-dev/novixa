@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { createTranslator } from '@/lib/i18n';
 import type { Language } from '@/types';
 import { PRODUCTS } from '../../content/data';
@@ -17,6 +16,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import { statusMeta } from '@/lib/product-status';
+import { ProductVisual } from '@/components/common/ProductVisual';
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Activity,
@@ -139,16 +139,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                 {/* Right (Actions & Deployment) */}
                 <div className="lg:col-span-4 bg-slate-50/80 p-6 rounded-2xl border border-slate-200/90 space-y-5 text-right rtl:text-right ltr:text-left">
                   {/* Product Preview Image */}
-                  <div className="relative rounded-xl overflow-hidden aspect-[16/10] border border-slate-200 shadow-md bg-slate-100">
-                    <Image
-                      src={`/images/products/${prod.id}-preview.jpg`}
-                      alt={prod.name[isRtl ? 'ar' : 'en']}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 30vw"
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none" />
-                  </div>
+                  <ProductVisual product={prod} lang={language} variant="thumb" />
 
                   <div className="space-y-2 border-b border-slate-200/80 pb-4">
                     <span className="text-xs font-mono text-slate-500 uppercase block font-semibold">{t('القطاعات المستهدفة:', 'Target Verticals:')}</span>

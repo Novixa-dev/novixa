@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { createTranslator } from '@/lib/i18n';
 import type { Language } from '@/types';
 import { PRODUCTS } from '../../content/data';
@@ -12,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Reveal, RevealCard, HoverLift } from '@/components/ui/Reveal';
 import { statusMeta } from '@/lib/product-status';
+import { ProductVisual } from '@/components/common/ProductVisual';
 
 export const ProductsSection = ({ lang }: { lang: Language }) => {
   const { language, isRtl, t } = createTranslator(lang);
@@ -140,20 +140,7 @@ export const ProductsSection = ({ lang }: { lang: Language }) => {
 
                   {/* Visual Image Showcase Column */}
                   <div className={`lg:col-span-6 xl:col-span-7 ${isEven ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="relative rounded-2xl overflow-hidden border border-slate-200/90 shadow-xl group/img bg-slate-950 aspect-[16/10]">
-                      <Image
-                        src={`/images/products/${prod.id}-preview.jpg`}
-                        alt={prod.name[isRtl ? 'ar' : 'en']}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 55vw"
-                        className="object-cover transform group-hover/img:scale-105 transition-transform duration-700 ease-out"
-                        priority={idx === 0}
-                      />
-                      {/* Subtle Vignette Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
-
-
-                    </div>
+                    <ProductVisual product={prod} lang={language} variant="card" priority={idx === 0} />
                   </div>
 
                 </div>

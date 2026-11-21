@@ -982,6 +982,26 @@ export const PRODUCTS: Product[] = [
         'Comprehensive operational runbooks and role documentation',
       ],
     },
+    screenshots: [
+      {
+        src: '/images/products/screens/aqar-demo.jpg',
+        url: 'https://aqar-demo.novixa.dev/',
+        alt: {
+          ar: 'الصفحة الرئيسية لنسخة عقار التجريبية: بحث عن العقارات حسب النوع والغرض، وعقارات مميزة للبيع',
+          en: 'Aqar demo home page: property search by type and purpose, and featured properties for sale',
+        },
+        capturedAt: '2026-11-21',
+      },
+      {
+        src: '/images/products/screens/aqar-demo2.jpg',
+        url: 'https://aqar-demo2.novixa.dev/',
+        alt: {
+          ar: 'نسخة عقار الثانية بهوية مختلفة («رسو»): الأساس نفسه بعلامة تجارية أخرى',
+          en: 'The second Aqar demo under a different brand (Ruso): the same platform, another identity',
+        },
+        capturedAt: '2026-11-21',
+      },
+    ],
     demoUrl: 'https://aqar-landing-page.novixa.dev/ar',
     demoLabel: { ar: 'معاينة صفحة العرض والمنصة الحية', en: 'Explore Live Demo & Platform' },
     demoLinks: [
@@ -1400,6 +1420,17 @@ export const PRODUCTS: Product[] = [
       ar: ['تدريب طاقم الاستقبال والمطبخ', 'دعم فني وتحديثات حسب اتفاقية الخدمة'],
       en: ['Training for front-of-house and kitchen staff', 'Technical support and updates under the service agreement'],
     },
+    screenshots: [
+      {
+        src: '/images/products/screens/restaurant-pizza-demo.jpg',
+        url: 'https://pizza-demo.novixa.dev/',
+        alt: {
+          ar: 'مطعم «بيتزا نوڤا» التجريبي: القائمة وخيار الاستلام من الفرع أو التوصيل ووقت التجهيز',
+          en: 'The Pizza Nova sample restaurant: menu entry, pickup or delivery choice and preparation time',
+        },
+        capturedAt: '2026-11-21',
+      },
+    ],
     demoUrl: 'https://pizza-demo.novixa.dev/',
     demoLabel: { ar: 'جرّب المطعم التجريبي (بيتزا نوڤا)', en: 'Try the sample restaurant (Pizza Nova)' },
     demoLinks: [
@@ -1618,6 +1649,17 @@ export const PRODUCTS: Product[] = [
       ar: ['دعم مجتمعي وتحديثات دورية'],
       en: ['Community updates and ongoing iterations'],
     },
+    screenshots: [
+      {
+        src: '/images/products/screens/muhajim.jpg',
+        url: 'https://muhajim.novixa.dev/',
+        alt: {
+          ar: 'أداة مُحجِّم: منطقة سحب الصور وإفلاتها والصيغ المدعومة',
+          en: 'Muhajim: the drag-and-drop area for images and the supported formats',
+        },
+        capturedAt: '2026-11-21',
+      },
+    ],
     demoUrl: 'https://muhajim.novixa.dev/',
     demoLabel: { ar: 'افتح مُحجِّم (مجاناً)', en: 'Open Muhajim (free)' },
     demoLinks: [

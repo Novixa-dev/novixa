@@ -143,6 +143,18 @@ describe('product registry stays consistent', async () => {
     expect(aqar?.rolesHeading?.title.ar).toContain(String(count));
   });
 
+  it('screenshots are real files, and only products with a public build have them', async () => {
+    const { existsSync } = await import('node:fs');
+    const publicDir = fileURLToPath(new URL('../public', import.meta.url));
+    for (const product of PRODUCTS) {
+      for (const shot of product.screenshots ?? []) {
+        expect(existsSync(join(publicDir, shot.src)), shot.src).toBe(true);
+        expect(product.status === 'AVAILABLE' || product.status === 'FREE', product.id).toBe(true);
+        expect(shot.url.startsWith('https://'), shot.url).toBe(true);
+      }
+    }
+  });
+
   it('every product has its own closing CTA', () => {
     const headings = PRODUCTS.map((product) => product.cta.heading.en);
     expect(new Set(headings).size).toBe(PRODUCTS.length);

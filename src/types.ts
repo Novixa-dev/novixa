@@ -81,6 +81,16 @@ export interface ProductFaq {
   answer: { ar: string; en: string };
 }
 
+export interface ProductScreenshot {
+  /** Path under /public. */
+  src: string;
+  /** The page that was captured, shown in the frame's address bar. */
+  url: string;
+  alt: { ar: string; en: string };
+  /** ISO date of the capture. */
+  capturedAt: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -121,6 +131,13 @@ export interface Product {
   demoUrl?: string;
   demoLabel?: { ar: string; en: string };
   demoLinks?: { label: { ar: string; en: string }; url: string }[];
+  /**
+   * Real captures of the product's public demo, made by
+   * scripts/capture-product-screenshots.mjs. Only a product someone can open
+   * today gets one; the others render an honest "no screenshot" panel rather
+   * than a stock photo or an invented dashboard.
+   */
+  screenshots?: ProductScreenshot[];
   roles?: ProductRole[];
   pricingTiers?: ProductPricingTier[];
   saasTiers?: ProductPricingTier[];

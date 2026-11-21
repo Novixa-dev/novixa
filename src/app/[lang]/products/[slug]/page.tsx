@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getProductBySlug, productsCatalog } from '@/lib/content';
 import {
@@ -26,7 +25,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
-import { hasPublicBuild, statusMeta } from '@/lib/product-status';
+import { statusMeta } from '@/lib/product-status';
+import { ProductVisual } from '@/components/common/ProductVisual';
 import { Language } from '@/types';
 
 export function generateStaticParams() {
@@ -99,7 +99,7 @@ export default async function ProductDetailPage({
     category: product.category[isAr ? 'ar' : 'en'],
     url: `/${lang}/products/${product.id}`,
     featureList: product.features[isAr ? 'ar' : 'en'],
-    screenshot: `/images/products/${product.id}-preview.jpg`,
+    screenshot: product.screenshots?.[0]?.src,
   });
 
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
@@ -229,34 +229,11 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          {/* Product Showcase Visual */}
-          <div className="relative rounded-2xl overflow-hidden aspect-[21/9] sm:aspect-[2.4/1] border border-slate-200 shadow-lg bg-slate-950">
-            <Image
-              src={`/images/products/${product.id}-preview.jpg`}
-              alt={product.name[isAr ? 'ar' : 'en']}
-              fill
-              priority
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent pointer-events-none" />
-            <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-center justify-between gap-3 text-white">
-              <div className="space-y-0.5">
-                <span className="text-xs text-cyan-300 font-medium block">
-                  {hasPublicBuild(product)
-                    ? product.category[isAr ? 'ar' : 'en']
-                    : isAr
-                      ? 'صورة توضيحية — ليست لقطة من نظام قائم'
-                      : 'Illustrative image — not a screenshot of a shipped system'}
-                </span>
-                <p className="text-sm sm:text-base font-bold font-display">
-                  {product.name[isAr ? 'ar' : 'en']}
-                </p>
-              </div>
-              <span className={`text-xs font-semibold px-2.5 py-1 rounded-full border ${status.darkBadgeClass}`}>
-                {status.badge[isAr ? 'ar' : 'en']}
-              </span>
-            </div>
+          {/* Product visual: real demo captures, or an honest "nothing to show" panel */}
+          <div className={product.screenshots && product.screenshots.length > 1 ? 'grid grid-cols-1 md:grid-cols-2 gap-6' : ''}>
+            {(product.screenshots && product.screenshots.length > 0 ? product.screenshots : [undefined]).map((shot, i) => (
+              <ProductVisual key={shot?.src ?? 'none'} product={product} lang={lang} variant="hero" screenshot={shot} priority={i === 0} />
+            ))}
           </div>
 
           {/* Description & Overview */}
