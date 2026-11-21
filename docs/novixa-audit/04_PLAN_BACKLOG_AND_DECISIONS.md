@@ -30,7 +30,7 @@ Single source: `src/lib/product-status.ts`. Consumers: product cards (home + `/p
 | P0-07 | P0 | Hosting strip: no false region / 24/7 | Facts only, localized | DONE |
 | P1-01 | P1 | Restaurant copy = demo | Features match `pizza-demo` | DONE |
 | P1-02 | P1 | Solutions: honest demo availability | `demoAvailable` true only with a demo | DONE |
-| P1-03 | P1 | Plain-language FAQ: price formation, ownership, hosting, after launch | 6–8 Q&A in AR/EN on `/faq` | OPEN |
+| P1-03 | P1 | Plain-language FAQ: price formation, ownership, hosting, after launch | 7 new Q&A in AR/EN on `/faq`; 4 overstated answers corrected via migration 4 (only if unedited in admin) | DONE |
 | P1-04 | P1 | Client work section (Hadramout Center, HRC) | Owner permission + approved facts | BLOCKED (DEC-001) |
 | P1-05 | P1 | Real product screenshots from the demos on product pages | Captured from `aqar-demo`, `pizza-demo`, `muhajim` | OPEN |
 | BACKLOG-A11Y-01 | P2 | Replace remaining `text-slate-500` used on text | grep returns only icon/divider uses | OPEN |

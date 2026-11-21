@@ -1,4 +1,5 @@
 import type { Pool } from 'pg';
+import { faqRevisionSql } from '@/lib/content-store/faq-revisions-2026-11';
 
 /**
  * Schema migrations, applied in order, each exactly once.
@@ -133,6 +134,15 @@ export const MIGRATIONS: Array<{ id: number; name: string; sql: string }> = [
       );
       CREATE INDEX admin_audit_log_at_idx ON admin_audit_log (at DESC);
     `,
+  },
+  {
+    // Corrects four seeded FAQ answers that overstated delivery time, pricing
+    // and code ownership — only where the stored answer is still the original
+    // seed text, so an answer edited in the admin is never overwritten.
+    // src/lib/content-store/faq-revisions-2026-11.ts
+    id: 4,
+    name: 'revise_faq_answers_2026_11',
+    sql: faqRevisionSql(),
   },
 ];
 
