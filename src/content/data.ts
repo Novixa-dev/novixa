@@ -1853,7 +1853,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: 'Black Spider Gaming Arena',
     title: {
       ar: 'تحويل مركز ألعاب وترفيه إلى منصة رقمية متكاملة للحجز وتجربة اللاعبين',
-      en: 'Digitizing Black Spider Gaming Arena into a high-performance booking & lounge ecosystem',
+      en: 'Product concept for booking and lounge operations at a gaming arena',
     },
     industry: { ar: 'الألعاب والترفيه الإلكتروني', en: 'Gaming & Esports' },
     location: { ar: 'الشرق الأوسط', en: 'Middle East' },
@@ -1899,7 +1899,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: 'Aura Medical Clinics',
     title: {
       ar: 'هندسة منصة حجز مواعيد وإدارة ملفات المرضى لسلسلة عيادات متخصصة',
-      en: 'Engineered multi-branch appointment booking & digital patient records for Aura Clinics',
+      en: 'Concept architecture for multi-branch appointment booking and patient records',
     },
     industry: { ar: 'الرعاية الصحية', en: 'Healthcare' },
     location: { ar: 'الخليج العربي', en: 'GCC Region' },
@@ -1915,7 +1915,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     solution: {
       ar: 'نظام حجز فائق السرعة يتيح اختيار الطبيب والفرع والوقت المناسب، مع ربط كامل بالواتساب ولوحة الطبيب المباشرة.',
-      en: 'Sub-second booking flow allowing branch/doctor/time selection synced with doctor calendar interfaces and WhatsApp automated updates.',
+      en: 'A scenario booking flow for branch, doctor and time selection, with calendar and WhatsApp integration represented as architectural capabilities.',
     },
     features: {
       ar: [
@@ -1942,7 +1942,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: 'Nexus Global Logistics',
     title: {
       ar: 'منصة تتبع الشحنات وإدارة الأسطول والتوزيع الميداني المباشر',
-      en: 'Real-time fleet tracking, order dispatching & field logistics control room',
+      en: 'Concept prototype for fleet tracking, dispatching and field logistics',
     },
     industry: { ar: 'الخدمات اللوجستية والإمداد', en: 'Logistics & Supply Chain' },
     location: { ar: 'الشرق الأوسط', en: 'Middle East' },
@@ -1958,7 +1958,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     solution: {
       ar: 'منصة لوجستية تعتمد على خرائط تفاعلية دقيقة، توزيع ذكي للمهام، وإشعارات وصول لحظية للعميل النهائي.',
-      en: 'High-concurrency fleet management web app with automated route assignment and live GPS customer tracking links.',
+      en: 'A logistics prototype with interactive maps, task distribution and tracking flows that demonstrate the architecture before an operational deployment.',
     },
     features: {
       ar: [

@@ -89,6 +89,7 @@ export default async function InsightDetailPage({ params }: { params: Promise<{ 
     description: article.excerpt[isAr ? 'ar' : 'en'],
     author: article.author.name[isAr ? 'ar' : 'en'],
     datePublished: article.date,
+    dateModified: article.date,
     url: `/${lang}/insights/${article.id}`,
   });
 

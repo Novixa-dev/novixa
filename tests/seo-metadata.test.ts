@@ -83,6 +83,37 @@ describe('constructMetadata', () => {
     const md = constructMetadata({ title: 'Work', description: 'Description', lang: 'en', path: 'work' });
     expect(md.robots).toMatchObject({ index: true, follow: true });
   });
+
+  it('bounds title tags and meta descriptions for search-result readability', async () => {
+    const { constructMetadata } = await import('@/lib/metadata');
+    const md = constructMetadata({
+      title: 'A deliberately detailed English software engineering and digital product page title',
+      description: 'A detailed bilingual engineering description '.repeat(8),
+      lang: 'en',
+      path: 'services/custom-software',
+    });
+    const title = typeof md.title === 'string'
+      ? md.title
+      : JSON.parse(JSON.stringify(md.title)).absolute;
+    expect(title.length).toBeLessThanOrEqual(70);
+    expect((md.description as string).length).toBeLessThanOrEqual(160);
+  });
+});
+
+describe('Article JSON-LD', () => {
+  it('uses publication and modification dates supplied by the article', async () => {
+    const { generateArticleJsonLd } = await import('@/lib/metadata');
+    const jsonLd = generateArticleJsonLd({
+      title: 'Arabic-first software',
+      description: 'Engineering for Arabic audiences',
+      author: 'Novixa Engineering Team',
+      datePublished: '2026-11-21',
+      dateModified: '2026-11-21',
+      url: '/en/insights/arabic-first-software',
+    });
+    expect(jsonLd.datePublished).toBe('2026-11-21');
+    expect(jsonLd.dateModified).toBe('2026-11-21');
+  });
 });
 
 describe('robots.txt', () => {

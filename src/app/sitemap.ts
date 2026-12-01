@@ -20,6 +20,7 @@ const LANGUAGES = ['ar', 'en'] as const;
  * Bump this when the content in `src/content/data.ts` materially changes.
  */
 const CONTENT_REVISION = new Date('2026-11-08T00:00:00.000Z');
+const INSIGHTS_REVISION = new Date('2026-11-21T00:00:00.000Z');
 
 type RouteSpec = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] };
 
@@ -43,12 +44,18 @@ const STATIC_ROUTES: RouteSpec[] = [
   { path: 'design-system', priority: 0.6, changeFrequency: 'monthly' },
 ];
 
-function entry(path: string, priority: number, changeFrequency: RouteSpec['changeFrequency'], lang: string) {
+function entry(
+  path: string,
+  priority: number,
+  changeFrequency: RouteSpec['changeFrequency'],
+  lang: string,
+  lastModified: Date = CONTENT_REVISION
+) {
   const baseUrl = getSiteUrl();
   const suffix = path ? `/${path}` : '';
   return {
     url: `${baseUrl}/${lang}${suffix}`,
-    lastModified: CONTENT_REVISION,
+    lastModified,
     changeFrequency,
     priority,
     alternates: {
@@ -85,7 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     for (const art of insightsArticles) {
-      sitemapEntries.push(entry(`insights/${art.id}`, 0.7, 'monthly', lang));
+      sitemapEntries.push(entry(`insights/${art.id}`, 0.7, 'monthly', lang, INSIGHTS_REVISION));
     }
 
     // Services and ready solutions carry the deepest content on the site and

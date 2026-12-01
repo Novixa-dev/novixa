@@ -61,6 +61,26 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const [, first = '', ...rest] = pathname.split('/');
 
+  const nextRequestHeaders = new Headers(request.headers);
+  if (first === 'ar' || first === 'en') {
+    nextRequestHeaders.set('x-novixa-lang', first);
+  }
+
+  const nextResponse = () => {
+    const response = NextResponse.next({
+      request: { headers: nextRequestHeaders },
+    });
+    if (first === 'ar' || first === 'en') {
+      response.cookies.set('novixa-lang', first, {
+        path: '/',
+        sameSite: 'lax',
+        httpOnly: false,
+        secure: request.nextUrl.protocol === 'https:',
+      });
+    }
+    return response;
+  };
+
   // 1. Root and unprefixed sections → the visitor's language.
   if (pathname === '/') return redirectToLocale(request, '/');
   const section = ALIASES[first] ?? first;
@@ -69,11 +89,21 @@ export function middleware(request: NextRequest) {
   }
 
   // 2. Unknown locale on a request-time page → real 404. /admin/faq is its own route.
+  if (
+    rest.length > 0 &&
+    first !== 'ar' &&
+    first !== 'en' &&
+    first !== 'admin' &&
+    SECTIONS.has(rest[0])
+  ) {
+    return NextResponse.rewrite(new URL('/ar/__unknown-locale', request.url));
+  }
+
   if (rest[0] === 'faq' && first !== 'ar' && first !== 'en' && first !== 'admin') {
     return NextResponse.rewrite(new URL('/ar/__unknown-locale', request.url));
   }
 
-  return NextResponse.next();
+  return nextResponse();
 }
 
 export const config = {
@@ -81,6 +111,8 @@ export const config = {
   // /og or static files.
   matcher: [
     '/',
+    '/(ar|en)',
+    '/(ar|en)/:path*',
     '/(about|about-us|contact|dashboard|design-system|faq|industries|insights|legal|products|services|solutions|start-project|team|work)',
     '/(about|about-us|contact|dashboard|design-system|faq|industries|insights|legal|products|services|solutions|start-project|team|work)/:path*',
     '/((?!admin/|api/|_next/)[^/]+)/faq',

@@ -47,6 +47,15 @@ export function buildOgImageUrl({
   return `${getSiteUrl()}/og?${params.toString()}`;
 }
 
+function truncateMetadataText(text: string, limit: number): string {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= limit) return normalized;
+
+  const clipped = normalized.slice(0, limit - 1);
+  const boundary = clipped.lastIndexOf(' ');
+  return `${(boundary > limit * 0.65 ? clipped.slice(0, boundary) : clipped).trim()}…`;
+}
+
 export function constructMetadata({
   title,
   description,
@@ -74,6 +83,11 @@ export function constructMetadata({
   const alternateEn = `${baseUrl}/en${cleanPath}`;
 
   const rawTitle = typeof title === 'string' ? title : title.absolute;
+  const metadataTitle =
+    typeof title === 'string'
+      ? truncateMetadataText(title, 70)
+      : { absolute: truncateMetadataText(title.absolute, 70) };
+  const metadataDescription = truncateMetadataText(description, 160);
   // If the title already carries the brand name (in Latin or Arabic), avoid appending it a second time.
   const hasBrand = /novixa|نوڤيكسا/i.test(rawTitle);
   const ogTitle = hasBrand
@@ -129,8 +143,8 @@ export function constructMetadata({
 
   return {
     metadataBase: new URL(baseUrl),
-    title,
-    description,
+    title: metadataTitle,
+    description: metadataDescription,
     keywords,
     applicationName: 'Novixa',
     category: 'technology',
@@ -335,6 +349,7 @@ export function generateArticleJsonLd({
   description,
   author,
   datePublished,
+  dateModified,
   url,
 }: {
   title: string;
@@ -343,6 +358,7 @@ export function generateArticleJsonLd({
    * individuals — model the author as an Organization to stay accurate. */
   author: string;
   datePublished: string;
+  dateModified?: string;
   url: string;
 }) {
   const baseUrl = getSiteUrl();
@@ -364,6 +380,7 @@ export function generateArticleJsonLd({
       },
     },
     datePublished,
+    ...(dateModified ? { dateModified } : {}),
     mainEntityOfPage: url.startsWith('http') ? url : `${baseUrl}${url.startsWith('/') ? url : `/${url}`}`,
   };
 }

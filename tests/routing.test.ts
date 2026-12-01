@@ -91,8 +91,22 @@ describe('sitemap', () => {
   it('uses a fixed lastModified rather than the current time', () => {
     // Emitting "now" on every crawl tells search engines every URL changed on
     // every fetch, which devalues the signal entirely.
-    const stamps = new Set(entries.map((e) => String(e.lastModified)));
-    expect(stamps.size).toBe(1);
+    const stamps = new Set(entries.map((e) =>
+      e.lastModified instanceof Date ? e.lastModified.toISOString() : String(e.lastModified)
+    ));
+    expect(stamps.size).toBe(2);
+    expect([...stamps]).toContain('2026-11-08T00:00:00.000Z');
+    expect([...stamps]).toContain('2026-11-21T00:00:00.000Z');
+
+    for (const entry of entries) {
+      if (entry.url.includes('/insights/')) {
+        const stamp =
+          entry.lastModified instanceof Date
+            ? entry.lastModified.toISOString()
+            : String(entry.lastModified);
+        expect(stamp).toBe('2026-11-21T00:00:00.000Z');
+      }
+    }
   });
 });
 
