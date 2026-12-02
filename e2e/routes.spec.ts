@@ -41,6 +41,13 @@ test.describe('routing', () => {
     expect(body).toMatch(/^Sitemap: https?:\/\/\S+\/sitemap\.xml$/m);
   });
 
+  test('Bing site verification XML is served from the site root', async ({ request }) => {
+    const response = await request.get('/BingSiteAuth.xml');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/xml');
+    expect(await response.text()).toMatch(/<users>\s*<user>[^<]+<\/user>\s*<\/users>/);
+  });
+
   test('an unknown locale 404s instead of silently serving Arabic', async ({ request }) => {
     // `[lang]` matches any segment, so without `dynamicParams = false` every
     // garbage path would soft-404 as indexable duplicate content.

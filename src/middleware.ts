@@ -88,18 +88,9 @@ export function middleware(request: NextRequest) {
     return redirectToLocale(request, `/${[section, ...rest].join('/')}`.replace(/\/$/, ''));
   }
 
-  // 2. Unknown locale on a request-time page → real 404. /admin/faq is its own route.
-  if (
-    rest.length > 0 &&
-    first !== 'ar' &&
-    first !== 'en' &&
-    first !== 'admin' &&
-    SECTIONS.has(rest[0])
-  ) {
-    return NextResponse.rewrite(new URL('/ar/__unknown-locale', request.url));
-  }
-
-  if (rest[0] === 'faq' && first !== 'ar' && first !== 'en' && first !== 'admin') {
+  // Only /ar and /en are valid locale prefixes. The route matcher excludes
+  // framework paths, generated assets and public files before this check.
+  if (first && first !== 'ar' && first !== 'en' && first !== 'admin') {
     return NextResponse.rewrite(new URL('/ar/__unknown-locale', request.url));
   }
 
@@ -115,6 +106,6 @@ export const config = {
     '/(ar|en)/:path*',
     '/(about|about-us|contact|dashboard|design-system|faq|industries|insights|legal|products|services|solutions|start-project|team|work)',
     '/(about|about-us|contact|dashboard|design-system|faq|industries|insights|legal|products|services|solutions|start-project|team|work)/:path*',
-    '/((?!admin/|api/|_next/)[^/]+)/faq',
+    '/((?!admin/|api/|_next/|og(?:/|$)|opengraph-image|.*\\..*).*)',
   ],
 };
