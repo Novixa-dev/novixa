@@ -27,8 +27,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         : 'Novixa — Software Engineering, Productized Solutions & Managed Hosting',
     },
     description: isAr
-      ? 'نبني الأنظمة والمنتجات الرقمية التي تجعل أعمالك تعمل بشكل أفضل. حلول برمجية مخصصة وجاهزة للأعمال في اليمن والخليج مع استضافة سحابية مدارة وصيانة مستمرة.'
-      : 'We build the software systems and digital products that help businesses operate better. Custom software, turnkey business solutions, cloud deployment, and managed hosting for Yemen, GCC, and beyond.',
+      ? 'أنظمة وبرمجيات مخصصة وحلول جاهزة مع نشر واستضافة مدارة للأعمال في اليمن والخليج.'
+      : 'Custom business software, ready solutions, and managed deployment for businesses in Yemen and the GCC.',
     lang,
     path: '',
   });

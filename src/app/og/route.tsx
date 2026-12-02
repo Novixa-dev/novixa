@@ -26,8 +26,13 @@ function loadFont(): Promise<Buffer> {
 }
 
 function clamp(value: string, max: number): string {
-  const trimmed = value.trim();
-  return trimmed.length > max ? `${trimmed.slice(0, max - 1)}…` : trimmed;
+  const normalized = value.replace(/\s+/g, ' ').trim();
+  if (normalized.length <= max) return normalized;
+
+  const clipped = normalized.slice(0, max - 1);
+  const boundary = clipped.lastIndexOf(' ');
+  const readable = boundary > max * 0.65 ? clipped.slice(0, boundary) : clipped;
+  return `${readable.trim()}…`;
 }
 
 /**
@@ -82,7 +87,7 @@ export async function GET(request: NextRequest) {
         : 'Systems and digital products engineered to run real businesses across Yemen and the GCC.'),
     170
   );
-  const eyebrow = clamp(searchParams.get('k') || (isAr ? 'نوڤيكسا' : 'NOVIXA'), 40);
+  const eyebrow = clamp(searchParams.get('k') || '', 40);
 
   const fontData = await loadFont();
 
@@ -143,20 +148,22 @@ export async function GET(request: NextRequest) {
             </div>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              padding: '8px 18px',
-              borderRadius: 9999,
-              background: 'rgba(15,23,42,0.85)',
-              border: '1px solid rgba(56,189,248,0.35)',
-              color: '#38BDF8',
-              fontSize: 16,
-            }}
-          >
-            <span>{rtlRun(eyebrow, isAr)}</span>
-          </div>
+          {eyebrow ? (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                padding: '8px 18px',
+                borderRadius: 9999,
+                background: 'rgba(15,23,42,0.85)',
+                border: '1px solid rgba(56,189,248,0.35)',
+                color: '#38BDF8',
+                fontSize: 16,
+              }}
+            >
+              <span>{rtlRun(eyebrow, isAr)}</span>
+            </div>
+          ) : null}
         </div>
 
         {/* Headline */}

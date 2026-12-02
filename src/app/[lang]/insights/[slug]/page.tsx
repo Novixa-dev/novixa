@@ -65,6 +65,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
   return constructMetadata({
     title: `${title} — ${isAr ? 'مختبر المعرفة الهندسية' : 'Engineering Field Notes'}`,
+    eyebrow: isAr ? 'مختبر المعرفة' : 'Engineering Field Notes',
     ogType: 'article',
     publishedTime: article.date,
     description: desc,

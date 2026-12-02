@@ -87,16 +87,23 @@ export function constructMetadata({
     typeof title === 'string'
       ? truncateMetadataText(title, 70)
       : { absolute: truncateMetadataText(title.absolute, 70) };
+  const imageTitle = (typeof metadataTitle === 'string' ? metadataTitle : metadataTitle.absolute)
+    .replace(lang === 'ar' ? /^نوڤيكسا\s*[—–-]\s*/i : /^novixa\s*[—–-]\s*/i, '')
+    .trim();
   const metadataDescription = truncateMetadataText(description, 160);
   // If the title already carries the brand name (in Latin or Arabic), avoid appending it a second time.
   const hasBrand = /novixa|نوڤيكسا/i.test(rawTitle);
-  const ogTitle = hasBrand
-    ? rawTitle
-    : lang === 'ar'
-    ? `${rawTitle} | نوڤيكسا`
-    : `${rawTitle} | Novixa`;
+  const ogTitle = truncateMetadataText(
+    hasBrand ? rawTitle : `${rawTitle} | ${lang === 'ar' ? 'نوڤيكسا' : 'Novixa'}`,
+    100
+  );
 
-  const ogImageUrl = buildOgImageUrl({ title: rawTitle, description, lang, eyebrow });
+  const ogImageUrl = buildOgImageUrl({
+    title: imageTitle,
+    description: metadataDescription,
+    lang,
+    eyebrow,
+  });
   const ogImage = {
     url: ogImageUrl,
     secureUrl: ogImageUrl,
@@ -163,7 +170,7 @@ export function constructMetadata({
     },
     openGraph: {
       title: ogTitle,
-      description,
+      description: metadataDescription,
       url: canonicalUrl,
       siteName: lang === 'ar' ? 'نوڤيكسا | هندسة البرمجيات' : 'Novixa | Software Engineering',
       locale: lang === 'ar' ? 'ar_SA' : 'en_US',
@@ -175,7 +182,7 @@ export function constructMetadata({
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
-      description,
+      description: metadataDescription,
       images: [
         {
           url: ogImageUrl,

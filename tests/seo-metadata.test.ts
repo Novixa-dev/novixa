@@ -98,6 +98,52 @@ describe('constructMetadata', () => {
     expect(title.length).toBeLessThanOrEqual(70);
     expect((md.description as string).length).toBeLessThanOrEqual(160);
   });
+
+  it('keeps OG, Twitter, and generated image copy aligned with page metadata', async () => {
+    const { constructMetadata } = await import('@/lib/metadata');
+    const md = constructMetadata({
+      title: 'Custom software engineering for growing businesses',
+      description: 'Custom software systems built around business workflows. '.repeat(5),
+      lang: 'en',
+      path: 'services/custom-software',
+    });
+    const openGraph = JSON.parse(JSON.stringify(md.openGraph ?? {})) as {
+      description: string;
+      images: Array<{ url: string; width: number; height: number; type: string }>;
+    };
+    const twitter = JSON.parse(JSON.stringify(md.twitter ?? {})) as {
+      description: string;
+      images: Array<{ url: string; width: number; height: number }>;
+    };
+    const imageUrl = new URL(openGraph.images[0].url);
+
+    expect(openGraph.description).toBe(md.description);
+    expect(twitter.description).toBe(md.description);
+    expect(imageUrl.searchParams.get('d')).toBe(md.description);
+    expect(imageUrl.searchParams.get('t')).toBe(md.title);
+    expect(openGraph.images[0]).toMatchObject({
+      width: 1200,
+      height: 630,
+      type: 'image/png',
+    });
+    expect(twitter.images[0]).toMatchObject({ width: 1200, height: 630 });
+  });
+
+  it('does not repeat the wordmark in the homepage OG image headline', async () => {
+    const { constructMetadata } = await import('@/lib/metadata');
+    const md = constructMetadata({
+      title: { absolute: 'Novixa — Software Engineering & Digital Products' },
+      description: 'Custom business software for Yemen and the GCC.',
+      lang: 'en',
+    });
+    const openGraph = JSON.parse(JSON.stringify(md.openGraph ?? {})) as {
+      images: Array<{ url: string }>;
+    };
+
+    expect(new URL(openGraph.images[0].url).searchParams.get('t')).toBe(
+      'Software Engineering & Digital Products'
+    );
+  });
 });
 
 describe('Article JSON-LD', () => {

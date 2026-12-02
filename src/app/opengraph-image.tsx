@@ -89,7 +89,7 @@ export default function OpengraphImage() {
             }}
           >
             <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#10B981' }} />
-            <span>Middle East &amp; GCC Hub</span>
+            <span>Yemen &amp; GCC</span>
           </div>
         </div>
 
@@ -105,7 +105,7 @@ export default function OpengraphImage() {
               letterSpacing: '-0.03em',
             }}
           >
-            Enterprise Software Engineering &amp; Modern Digital Platforms
+            Software Engineering &amp; Digital Products
           </div>
           <div
             style={{
@@ -115,7 +115,7 @@ export default function OpengraphImage() {
               lineHeight: 1.45,
             }}
           >
-            Transforming complex operations into resilient multi-tenant cloud platforms, distributed systems, and modern SaaS products engineered for scale.
+            Custom business software, ready solutions, and managed deployment for Yemen and the GCC.
           </div>
         </div>
 
@@ -131,9 +131,9 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ display: 'flex', gap: 24, color: '#94A3B8', fontSize: 15, fontWeight: 500 }}>
-            <span>• Multi-Tenant Cloud SaaS</span>
-            <span>• Distributed Systems</span>
-            <span>• Cloud Infrastructure &amp; Automation</span>
+            <span>• Custom Systems</span>
+            <span>• Ready Solutions</span>
+            <span>• Managed Hosting</span>
           </div>
           <div style={{ color: '#38BDF8', fontSize: 16, fontWeight: 700, letterSpacing: '0.02em' }}>
             {new URL(getSiteUrl()).host}
