@@ -296,7 +296,7 @@ export const SolutionsView: React.FC<{ initialQuery?: string }> = ({ initialQuer
                       }`}
                     >
                       {pkg.isPopular && (
-                        <div className="absolute -top-3 right-4 px-3 py-0.5 rounded-full bg-cyan-600 text-white text-[10px] font-bold font-mono shadow-sm">
+                        <div className="absolute -top-3 end-4 px-3 py-0.5 rounded-full bg-[#38BDF8] text-slate-950 text-[10px] font-bold font-mono shadow-sm">
                           {t('الأكثر طلباً', 'Most Popular')}
                         </div>
                       )}
