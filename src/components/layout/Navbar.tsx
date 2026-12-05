@@ -19,12 +19,14 @@ import {
   Twitter,
 } from 'lucide-react';
 import { SystemStatusDialog } from './SystemStatusDialog';
+import { TikTokIcon } from '../ui/TikTokIcon';
 
 const socialIconMap = {
   Facebook: Facebook,
   Linkedin: Linkedin,
   Github: Github,
   Twitter: Twitter,
+  TikTok: TikTokIcon,
 };
 
 export const Navbar: React.FC = () => {
@@ -142,7 +144,7 @@ export const Navbar: React.FC = () => {
                 >
                   <span>{t(item.labelAr, item.labelEn)}</span>
                   {isActive && (
-                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-9 h-[3px] bg-gradient-to-r from-[#38BDF8] via-[#818CF8] to-[#C084FC] rounded-full shadow-[0_0_10px_#38BDF8]" />
+                    <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-9 h-[3px] bg-gradient-to-r from-[#38BDF8] via-[#2563EB] to-[#14B8A6] rounded-full shadow-[0_0_10px_#38BDF8]" />
                   )}
                 </Link>
               );

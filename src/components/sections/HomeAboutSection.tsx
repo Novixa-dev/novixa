@@ -83,7 +83,7 @@ export const HomeAboutSection: React.FC = () => {
                         <div dir="ltr" className="text-base sm:text-xl lg:text-2xl font-extrabold font-display text-[#0B1726] leading-none text-right rtl:text-right ltr:text-left">
                           {stat.value}
                         </div>
-                        <div className="text-[10px] sm:text-[11px] lg:text-xs text-slate-500 font-arabic mt-1 leading-tight">
+                        <div className="text-[10px] sm:text-[11px] lg:text-xs text-slate-600 font-arabic mt-1 leading-tight">
                           {t(stat.labelAr, stat.labelEn)}
                         </div>
                       </div>

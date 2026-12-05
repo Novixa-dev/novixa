@@ -151,7 +151,7 @@ export const IndustriesSection: React.FC<IndustriesSectionProps> = ({ showHeader
 
               {/* Module Badges */}
               <div className="pt-2">
-                <span className="text-xs font-mono text-slate-500 block mb-2 font-semibold">
+                <span className="text-xs font-mono text-slate-600 block mb-2 font-semibold">
                   {t('الموديولات والأنظمة المدمجة للقطاع:', 'Engineered Product Modules:')}
                 </span>
                 <div className="flex flex-wrap gap-2">

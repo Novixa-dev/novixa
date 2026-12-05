@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useLanguage } from '@/context/LanguageContext';
 import { READY_SOLUTIONS } from '@/content/data';
@@ -20,6 +20,8 @@ import {
   Zap,
   Check,
   ArrowUpRight,
+  Search,
+  X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -34,12 +36,40 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   ShieldCheck,
 };
 
-export const SolutionsView: React.FC = () => {
+export const SolutionsView: React.FC<{ initialQuery?: string }> = ({ initialQuery = '' }) => {
   const { language, isRtl, t } = useLanguage();
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
-  const [selectedSolutionId, setSelectedSolutionId] = useState<string>(READY_SOLUTIONS[0].id);
-  const selectedSolution = READY_SOLUTIONS.find((s) => s.id === selectedSolutionId) || READY_SOLUTIONS[0];
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const filteredSolutions = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return READY_SOLUTIONS;
+    return READY_SOLUTIONS.filter((sol) => {
+      const hay = [
+        sol.name.ar,
+        sol.name.en,
+        sol.shortName?.ar ?? '',
+        sol.shortName?.en ?? '',
+        sol.tagline.ar,
+        sol.tagline.en,
+        sol.category.ar,
+        sol.category.en,
+        sol.targetAudience.ar,
+        sol.targetAudience.en,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
+  }, [searchQuery]);
+
+  const [selectedSolutionId, setSelectedSolutionId] = useState<string>(
+    () => filteredSolutions[0]?.id ?? READY_SOLUTIONS[0].id
+  );
+  const selectedSolution =
+    filteredSolutions.find((s) => s.id === selectedSolutionId) ||
+    filteredSolutions[0] ||
+    READY_SOLUTIONS[0];
   const SelectedIcon = iconMap[selectedSolution.iconName] || Zap;
 
   return (
@@ -64,11 +94,53 @@ export const SolutionsView: React.FC = () => {
           </p>
         </div>
 
+        {/* Search Filter Bar (also powers WebSite JSON-LD ?q= SearchAction) */}
+        <div className="max-w-xl mx-auto">
+          <label htmlFor="solutions-search" className="sr-only">
+            {t('ابحث في الحلول الجاهزة', 'Search ready solutions')}
+          </label>
+          <div className="relative flex items-center">
+            <Search className="w-4 h-4 text-slate-500 absolute start-3.5 pointer-events-none" aria-hidden="true" />
+            <input
+              id="solutions-search"
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('ابحث بالقطاع أو النظام (مطاعم، عقار، عيادات، مخزون...)', 'Search by sector or system (restaurants, real estate, clinics...)')}
+              className="w-full rounded-xl border border-slate-200 bg-white ps-10 pe-10 py-2.5 text-sm text-slate-900 placeholder-slate-500 shadow-xs focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 font-arabic"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label={t('مسح البحث', 'Clear search')}
+                className="absolute end-3 text-slate-500 hover:text-slate-800 p-1 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
         {/* 8 Ready Solutions Horizontal / Grid Selector */}
+        {filteredSolutions.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center space-y-3">
+            <p className="text-sm text-slate-700 font-arabic">
+              {t('لا توجد حلول جاهزة تطابق كلمة البحث الحالية.', 'No ready solutions match your search.')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold cursor-pointer"
+            >
+              {t('عرض جميع الحلول', 'Show all solutions')}
+            </button>
+          </div>
+        ) : (
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2">
-          {READY_SOLUTIONS.map((sol) => {
+          {filteredSolutions.map((sol) => {
             const IconComp = iconMap[sol.iconName] || Zap;
-            const isSelected = sol.id === selectedSolutionId;
+            const isSelected = sol.id === selectedSolution.id;
             return (
               <button
                 key={sol.id}
@@ -81,12 +153,15 @@ export const SolutionsView: React.FC = () => {
               >
                 <IconComp className={`w-5 h-5 ${isSelected ? 'text-cyan-400' : 'text-cyan-600'}`} />
                 <span className="text-[11px] font-display font-medium leading-tight truncate w-full">
-                  {t(sol.name.ar, sol.name.en).split(' ')[0]} {t(sol.name.ar, sol.name.en).split(' ')[1] || ''}
+                  {sol.shortName
+                    ? t(sol.shortName.ar, sol.shortName.en)
+                    : t(sol.name.ar, sol.name.en)}
                 </span>
               </button>
             );
           })}
         </div>
+        )}
 
         {/* Selected Solution Full Offer Breakdown */}
         <AnimatePresence mode="wait">
@@ -128,7 +203,7 @@ export const SolutionsView: React.FC = () => {
                 <div className="px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 text-xs font-mono">
                   <Clock className="w-4 h-4 text-cyan-600" />
                   <div>
-                    <div className="text-[10px] text-slate-500 font-semibold">{t('فترة الإطلاق والتجهيز:', 'Delivery Time:')}</div>
+                    <div className="text-[10px] text-slate-600 font-semibold">{t('فترة الإطلاق والتجهيز:', 'Delivery Time:')}</div>
                     <div className="text-slate-900 font-bold">{t(selectedSolution.deliveryDays.ar, selectedSolution.deliveryDays.en)}</div>
                   </div>
                 </div>
@@ -186,7 +261,7 @@ export const SolutionsView: React.FC = () => {
                 <h3 className="text-base font-bold font-display text-slate-900">
                   {t('الميزات والمكونات المضمنة في هذا الحل:', 'Included Features & Architecture:')}
                 </h3>
-                <span className="text-xs text-slate-500 font-arabic font-medium">
+                <span className="text-xs text-slate-600 font-arabic font-medium">
                   {t('الفئة المستهدفة: ', 'Target: ')} {t(selectedSolution.targetAudience.ar, selectedSolution.targetAudience.en)}
                 </span>
               </div>

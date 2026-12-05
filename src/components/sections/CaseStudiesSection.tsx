@@ -192,7 +192,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       ARCH-0{idx + 1}
                     </span>
                     <span className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                      isActive ? 'bg-cyan-950 text-cyan-300 border border-cyan-800' : 'bg-slate-50 text-slate-500 border border-slate-200'
+                      isActive ? 'bg-cyan-950 text-cyan-300 border border-cyan-800' : 'bg-slate-50 text-slate-600 border border-slate-200'
                     }`}>
                       {cs.caseStudyTypeLabel[isRtl ? 'ar' : 'en']}
                     </span>
@@ -210,7 +210,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
                       ) : cs.client}
                     </CardTitle>
                     <p className={`text-xs mt-0.5 font-arabic truncate ${
-                      isActive ? 'text-slate-300' : 'text-slate-500'
+                      isActive ? 'text-slate-300' : 'text-slate-600'
                     }`}>
                       {cs.industry[isRtl ? 'ar' : 'en']}
                     </p>
@@ -422,7 +422,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 
                   {/* Tech stack pills */}
                   <div className="pt-2">
-                    <div className="text-[11px] font-mono text-slate-500 mb-1.5 font-medium">
+                    <div className="text-[11px] font-mono text-slate-600 mb-1.5 font-medium">
                       {t('البنية التقنية الخالية من الديون:', 'Engineered Tech Stack:')}
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -442,7 +442,7 @@ export const CaseStudiesSection: React.FC<CaseStudiesSectionProps> = ({
 
               {/* Bottom Action Footer of the Showcase */}
               <div className="pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+                <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
                   <Layers className="w-4 h-4 text-cyan-600" />
                   <span>{t('الموقع والنطاق:', 'Scope & Location:')}</span>
                   <span className="text-slate-900 font-bold">{activeCase.location[isRtl ? 'ar' : 'en']}</span>

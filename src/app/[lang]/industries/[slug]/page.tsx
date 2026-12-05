@@ -65,7 +65,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
       />
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-right rtl:text-right ltr:text-left">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+        <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
           <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
           <span>/</span>
           <Link href={`/${lang}/industries`} className="hover:text-slate-900 transition-colors">{isAr ? 'القطاعات' : 'Industries'}</Link>
@@ -132,7 +132,7 @@ export default async function IndustryDetailPage({ params }: { params: Promise<{
         <div className="pt-2">
           <Link
             href={`/${lang}/industries`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-slate-900 transition-colors"
           >
             <ArrowIcon className="w-4 h-4" />
             <span>{isAr ? 'العودة لجميع القطاعات' : 'Back to All Industries'}</span>

@@ -70,7 +70,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ lan
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-right rtl:text-right ltr:text-left">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-mono">
+        <div className="flex items-center gap-2 text-xs text-slate-600 font-mono">
           <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">{isAr ? 'الرئيسية' : 'Home'}</Link>
           <span>/</span>
           <Link href={`/${lang}/work`} className="hover:text-slate-900 transition-colors">{isAr ? 'أعمالنا' : 'Work'}</Link>
@@ -85,13 +85,13 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ lan
               {workItem.title[isAr ? 'ar' : 'en']}
             </h1>
 
-            <div className="text-xs font-mono text-slate-500">
+            <div className="text-xs font-mono text-slate-600">
               Location: {workItem.location[isAr ? 'ar' : 'en']}
             </div>
           </div>
 
           {/* Metrics */}
-          <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wide font-semibold">
+          <div className="text-[11px] font-mono text-slate-600 uppercase tracking-wide font-semibold">
             {isAr
               ? 'أرقام توضيحية تصف السيناريو المعماري، وليست نتائج عميل مقاسة'
               : 'Modelled figures describing the architectural scenario — not measured client results'}
@@ -155,7 +155,7 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ lan
         <div className="pt-4">
           <Link
             href={`/${lang}/work`}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-500 hover:text-cyan-700 transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 hover:text-cyan-700 transition-colors"
           >
             <ArrowIcon className="w-4 h-4" />
             <span>{isAr ? 'العودة لجميع الأعمال' : 'Back to Selected Work'}</span>

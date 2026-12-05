@@ -25,6 +25,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { WHATSAPP_NUMBER } from '@/lib/contact-channels';
 import { statusMeta } from '@/lib/product-status';
 import { ProductVisual } from '@/components/common/ProductVisual';
 import { Language } from '@/types';
@@ -100,6 +101,20 @@ export default async function ProductDetailPage({
     url: `/${lang}/products/${product.id}`,
     featureList: product.features[isAr ? 'ar' : 'en'],
     screenshot: product.screenshots?.[0]?.src,
+    offers:
+      product.id === 'muhajim'
+        ? {
+            price: '0',
+            priceCurrency: 'USD',
+            description: isAr ? 'مجاني 100% داخل المتصفح' : '100% free in-browser utility',
+          }
+        : product.id === 'aqar'
+        ? {
+            price: '500',
+            priceCurrency: 'USD',
+            description: isAr ? 'باقة الانطلاق تبدأ من 500$' : 'Launch tier starting at $500 USD',
+          }
+        : undefined,
   });
 
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
@@ -118,9 +133,11 @@ export default async function ProductDetailPage({
         )
       : null;
 
-  const whatsappHref = isAr
-    ? `https://wa.me/967781552399?text=${encodeURIComponent(`مرحباً نوڤيكسا، أود الاستفسار عن تفاصيل وحزم نشر منتج: ${product.name.ar}`)}`
-    : `https://wa.me/967781552399?text=${encodeURIComponent(`Hello Novixa, I would like to inquire about ${product.name.en} deployment packages.`)}`;
+  const whatsappHref = WHATSAPP_NUMBER
+    ? isAr
+      ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`مرحباً نوڤيكسا، أود الاستفسار عن تفاصيل وحزم نشر منتج: ${product.name.ar}`)}`
+      : `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello Novixa, I would like to inquire about ${product.name.en} deployment packages.`)}`
+    : undefined;
 
   return (
     <div className="pt-28 sm:pt-32 pb-24 bg-[#F8FAFC] min-h-screen relative overflow-hidden">
@@ -193,7 +210,11 @@ export default async function ProductDetailPage({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               {product.demoUrl && product.demoUrl.startsWith('http') ? (
                 <a
-                  href={product.demoUrl}
+                  href={
+                    !isAr && product.id === 'aqar'
+                      ? 'https://aqar-landing-page.novixa.dev/en'
+                      : product.demoUrl
+                  }
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-6 py-3.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs sm:text-sm shadow-md shadow-[#38BDF8]/20 transition-all flex items-center gap-2 cursor-pointer"
@@ -217,15 +238,17 @@ export default async function ProductDetailPage({
                 </Link>
               )}
 
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-3.5 rounded-xl border border-emerald-300 bg-emerald-50/80 hover:bg-emerald-100/90 text-emerald-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-xs"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
-                <span>{isAr ? 'استشارة واتساب مباشرة' : 'WhatsApp Consultation'}</span>
-              </a>
+              {whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-3.5 rounded-xl border border-emerald-300 bg-emerald-50/80 hover:bg-emerald-100/90 text-emerald-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-xs"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-600" />
+                  <span>{isAr ? 'استشارة واتساب مباشرة' : 'WhatsApp Consultation'}</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -684,18 +707,20 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-md"
-              >
-                <WhatsAppIcon className="w-4 h-4" />
-                <span>{isAr ? 'محادثة عبر واتساب' : 'Chat via WhatsApp'}</span>
-              </a>
+              {whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-md"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>{isAr ? 'محادثة عبر واتساب' : 'Chat via WhatsApp'}</span>
+                </a>
+              )}
               <Link
                 href={`/${lang}/contact?product=${product.id}`}
-                className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer border border-white/10"
+                className="px-6 py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] text-slate-950 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer shadow-md"
               >
                 <span>{isAr ? 'نموذج التواصل والاستشارة' : 'Inquiry Form'}</span>
                 <ArrowIcon className="w-4 h-4" />

@@ -8,6 +8,7 @@ import { BRAND_INFO, PRODUCTS, READY_SOLUTIONS, SERVICES } from '../../content/d
 import { statusMeta } from '@/lib/product-status';
 import { CONTACT_EMAIL } from '@/lib/contact-channels';
 import { SOCIAL_LINKS } from '../../data/navigation';
+import { TikTokIcon } from '../ui/TikTokIcon';
 import {
   Shield,
   Terminal,
@@ -30,6 +31,7 @@ const socialIconMap = {
   Linkedin: Linkedin,
   Github: Github,
   Twitter: Twitter,
+  TikTok: TikTokIcon,
 };
 
 export const Footer: React.FC = () => {

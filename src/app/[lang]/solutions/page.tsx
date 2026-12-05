@@ -21,8 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   });
 }
 
-export default async function SolutionsPage({ params }: { params: Promise<{ lang: string }> }) {
+export default async function SolutionsPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ lang: string }>;
+  searchParams: Promise<{ q?: string }>;
+}) {
   const { lang: paramLang } = await params;
+  const { q } = await searchParams;
   const lang: Language = paramLang === 'en' ? 'en' : 'ar';
   const isAr = lang === 'ar';
 
@@ -49,7 +56,7 @@ export default async function SolutionsPage({ params }: { params: Promise<{ lang
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <SolutionsView />
+      <SolutionsView initialQuery={q ?? ''} />
     </>
   );
 }

@@ -37,11 +37,16 @@ describe('Organization JSON-LD', () => {
     expect(org.sameAs.length).toBeGreaterThan(0);
   });
 
-  it('declares both site languages and a structured logo', async () => {
+  it('declares both site languages, headquarters address, and a structured logo', async () => {
     const { generateOrganizationJsonLd } = await import('@/lib/metadata');
-    const org = generateOrganizationJsonLd();
+    const org = generateOrganizationJsonLd('en');
     expect(org.knowsLanguage).toEqual(['ar', 'en']);
     expect(org.logo).toMatchObject({ '@type': 'ImageObject', url: 'https://novixa.dev/icon.svg' });
+    expect(org.address).toMatchObject({
+      '@type': 'PostalAddress',
+      addressLocality: 'Mukalla',
+      addressCountry: 'YE',
+    });
   });
 });
 

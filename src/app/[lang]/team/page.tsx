@@ -66,7 +66,7 @@ export default async function TeamPage({ params }: { params: Promise<{ lang: str
             <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900">
               {isAr ? 'مجالات التخصص الهندسي الأربعة' : 'Four Core Engineering Disciplines'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 mt-1 font-arabic">
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 font-arabic">
               {isAr
                 ? 'كل ركن معماري يقوده مهندسون ذوو خبرة عميقة في بيئات العمل عالية الضغط'
                 : 'Each architectural discipline is governed by engineers seasoned in high-stress production environments'}
@@ -113,7 +113,7 @@ export default async function TeamPage({ params }: { params: Promise<{ lang: str
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] text-slate-500 font-mono">
+                <div className="pt-3 border-t border-slate-200/70 flex items-center gap-1.5 text-[11px] text-slate-600 font-mono">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyan-600 shrink-0" />
                   <span>{isAr ? 'معيار إلزامي لكل مشروع' : 'Mandatory Project Standard'}</span>
                 </div>

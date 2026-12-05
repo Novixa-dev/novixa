@@ -103,7 +103,7 @@ export default async function SolutionDetailPage({
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-right rtl:text-right ltr:text-left">
         <nav aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
-          <ol className="flex items-center gap-2 text-xs text-slate-500 font-mono flex-wrap">
+          <ol className="flex items-center gap-2 text-xs text-slate-600 font-mono flex-wrap">
             <li>
               <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
@@ -188,7 +188,7 @@ export default async function SolutionDetailPage({
                 <h2 className="text-sm font-bold text-slate-900 font-display uppercase tracking-wider">
                   {isAr ? 'باقات التهيئة والإطلاق' : 'Configuration tiers'}
                 </h2>
-                <p className="text-xs text-slate-500 font-arabic">
+                <p className="text-xs text-slate-600 font-arabic">
                   {isAr
                     ? 'الباقات تصف نطاق التهيئة والتسليم. السعر النهائي يُحدد بعد جلسة نطاق قصيرة.'
                     : 'Tiers describe delivery scope. The final figure is agreed after a short scoping session.'}
@@ -232,7 +232,7 @@ export default async function SolutionDetailPage({
                       ))}
                     </ul>
 
-                    <p className="text-[11px] text-slate-500 border-t border-slate-100 pt-2.5 font-arabic">
+                    <p className="text-[11px] text-slate-600 border-t border-slate-100 pt-2.5 font-arabic">
                       <span className="text-slate-800 font-semibold">
                         {isAr ? 'مناسبة لـ: ' : 'Suits: '}
                       </span>
@@ -304,7 +304,7 @@ export default async function SolutionDetailPage({
                     <h3 className="text-sm font-bold text-slate-900 font-display leading-snug group-hover:text-cyan-700 transition-colors">
                       {item.name[locale]}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                       {item.tagline[locale]}
                     </p>
                     <p className="text-[11px] font-mono text-cyan-700 font-semibold">

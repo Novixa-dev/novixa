@@ -5,6 +5,7 @@ import {
   SolutionCategory,
   Industry,
   CaseStudy,
+  DeployedPlatform,
   ProcessStep,
 } from '../types';
 
@@ -297,12 +298,12 @@ export const SERVICES: ServiceItem[] = [
         'Automated scheduled backups with a documented restore',
         'Routine OS & Runtime Security Vulnerability Patching',
         'Direct Engineering Support for Critical Operational Incidents',
-        'GCC & Regional Data Sovereignty Compliance',
+        'Deployment location & access controls agreed in the contract',
       ],
     },
     deliverables: {
-      ar: ['اتفاقية مستوى الخدمة (SLA)', 'تقارير دورية عن استقرار الخادم', 'نسخ احتياطية قابلة للاستعادة الفورية', 'دعم تقني مستمر'],
-      en: ['Uptime SLA Commitment', 'Monthly Infrastructure Health Reports', 'One-Click Backup Restores', 'Dedicated Engineering Support'],
+      ar: ['اتفاقية مستوى الخدمة (SLA)', 'تقارير دورية عن استقرار الخادم', 'نسخ احتياطية قابلة للاستعادة الموثّقة', 'دعم تقني مستمر'],
+      en: ['Uptime SLA Commitment', 'Monthly Infrastructure Health Reports', 'Scheduled Backups with Documented Restore', 'Dedicated Engineering Support'],
     },
     businessValue: {
       ar: 'برمجياتك تعمل بكفاءة مستمرة دون الحاجة لتوظيف مهندس بنية تحتية مفرغ.',
@@ -411,41 +412,42 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'restaurant-solution',
     slug: 'restaurant-system',
     name: { ar: 'نظام تشغيل وإدارة المطاعم والمقاهي', en: 'Restaurant & Cafe Operating System' },
+    shortName: { ar: 'المطاعم والمقاهي', en: 'Restaurants' },
     tagline: {
-      ar: 'قائمة رقمية تفاعلية + شاشات مطبخ KDS + نقاط بيع ومخزون مباشر',
-      en: 'Digital QR menu + Kitchen Display (KDS) + POS & live ingredient tracking',
+      ar: 'طلب مسبق واستلام دون انتظار + شاشة مطبخ KDS + أدوات المدير',
+      en: 'Order-ahead & scheduled prep + Kitchen Display (KDS) + manager tools',
     },
     category: { ar: 'حلول المطاعم والضيافة', en: 'Hospitality Tech' },
     targetAudience: {
-      ar: 'المطاعم، المقاهي المختصة، المطابخ السحابية، وسلاسل الوجبات السريعة',
-      en: 'Restaurants, specialty cafes, cloud kitchens, and multi-branch fast-food chains',
+      ar: 'المطاعم، المقاهي، ومطابخ الوجبات السريعة',
+      en: 'Restaurants, cafes, and quick-service kitchens',
     },
     problem: {
-      ar: 'الاعتماد على النماذج الورقية والواتساب، بطء وصول الطلبات للمطبخ في ساعات الذروة، وصعوبة تتبع هدر المخزون بين الفروع.',
-      en: 'Manual order handling, WhatsApp chaos, peak-hour kitchen delays, and untracked ingredient waste across branches.',
+      ar: 'الاعتماد على الطلبات المشتتة عبر الهاتف والواتساب، ازدحام طوابير الاستلام، وغياب توقيت التحضير على شاشة المطبخ.',
+      en: 'Orders scattered across phone calls and WhatsApp, pickup queues, and no scheduled preparation timing on the kitchen screen.',
     },
     solutionSummary: {
-      ar: 'نظام متكامل يربط طلبات الطاولات والسفري بشاشات المطبخ، مع ربط بوابات الدفع وطباعة الفواتير وتحديث المخزون لحظياً.',
-      en: 'Complete operational hub routing customer orders directly to kitchen displays with integrated POS, payments, and live stock sync.',
+      ar: 'نظام ويب يربط قائمة الطلب المسبق وموعد الاستلام بشاشة المطبخ (KDS) وأدوات المدير، مع إمكانية إضافة قوائم الطاولات وتعدد الفروع ضمن التخصيص.',
+      en: 'A web platform connecting order-ahead menus and pickup scheduling directly to the kitchen display (KDS) and manager dashboard, with table QR and multi-branch options scoped on request.',
     },
     deliveryDays: { ar: '5–14 يوم عمل (تقديري)', en: '5–14 business days (estimate)' },
     deliveryTimelineBadge: { ar: 'مدة تقديرية: 5–14 يوم عمل للتهيئة القياسية', en: 'Estimate: 5–14 business days for a standard setup' },
     features: {
       ar: [
-        'قائمة طعام تفاعلية بالكيو آر كود (QR Menu) مع خيارات الإضافات والتعديل',
-        'شاشة المطبخ الذكية (KDS) لتنظيم وتحضير الطلبات حسب وقت الورود',
-        'نقطة بيع سحابية (Cloud POS) تعمل على الأجهزة اللوحية وأجهزة الكمبيوتر',
-        'تتبع مباشر لمخزون المكونات وهدر المواد مع تنبيهات انخفاض الكمية',
-        'تقارير مبيعات تفصيلية وأداء الأصناف الأكثر طلباً وساعات الذروة',
-        'دعم الفروع المتعددة بنظام صلاحيات متقدم للكاشير والمدراء',
+        'قائمة رقمية تفاعلية مع خيارات الأحجام والإضافات والتخصيص',
+        'محرك تحضير مجدول حسب موعد الاستلام ليخرج الطلب جاهزاً في وقته',
+        'شاشة المطبخ (KDS) لفرز وتحضير الطلبات حسب الموعد والأولوية',
+        'الدفع عند الاستلام أو عبر التحويل المحلي مع رفع إشعار التحويل',
+        'لوحة مدير للطلبات والقائمة والقسائم والإيقاف الطارئ للطلبات',
+        'خيارات موسعة عند الطلب: قائمة QR للطاولات، تعدد الفروع، والمخزون',
       ],
       en: [
-        'Interactive QR Digital Menu with Add-ons & Customization',
-        'Real-Time Kitchen Display System (KDS) with Order Routing',
-        'Multi-Platform Cloud POS for Tablets and Desktop Terminals',
-        'Ingredient-Level Inventory Tracking & Low Stock Notifications',
-        'Comprehensive Sales Analytics, Peak Hour & Item Reports',
-        'Multi-Branch Architecture with Role-Based Staff Permissions',
+        'Interactive Digital Menu with Sizes, Crusts & Custom Add-ons',
+        'Scheduled Preparation Engine Timed to Customer Pickup Slot',
+        'Real-Time Kitchen Display System (KDS) Ordered by Pickup Time',
+        'Pay at Pickup or Local Bank Transfer with Receipt Verification',
+        'Manager Operations Dashboard for Orders, Coupons & Stock Toggles',
+        'Scoped Extensions: Table QR Ordering, Multi-Branch & Inventory',
       ],
     },
     businessImpact: {
@@ -524,6 +526,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'booking-solution',
     slug: 'booking-system',
     name: { ar: 'نظام حجز المواعيد والجدولة الذكية', en: 'Appointment Booking & Scheduling Hub' },
+    shortName: { ar: 'حجز المواعيد', en: 'Bookings' },
     tagline: {
       ar: 'حجز فوري للعملاء + دفع العربون + تنبيهات واتساب التلقائية',
       en: 'Real-time calendar booking + deposit lock + automated WhatsApp alerts',
@@ -573,6 +576,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'crm-solution',
     slug: 'crm-system',
     name: { ar: 'نظام إدارة علاقات العملاء والمبيعات (CRM)', en: 'B2B CRM & Sales Pipeline Hub' },
+    shortName: { ar: 'المبيعات CRM', en: 'Sales CRM' },
     tagline: {
       ar: 'تتبع الفرص البيعية + إدارة جهات الاتصال + عروض الأسعار والواتساب',
       en: 'Lead pipeline management + customer timelines + quotes & WhatsApp sync',
@@ -622,6 +626,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'inventory-solution',
     slug: 'inventory-system',
     name: { ar: 'نظام إدارة المخزون والمستودعات متعددة الفروع', en: 'Multi-Branch Inventory & Stock Engine' },
+    shortName: { ar: 'المخزون', en: 'Inventory' },
     tagline: {
       ar: 'تتبع كميات المخزون + قراءة الباركود + أذونات النقل والجرد الدوري',
       en: 'Real-time stock tracking + barcode support + inter-branch transfers & audit logs',
@@ -671,6 +676,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'clinic-solution',
     slug: 'clinic-system',
     name: { ar: 'نظام إدارة العيادات والمراكز الطبية', en: 'Medical Clinic & Patient Management System' },
+    shortName: { ar: 'العيادات الطبية', en: 'Clinics' },
     tagline: {
       ar: 'ملفات المرضى الإلكترونية + جدول الأطباء + الفواتير والتنبيهات',
       en: 'Digital EHR patient records + doctor schedules + billing & care reminders',
@@ -720,6 +726,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'school-solution',
     slug: 'school-system',
     name: { ar: 'نظام إدارة المعاهد والمدارس والمراكز التعليمية', en: 'School & Academy Management Hub' },
+    shortName: { ar: 'المعاهد والمدارس', en: 'Education' },
     tagline: {
       ar: 'بوابة الطلاب + تسجيل الدورات + تتبع الحضور والرسوم الدراسية',
       en: 'Student portal + course enrollment + attendance & fee tracking',
@@ -769,6 +776,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'property-solution',
     slug: 'property-system',
     name: { ar: 'نظام إدارة المحافظ والأصول العقارية (Novixa Aqar)', en: 'Real Estate Portfolio & Property Engine' },
+    shortName: { ar: 'العقارات (عقار)', en: 'Real Estate' },
     tagline: {
       ar: 'إدارة الوحدات والمجمعات + عقود الإيجار + التحصيل وبوابة الوسطاء',
       en: 'Property unit portfolios + lease contracts + rent collection & broker portal',
@@ -820,6 +828,7 @@ export const READY_SOLUTIONS: ReadySolution[] = [
     id: 'operations-solution',
     slug: 'operations-hub',
     name: { ar: 'منصة إدارة العمليات والمهام المؤسسية (Operations Hub)', en: 'Central Business Operations Hub' },
+    shortName: { ar: 'إدارة العمليات', en: 'Operations' },
     tagline: {
       ar: 'توحيد الفروع والمهام + دورة الموافقات + لوحات القيادة التنفيذية',
       en: 'Multi-branch operations + approval workflows + executive decision dashboards',
@@ -1005,8 +1014,12 @@ export const PRODUCTS: Product[] = [
     demoLabel: { ar: 'معاينة صفحة العرض والمنصة الحية', en: 'Explore Live Demo & Platform' },
     demoLinks: [
       {
-        label: { ar: 'صفحة العرض والتعريف بنظام عقار (Landing Page)', en: 'Novixa Aqar Overview & Landing Page' },
+        label: { ar: 'صفحة العرض والتعريف بنظام عقار (عربي)', en: 'Novixa Aqar Overview & Landing Page (AR)' },
         url: 'https://aqar-landing-page.novixa.dev/ar',
+      },
+      {
+        label: { ar: 'صفحة العرض والتعريف بنظام عقار (إنجليزي)', en: 'Novixa Aqar Overview & Landing Page (EN)' },
+        url: 'https://aqar-landing-page.novixa.dev/en',
       },
       {
         label: { ar: 'بوابة عقارات اليمن — دار حضرموت العقارية (ديمو تفاعلي)', en: 'Yemen Real Estate Portal — Hadramout Demo' },
@@ -1383,20 +1396,20 @@ export const PRODUCTS: Product[] = [
     },
     features: {
       ar: [
-        'قائمة رقمية مع خيارات وإضافات لكل صنف',
-        'طلب مسبق مع اختيار موعد الاستلام، وتحضير يبدأ في الوقت المناسب',
-        'تعريف الزبون برقم الهاتف دون تسجيل معقد',
-        'الدفع نقداً عند الاستلام أو بالتحويل المحلي حسب إعداد المطعم',
-        'شاشة مطبخ (KDS) لمتابعة الطلبات حسب الموعد والحالة',
-        'تتبّع حالة الطلب للزبون، ولوحة مدير للطلبات والقائمة والقسائم',
+        'قائمة رقمية تفاعلية مع خيارات الأحجام والعجائن والإضافات لكل صنف',
+        'محرك تحضير مجدول حسب موعد الاستلام، ليبدأ التجهيز في الوقت المناسب ويصل الطلب ساخناً',
+        'تعريف الزبون برقم الهاتف دون تسجيل معقد مع سجل طلبات ومكافآت ولاء',
+        'الدفع نقداً عند الاستلام أو عبر الحوالات والمحافظ المحلية مع رفع إشعار التحويل وتأكيده',
+        'شاشة مطبخ لحظية (KDS) بـ 4 مراحل لمتابعة الطلبات حسب الموعد والأولوية',
+        'تتبّع حالة الطلب للزبون، ولوحة مدير للطلبات والقائمة والقسائم والإيقاف الطارئ',
       ],
       en: [
-        'Digital menu with options and add-ons per item',
-        'Order-ahead with a chosen pickup time; preparation starts on schedule',
-        'Customer identified by phone number, no heavy sign-up',
-        'Cash on pickup or local bank transfer, as each restaurant configures',
-        'Kitchen display (KDS) that tracks orders by time and status',
-        'Order tracking for the customer, and a manager dashboard for orders, menu and coupons',
+        'Digital menu with size, crust, and custom add-on options per item',
+        'Scheduled preparation engine timed to customer pickup slot so orders arrive hot',
+        'Frictionless phone-number customer lookup with order history and loyalty rewards',
+        'Cash on pickup or local bank/wallet transfer with receipt upload and cashier verification',
+        'Real-time 4-stage Kitchen Display System (KDS) ordered by pickup time and urgency',
+        'Live order tracking for customers and a manager hub for menu, coupons, and emergency pause',
       ],
     },
     targetIndustries: {
@@ -1579,16 +1592,16 @@ export const PRODUCTS: Product[] = [
     slug: 'muhajim',
     name: { ar: 'Novixa Muhajim', en: 'Novixa Muhajim' },
     tagline: {
-      ar: 'أداة معالجة وضغط وتوضيح الصور أونلاين مجاناً 100% داخل المتصفح',
-      en: '100% in-browser image optimization, compression & conversion utility',
+      ar: 'تغيير مقاس، ضغط، توضيح، وإزالة خلفية الصور مجاناً 100% داخل المتصفح',
+      en: '100% in-browser image resizing, compression, clarity & AI background removal',
     },
     title: {
-      ar: 'منصة مُحجِّم: تغيير مقاس، ضغط، وتحويل صيغ الصور فورياً دون رفع للملفات',
-      en: 'Muhajim: Instant Client-Side Image Resizing, Compression & Format Converter',
+      ar: 'منصة مُحجِّم: ضغط، توضيح، إزالة الخلفية، وتحويل الصيغ داخل المتصفح دون رفع',
+      en: 'Muhajim: Client-Side Image Optimization, Clarity Studio, AI Background Removal & Format Converter',
     },
     description: {
-      ar: 'أداة سحابية حرة طوّرها مختبر نوڤيكسا لمعالجة وتوضيح وضغط الصور وتحويل الصيغ (WebP, SVG, AVIF, PNG, JPG, ICO, PDF) محلياً داخل المتصفح بأمان وسرعة فائقة دون رفع أي ملف إلى خوادم خارجية، مع دعم معايير الهوية الوطنية ومتاجر سلة وزد.',
-      en: 'A free, privacy-first tool built by Novixa. It compresses, sharpens, resizes and converts images across WebP, AVIF, PNG, JPG, SVG, ICO and PDF inside your browser, without uploading the files to a server, with presets for ID photos and Salla/Zid stores.',
+      ar: 'أداة سحابية حرة طوّرتها نوڤيكسا لمعالجة وضغط وتوضيح الصور وإزالة الخلفية بالذكاء الاصطناعي وتحويل الصيغ (WebP, SVG, AVIF, PNG, JPG, ICO, PDF, BMP) محلياً داخل المتصفح عبر Web Workers دون رفع أي ملف إلى خوادم خارجية، مع قوالب الهويات والجوازات ومتاجر سلة وزد وتصدير ZIP جماعي.',
+      en: 'A free, privacy-first browser studio built by Novixa. It resizes, compresses, sharpens, removes backgrounds with in-browser AI, and converts across WebP, AVIF, PNG, JPG, SVG, ICO, PDF, and BMP locally via Web Workers without uploading files to any server—with batch ZIP export and presets for passport/ID photos and Salla/Zid stores.',
     },
     status: 'FREE',
     category: { ar: 'أدوات معالجة الصور الرقمية', en: 'Browser Image Engine' },
@@ -1616,16 +1629,16 @@ export const PRODUCTS: Product[] = [
     },
     features: {
       ar: [
-        'معالجة صور محلية 100% داخل المتصفح دون رفع الملفات إلى أي خادم خارجي',
-        'تحويل فوري بين مختلف الصيغ الحديثة (WebP, AVIF, PNG, JPG, SVG, ICO, PDF)',
-        'أبعاد ومقاسات جاهزة مسبقاً لصور الجوازات والهويات ومنصات التجارة (سلة، زد)',
-        'معالجة فردية وجماعية فائقة السرعة مع خيارات ضبط الجودة وتوضيح التفاصيل',
+        'معالجة صور محلية 100% داخل المتصفح عبر Web Workers دون رفع الملفات لأي خادم',
+        'تحويل فوري بين 8 صيغ حديثة ومكتبية (WebP, AVIF, PNG, JPG, SVG, ICO, PDF, BMP)',
+        'إزالة خلفية الصور بالذكاء الاصطناعي وتوضيح المستندات والصور الباهتة محلياً',
+        'قوالب جاهزة لصور الجوازات والهويات (<100KB / <200KB) ومتاجر سلة وزد، مع تصدير جماعي ZIP',
       ],
       en: [
-        '100% client-side browser execution with zero server uploads or latency',
-        'Instant format conversion across WebP, AVIF, PNG, JPG, SVG, ICO, and PDF',
-        'Preset dimension templates for passports, national IDs, and e-commerce stores',
-        'High-speed batch processing with quality sliders and detail sharpening',
+        '100% local Web Worker browser execution with zero server uploads or latency',
+        'Instant conversion across 8 formats: WebP, AVIF, PNG, JPG, SVG, ICO, PDF, and BMP',
+        'In-browser AI background removal and clarity/document enhancement studio',
+        'Batch processing with one-click ZIP export plus passport/ID (<100KB/<200KB) and Salla/Zid presets',
       ],
     },
     targetIndustries: {
@@ -1840,6 +1853,81 @@ export const INDUSTRIES: Industry[] = [
       { label: { ar: 'التحصيل في موعده', en: 'On-time collection' }, value: { ar: 'نسبة الإيجارات المحصَّلة قبل الاستحقاق', en: 'Share of rent collected by its due date' } },
       { label: { ar: 'متابعة الطلبات', en: 'Request follow-up' }, value: { ar: 'زمن الرد على طلب المعاينة', en: 'Time to answer a viewing request' } },
     ],
+  },
+];
+
+/**
+ * Verified Public Platforms & Ecosystem Sites Engineered by Novixa
+ * Each entry corresponds directly to a live *.novixa.dev subdomain and a
+ * public Novixa-dev repository stating Novixa's engineering role.
+ */
+export const DEPLOYED_PLATFORMS: DeployedPlatform[] = [
+  {
+    id: 'hadramout-center',
+    name: {
+      ar: 'منصة مركز حضرموت للدراسات التاريخية والتوثيق والنشر',
+      en: 'Hadramout Center for Historical Studies & Publishing',
+    },
+    category: { ar: 'أرشيف معرفي مفتوح', en: 'Open Digital Archive' },
+    kind: { ar: 'مبادرة غير ربحية من نوڤيكسا', en: 'Pro-bono Institutional Build' },
+    summary: {
+      ar: 'منصة أرشيف رقمي ومعرفة مفتوحة عربي أولاً تضم 1,454 مادة بحثية وكتاباً وخبراً وفعالية، مبنية بـ Next.js و Payload CMS 3.',
+      en: 'Arabic-first open digital knowledge & archival platform housing 1,454 historical articles, books, issues, and events on Next.js & Payload CMS 3.',
+    },
+    stack: ['Next.js', 'Payload CMS 3', 'TypeScript', 'libSQL'],
+    url: 'https://hadramout-center.novixa.dev/ar',
+    urlEn: 'https://hadramout-center.novixa.dev/en',
+    repoUrl: 'https://github.com/Novixa-dev/hadramout-center-platform',
+  },
+  {
+    id: 'hrc-center',
+    name: {
+      ar: 'منصة مركز بحوث حضرموت — جامعة الأحقاف',
+      en: 'Hadramout Research Center — Al-Ahgaff University',
+    },
+    category: { ar: 'مؤسسة بحثية وأكاديمية', en: 'Academic & Research Portal' },
+    kind: { ar: 'مبادرة غير ربحية من نوڤيكسا', en: 'Pro-bono Institutional Build' },
+    summary: {
+      ar: 'منصة ثنائية اللغة لمركز بحوث حضرموت تعرض المجلة العلمية المحكمة وبرامج التدريب والمؤتمرات ومسارات التواصل البحثي.',
+      en: 'Bilingual digital platform for Hadramout Research Center featuring its peer-reviewed journal, training diplomas, and academic inquiries.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'WCAG AA/AAA'],
+    url: 'https://hrc.novixa.dev/ar',
+    urlEn: 'https://hrc.novixa.dev/en',
+    repoUrl: 'https://github.com/Novixa-dev/hrc-center-website',
+  },
+  {
+    id: 'easy-visa',
+    name: {
+      ar: 'منصة Easy Visa لخدمات السفر والتأشيرات — المكلا',
+      en: 'Easy Visa — Travel & Visa Operations Platform',
+    },
+    category: { ar: 'السفر والتأشيرات', en: 'Travel & Visa Services' },
+    kind: { ar: 'منصة أعمال متكاملة', en: 'Client Operations Platform' },
+    summary: {
+      ar: 'منصة ثنائية اللغة لتقديم طلبات التأشيرات وحجز مقاعد الرحلات وتتبع الطلب برقم مرجعي مع لوحة إدارة كاملة للمحتوى والمدفوعات.',
+      en: 'Bilingual travel and visa portal supporting service requests, scheduled trip seat booking, payment tracking, and reference-number lookup.',
+    },
+    stack: ['Next.js', 'Payload CMS 3', 'PostgreSQL', 'Tailwind CSS'],
+    url: 'https://easy-visa.novixa.dev/ar',
+    urlEn: 'https://easy-visa.novixa.dev/en',
+    repoUrl: 'https://github.com/Novixa-dev/easy-visa',
+  },
+  {
+    id: 'chronoscope',
+    name: {
+      ar: 'كرونوسكوب — دليل الساعات الذكية المستقل',
+      en: 'Chronoscope — Independent Smartwatch Buying Guide',
+    },
+    category: { ar: 'منصة مراجعات تقنية', en: 'Independent Buying Guide' },
+    kind: { ar: 'منتج محتوى ومقارنات من نوڤيكسا', en: 'Novixa Editorial & Finder Product' },
+    summary: {
+      ar: 'دليل عربي أولاً لاختيار الساعات الذكية يضم استوديو مقارنات ومعالج ترشيح موثق المواصفات، مصمم بمعايير وصولية صارمة.',
+      en: 'Arabic-first independent smartwatch buying guide with a spec compare studio and guided finder built with strict accessibility gates.',
+    },
+    stack: ['Next.js', 'React 19', 'TypeScript', 'next-intl'],
+    url: 'https://chronoscope.novixa.dev/ar',
+    urlEn: 'https://chronoscope.novixa.dev/en',
   },
 ];
 

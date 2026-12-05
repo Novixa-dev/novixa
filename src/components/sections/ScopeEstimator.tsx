@@ -323,7 +323,7 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onSelectScope })
                       <div className="text-xs font-medium text-slate-900 font-display">
                         {isRtl ? mod.label.ar : mod.label.en}
                       </div>
-                      <div className="text-[11px] text-slate-500 truncate font-arabic">
+                      <div className="text-[11px] text-slate-600 truncate font-arabic">
                         {isRtl ? mod.hint.ar : mod.hint.en}
                       </div>
                     </div>
@@ -372,14 +372,14 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onSelectScope })
         <div className="lg:col-span-5 space-y-5">
           <div className="rounded-2xl border border-slate-200/90 p-6 space-y-6 bg-white shadow-[0_4px_25px_-4px_rgba(15,23,42,0.05)] sticky top-24">
             <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <span className="text-xs font-mono text-slate-500 uppercase tracking-wider font-semibold">
+              <span className="text-xs font-mono text-slate-600 uppercase tracking-wider font-semibold">
                 {t('مخرجات التقييم المعماري', 'Architectural Estimate')}
               </span>
             </div>
 
             {/* Estimated Timeline */}
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs text-slate-500 font-semibold">
+              <div className="flex items-center gap-2 text-xs text-slate-600 font-semibold">
                 <Clock className="h-3.5 w-3.5 text-cyan-600" aria-hidden="true" />
                 <span>{t('المدة التقديرية للإطلاق والتسليم', 'Estimated Delivery Timeline')}</span>
               </div>
@@ -406,19 +406,19 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onSelectScope })
               </div>
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-0.5">
-                  <div className="text-[11px] text-slate-500">{t('الواجهة والمنطق', 'Frontend & App')}</div>
+                  <div className="text-[11px] text-slate-600">{t('الواجهة والمنطق', 'Frontend & App')}</div>
                   <div className="font-mono text-slate-900 text-xs font-semibold">Next.js 15 App Router</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-0.5">
-                  <div className="text-[11px] text-slate-500">{t('قاعدة البيانات', 'Database')}</div>
+                  <div className="text-[11px] text-slate-600">{t('قاعدة البيانات', 'Database')}</div>
                   <div className="font-mono text-slate-900 text-xs font-semibold">PostgreSQL (Relational)</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-0.5">
-                  <div className="text-[11px] text-slate-500">{t('البيئة والاستضافة', 'Container / Edge')}</div>
+                  <div className="text-[11px] text-slate-600">{t('البيئة والاستضافة', 'Container / Edge')}</div>
                   <div className="font-mono text-slate-900 text-xs font-semibold">Docker + Cloudflare</div>
                 </div>
                 <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200/80 space-y-0.5">
-                  <div className="text-[11px] text-slate-500">{t('الأمان والتشفير', 'Security')}</div>
+                  <div className="text-[11px] text-slate-600">{t('الأمان والتشفير', 'Security')}</div>
                   <div className="font-mono text-slate-900 text-xs font-semibold">Strict CSP & HTTPS</div>
                 </div>
               </div>
@@ -448,7 +448,7 @@ export const ScopeEstimator: React.FC<ScopeEstimatorProps> = ({ onSelectScope })
               <ArrowIcon className="h-4 w-4" aria-hidden="true" />
             </button>
 
-            <p className="text-center text-[11px] text-slate-500 font-arabic">
+            <p className="text-center text-[11px] text-slate-600 font-arabic">
               {t(
                 '* نموذج تقديري توضيحي للاسترشاد المعماري — يتم تحديد النطاق النهائي بدقة مع الفريق الهندسي.',
                 '* Illustrative estimation — final scope is agreed with our engineering team based on your exact specs.'

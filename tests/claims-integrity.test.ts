@@ -95,6 +95,7 @@ const FORBIDDEN: Array<{ claim: string; pattern: RegExp }> = [
   },
   { claim: 'a fake live server status on a product page', pattern: /200 OK/ },
   { claim: 'a round-the-clock monitoring promise', pattern: /(?<!\[)24\/7|على مدار الساعة/ },
+  { claim: 'a hardcoded unverified WhatsApp number in visitor UI', pattern: /wa\.me\/967781552399/ },
 ];
 
 describe('visitor-facing source makes no unverifiable claims', () => {

@@ -113,13 +113,13 @@ export default async function DesignSystemPage({
                 className="bg-white rounded-xl border border-slate-200/90 p-4 space-y-1 shadow-[0_2px_15px_-3px_rgba(15,23,42,0.04)]"
               >
                 <dd className="text-xl font-bold font-display text-slate-900">{fact.value}</dd>
-                <dt className="text-xs text-slate-500 font-arabic leading-relaxed">
+                <dt className="text-xs text-slate-600 font-arabic leading-relaxed">
                   {fact.label[locale]}
                 </dt>
               </div>
             ))}
           </dl>
-          <p className="text-xs text-slate-500 font-arabic leading-relaxed">
+          <p className="text-xs text-slate-600 font-arabic leading-relaxed">
             {isAr
               ? 'كل رقم أعلاه يُنتجه أمر في هذا المستودع: npm run typecheck · lint · test · build · test:e2e، و Lighthouse على كل صفحة مُعدّلة.'
               : 'Each figure above is produced by a command in this repository: npm run typecheck · lint · test · build · test:e2e, and Lighthouse on every page touched.'}
@@ -149,7 +149,7 @@ export default async function DesignSystemPage({
                     <code className="font-mono text-sm text-slate-900 font-bold" translate="no">
                       {token.value}
                     </code>
-                    <span className="text-xs text-slate-500 font-mono" translate="no">
+                    <span className="text-xs text-slate-600 font-mono" translate="no">
                       {token.name}
                     </span>
                     {token.contrast && (
@@ -178,7 +178,7 @@ export default async function DesignSystemPage({
                     className="w-6 h-6 rounded-md border border-slate-300 shadow-xs"
                     style={{ backgroundColor: color }}
                   />
-                  <code className="font-mono text-xs text-slate-500" translate="no">
+                  <code className="font-mono text-xs text-slate-600" translate="no">
                     {color}
                   </code>
                 </span>
@@ -204,7 +204,7 @@ export default async function DesignSystemPage({
                   <span className="text-base font-bold text-slate-900" translate="no">
                     {token.family}
                   </span>
-                  <code className="font-mono text-xs text-slate-500" translate="no">
+                  <code className="font-mono text-xs text-slate-600" translate="no">
                     var({token.variable})
                   </code>
                 </p>
@@ -237,7 +237,7 @@ export default async function DesignSystemPage({
                   <code className="font-mono text-sm text-slate-900 font-bold" translate="no">
                     {token.name}
                   </code>
-                  <span className="text-xs text-slate-500 font-mono" translate="no">
+                  <span className="text-xs text-slate-600 font-mono" translate="no">
                     {token.px === 999 ? '∞' : `${token.px}px`}
                   </span>
                 </p>

@@ -122,7 +122,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
 
                   {/* Core Features */}
                   <div className="space-y-2.5 pt-2">
-                    <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block font-semibold">
+                    <span className="text-xs font-mono text-slate-600 uppercase tracking-wider block font-semibold">
                       {t('الميزات التشغيلية للمنصة:', 'Core Platform Capabilities:')}
                     </span>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700 font-arabic">
@@ -142,7 +142,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                   <ProductVisual product={prod} lang={language} variant="thumb" />
 
                   <div className="space-y-2 border-b border-slate-200/80 pb-4">
-                    <span className="text-xs font-mono text-slate-500 uppercase block font-semibold">{t('القطاعات المستهدفة:', 'Target Verticals:')}</span>
+                    <span className="text-xs font-mono text-slate-600 uppercase block font-semibold">{t('القطاعات المستهدفة:', 'Target Verticals:')}</span>
                     <div className="flex flex-wrap gap-1.5">
                       {prod.targetIndustries[isRtl ? 'ar' : 'en'].map((ind, i) => (
                         <span key={i} className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] text-slate-700 font-arabic font-medium shadow-2xs">
@@ -154,7 +154,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
 
                   {prod.metrics && prod.metrics.length > 0 && (
                     <div className="space-y-1 p-3.5 rounded-xl bg-white border border-slate-200 text-center shadow-2xs">
-                      <span className="text-[10px] text-slate-500 font-mono uppercase block font-semibold">{prod.metrics[0].label[isRtl ? 'ar' : 'en']}</span>
+                      <span className="text-[10px] text-slate-600 font-mono uppercase block font-semibold">{prod.metrics[0].label[isRtl ? 'ar' : 'en']}</span>
                       <span className="text-xl font-extrabold font-display text-cyan-700 block">{prod.metrics[0].value[isRtl ? 'ar' : 'en']}</span>
                     </div>
                   )}
@@ -183,7 +183,7 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                                 {isRtl ? demo.label.ar : demo.label.en}
                               </span>
                               <div className="flex items-center gap-1 shrink-0 text-cyan-600">
-                                <span className="text-[10px] font-mono text-slate-500 group-hover:text-cyan-700">{hostname}</span>
+                                <span className="text-[10px] font-mono text-slate-600 group-hover:text-cyan-700">{hostname}</span>
                                 <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                               </div>
                             </a>
@@ -196,7 +196,11 @@ export const ProductsView = ({ lang }: { lang: Language }) => {
                   <div className="space-y-2 pt-1">
                     {prod.demoUrl && prod.demoUrl.startsWith('http') ? (
                       <a
-                        href={prod.demoUrl}
+                        href={
+                          !isRtl && prod.id === 'aqar'
+                            ? 'https://aqar-landing-page.novixa.dev/en'
+                            : prod.demoUrl
+                        }
                         target="_blank"
                         rel="noopener noreferrer"
                         className="w-full py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] active:bg-[#0284C7] text-slate-950 font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-md shadow-[#38BDF8]/20 cursor-pointer"

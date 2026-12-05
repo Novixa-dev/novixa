@@ -144,7 +144,7 @@ export const ProcessSection: React.FC = () => {
                   <ShieldCheck className="w-4 h-4 text-cyan-600" />
                   <span>{t('ضمان الشفافية والانضباط', 'Transparent Milestone Delivery')}</span>
                 </h4>
-                <p className="text-xs text-slate-500 leading-relaxed font-medium">
+                <p className="text-xs text-slate-600 leading-relaxed font-medium">
                   {t('تقارير إنجاز منتظمة وعروض حية للمرحلة قبل الانتقال للمرحلة التالية دون أي مفاجآت.', 'Regular demo reviews and written approvals before moving to subsequent stages.')}
                 </p>
               </div>

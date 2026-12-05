@@ -76,7 +76,7 @@ export default async function LegalPage({
           <p className="text-slate-600 text-base font-arabic leading-relaxed">
             {doc.description[locale]}
           </p>
-          <p className="text-xs font-mono text-slate-500">
+          <p className="text-xs font-mono text-slate-600">
             {isAr ? 'آخر تحديث: ' : 'Last updated: '}
             <time dateTime={doc.updated}>{updatedLabel}</time>
           </p>
@@ -122,12 +122,12 @@ export default async function LegalPage({
             <Link
               key={other.slug}
               href={`/${lang}/legal/${other.slug}`}
-              className="text-slate-500 hover:text-slate-900 transition-colors"
+              className="text-slate-600 hover:text-slate-900 transition-colors"
             >
               {other.title[locale]}
             </Link>
           ))}
-          <Link href={`/${lang}`} className="text-slate-500 hover:text-slate-900 transition-colors">
+          <Link href={`/${lang}`} className="text-slate-600 hover:text-slate-900 transition-colors">
             {isAr ? 'العودة للرئيسية' : 'Back to home'}
           </Link>
         </nav>

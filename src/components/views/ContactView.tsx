@@ -229,7 +229,7 @@ export const ContactView: React.FC = () => {
                     )}
                   </p>
                   {receiptId && (
-                    <p className="text-[11px] font-mono text-slate-500 pt-1">
+                    <p className="text-[11px] font-mono text-slate-600 pt-1">
                       {t('رقم الطلب:', 'Reference:')} <span className="text-blue-600 font-semibold">#{receiptId}</span>
                     </p>
                   )}
@@ -249,7 +249,7 @@ export const ContactView: React.FC = () => {
                   <h2 className="text-xl font-bold font-display text-slate-900">
                     {t('نموذج طلب مشروع أو استشارة برمجية', 'Project Inquiry & Software Scoping Form')}
                   </h2>
-                  <p className="text-xs text-slate-500 mt-1 font-arabic">
+                  <p className="text-xs text-slate-600 mt-1 font-arabic">
                     {t('املأ التفاصيل أدناه وسيقوم فريقنا الهندسي بمراجعة المتطلبات والتواصل معك.', 'Provide your requirements below and our engineering team will follow up directly.')}
                   </p>
                 </div>
@@ -527,7 +527,7 @@ export const ContactView: React.FC = () => {
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-500">{t('البريد الإلكتروني المباشر', 'Direct Email')}</div>
+                    <div className="text-xs text-slate-600">{t('البريد الإلكتروني المباشر', 'Direct Email')}</div>
                     <a
                       href={`mailto:${CONTACT_EMAIL}`}
                       className="text-slate-900 hover:text-cyan-600 font-mono text-xs sm:text-sm font-semibold transition-colors"
@@ -544,7 +544,7 @@ export const ContactView: React.FC = () => {
                       <WhatsAppIcon className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500">{t('المراسلة المباشرة عبر الواتساب', 'Direct WhatsApp Channel')}</div>
+                      <div className="text-xs text-slate-600">{t('المراسلة المباشرة عبر الواتساب', 'Direct WhatsApp Channel')}</div>
                       <a
                         href={WHATSAPP_URL}
                         target="_blank"
@@ -564,7 +564,7 @@ export const ContactView: React.FC = () => {
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-500">{t('النطاق الجغرافي والخدمة', 'Regional Presence')}</div>
+                    <div className="text-xs text-slate-600">{t('النطاق الجغرافي والخدمة', 'Regional Presence')}</div>
                     <div className="text-slate-800 text-xs sm:text-sm font-medium">
                       {t('اليمن • المملكة العربية السعودية • الخليج العربي', 'Yemen • Saudi Arabia • GCC Region')}
                     </div>
@@ -577,7 +577,7 @@ export const ContactView: React.FC = () => {
                     <Lock className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs text-slate-500">{t('اتفاقية السرية (NDA)', 'Mutual NDA')}</div>
+                    <div className="text-xs text-slate-600">{t('اتفاقية السرية (NDA)', 'Mutual NDA')}</div>
                     <div className="text-slate-800 text-xs sm:text-sm font-medium">
                       {t('نوقع اتفاقيات سرية متبادلة لحماية فكرة مشروعك وبياناتك.', 'Mutual NDAs signed before code or business disclosure.')}
                     </div>
@@ -586,16 +586,16 @@ export const ContactView: React.FC = () => {
               </ul>
             </div>
 
-            {/* Architecture Governance & Sovereignty Banner */}
+            {/* Architecture Governance & Security Standards Banner */}
             <div className="rounded-2xl p-6 border border-slate-200/90 bg-white shadow-[0_4px_25px_-4px_rgba(15,23,42,0.05)] space-y-3 font-arabic">
               <div className="flex items-center gap-2 text-xs font-mono text-cyan-800 font-semibold">
                 <ShieldCheck className="w-4 h-4 text-cyan-600" />
-                <span>{t('ضمان الجودة والسيادة التقنية', 'Engineering & Data Sovereignty Guarantee')}</span>
+                <span>{t('الأمان وملكية البيانات والكود', 'Security, Data & Code Ownership')}</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {t(
-                  'نوڤيكسا تلتزم بالمعايير الإقليمية لسيادة البيانات مع تشفير شامل للأصول البرمجية وتوفير خيارات الاستضافة المدارة المحلية.',
-                  'Novixa builds systems adhering to GCC data residency rules, end-to-end cryptographic encryption, and managed regional deployments.'
+                  'نحدد مكان الاستضافة بالاتفاق معك، ونبقي قواعد البيانات معزولة خارج الإنترنت العام عبر HTTPS ونسخ احتياطي مجدول، مع تسليم ملكية الكود والبيانات وفق العقد.',
+                  'Hosting location is agreed with you, databases stay off the public internet behind HTTPS and scheduled backups, and code and data ownership follow the contract.'
                 )}
               </p>
             </div>

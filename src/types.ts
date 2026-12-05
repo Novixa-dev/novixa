@@ -43,6 +43,7 @@ export interface ReadySolution {
   id: string;
   slug: string;
   name: { ar: string; en: string };
+  shortName?: { ar: string; en: string };
   tagline: { ar: string; en: string };
   category: { ar: string; en: string };
   targetAudience: { ar: string; en: string };
@@ -201,6 +202,18 @@ export interface CaseStudy {
     author: string;
     role: { ar: string; en: string };
   };
+}
+
+export interface DeployedPlatform {
+  id: string;
+  name: { ar: string; en: string };
+  category: { ar: string; en: string };
+  kind: { ar: string; en: string };
+  summary: { ar: string; en: string };
+  stack: string[];
+  url: string;
+  urlEn?: string;
+  repoUrl?: string;
 }
 
 export interface ProcessStep {

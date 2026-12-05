@@ -37,8 +37,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang: paramLang } = await params;
   const lang: Language = paramLang === 'en' ? 'en' : 'ar';
-  const organizationJsonLd = generateOrganizationJsonLd();
-  const websiteJsonLd = generateWebSiteJsonLd();
+  const organizationJsonLd = generateOrganizationJsonLd(lang);
+  const websiteJsonLd = generateWebSiteJsonLd(lang);
 
   return (
     <>

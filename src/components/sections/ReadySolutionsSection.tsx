@@ -231,7 +231,7 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
                     {t(sol.name.ar, sol.name.en)}
                   </span>
                   <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md ${
-                    isSelected ? 'bg-cyan-950 text-cyan-300 border border-cyan-800' : 'bg-slate-100 text-slate-500'
+                    isSelected ? 'bg-cyan-950 text-cyan-300 border border-cyan-800' : 'bg-slate-100 text-slate-600'
                   }`}>
                     {t(sol.deliveryDays.ar, sol.deliveryDays.en)}
                   </span>
@@ -488,7 +488,7 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
               <h3 className="text-base sm:text-lg font-bold font-display text-slate-900">
                 {t('تصفح بقية الحلول الجاهزة المتاحة للطلب الفوري', 'Explore Other Ready Business Systems')}
               </h3>
-              <span className="text-xs font-mono text-slate-500">
+              <span className="text-xs font-mono text-slate-600">
                 {READY_SOLUTIONS.length} {t('حلول مكتملة', 'Foundations')}
               </span>
             </div>
@@ -529,7 +529,7 @@ export const ReadySolutionsSection = ({ lang: _lang }: { lang?: Language }) => {
                           {t(sol.name.ar, sol.name.en)}
                         </h4>
                         <p className={`text-xs mt-1 font-arabic line-clamp-2 ${
-                          isCurrent ? 'text-slate-300' : 'text-slate-500'
+                          isCurrent ? 'text-slate-300' : 'text-slate-600'
                         }`}>
                           {t(sol.tagline.ar, sol.tagline.en)}
                         </p>

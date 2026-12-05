@@ -41,7 +41,7 @@ type ServiceFilter = 'all' | 'engineering' | 'infrastructure' | 'operations';
  * existing" when browsing, so both sit behind one pill.
  */
 const SERVICE_FILTER_TABS: ReadonlyArray<{ id: ServiceFilter; labelAr: string; labelEn: string }> = [
-  { id: 'all', labelAr: 'كافة الخدمات (8)', labelEn: 'All Services (8)' },
+  { id: 'all', labelAr: `كافة الخدمات (${SERVICES.length})`, labelEn: `All Services (${SERVICES.length})` },
   { id: 'engineering', labelAr: 'التطوير والهندسة البرمجية', labelEn: 'Engineering & Dev' },
   { id: 'infrastructure', labelAr: 'النشر والاستضافة السحابية', labelEn: 'Cloud & Hosting' },
   { id: 'operations', labelAr: 'الصيانة والأتمتة', labelEn: 'Maintenance & APIs' },
@@ -155,7 +155,7 @@ export const ServicesView: React.FC = () => {
 
                     {/* Capabilities */}
                     <div className="space-y-2 pt-2">
-                      <span className="text-[11px] font-mono text-slate-500 uppercase tracking-wider block font-semibold">
+                      <span className="text-[11px] font-mono text-slate-600 uppercase tracking-wider block font-semibold">
                         {t(service.scopeTitle.ar, service.scopeTitle.en)}
                       </span>
                       <ul className="space-y-1.5 text-xs text-slate-700 font-arabic">

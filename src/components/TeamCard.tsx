@@ -57,7 +57,7 @@ export const TeamCard: React.FC<TeamCardProps> = ({ discipline, index = 0 }) => 
 
         {/* Deliverables / Standards */}
         <div className="space-y-2.5 pt-2 border-t border-slate-100">
-          <div className="text-[11px] font-mono text-slate-500 uppercase tracking-wider font-semibold">
+          <div className="text-[11px] font-mono text-slate-600 uppercase tracking-wider font-semibold">
             {t('المخرجات والمعايير المعمارية:', 'Architectural Standards:')}
           </div>
           <ul className="space-y-2">

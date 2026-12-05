@@ -14,7 +14,7 @@ export interface SocialLink {
   id: string;
   name: string;
   url: string;
-  iconName: 'Facebook' | 'Linkedin' | 'Github' | 'Twitter';
+  iconName: 'Facebook' | 'Linkedin' | 'Github' | 'Twitter' | 'TikTok';
 }
 
 /**
@@ -64,5 +64,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     name: 'GitHub',
     url: 'https://github.com/Novixa-dev',
     iconName: 'Github',
+  },
+  {
+    id: 'tiktok',
+    name: 'TikTok',
+    url: 'https://www.tiktok.com/@novixa.dev',
+    iconName: 'TikTok',
   },
 ];

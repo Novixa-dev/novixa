@@ -25,16 +25,12 @@
     "paths": {
       "@/*": [
         "./src/*"
-      ],
-      "lucide-react": [
-        "./src/components/ui/fontawesome-adapter.tsx"
       ]
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    ".next/types/**/*.ts",
     "next-env.d.ts",
     "dist/types/**/*.ts"
   ],

@@ -71,7 +71,7 @@ export const ServicesStrip: React.FC = () => {
                     <h3 className="text-xs sm:text-sm xl:text-[14.5px] font-bold font-display text-[#0B1726] leading-snug group-hover:text-blue-600 transition-colors">
                       {t(service.titleAr, service.titleEn)}
                     </h3>
-                    <p className="text-[10px] sm:text-[11px] xl:text-[11.5px] text-slate-500 font-arabic font-normal mt-0.5 leading-tight line-clamp-1 sm:line-clamp-none">
+                    <p className="text-[10px] sm:text-[11px] xl:text-[11.5px] text-slate-600 font-arabic font-normal mt-0.5 leading-tight line-clamp-1 sm:line-clamp-none">
                       {t(service.descAr, service.descEn)}
                     </p>
                   </div>

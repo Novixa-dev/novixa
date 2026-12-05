@@ -96,7 +96,7 @@ export const AboutView = ({ lang }: { lang: Language }) => {
                   <div className="w-8 h-8 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center font-bold text-xs font-mono">
                     {stg.number}
                   </div>
-                  <span className="text-[10px] font-mono text-slate-500 font-semibold">STAGE {stg.number}</span>
+                  <span className="text-[10px] font-mono text-slate-600 font-semibold">STAGE {stg.number}</span>
                 </div>
                 <h3 className="text-base font-bold font-display text-slate-900">{t(stg.titleAr, stg.titleEn)}</h3>
                 <p className="text-xs text-slate-600 font-arabic leading-relaxed">{t(stg.descAr, stg.descEn)}</p>

@@ -62,7 +62,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               className="rounded-2xl sm:rounded-3xl p-6 sm:p-7 border border-slate-200/90 bg-white shadow-[0_4px_25px_-4px_rgba(15,23,42,0.05)] hover:border-cyan-400 hover:shadow-xl hover:shadow-cyan-900/5 flex flex-col justify-between gap-6 relative group transition-all duration-300"
             >
               <div className="space-y-3 text-right rtl:text-right ltr:text-left">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                   <span className="px-2.5 py-0.5 rounded-md bg-cyan-50 text-cyan-800 border border-cyan-200 text-[11px] font-semibold">
                     {art.category[isRtl ? 'ar' : 'en']}
                   </span>
@@ -84,7 +84,7 @@ export const InsightsSection: React.FC<InsightsSectionProps> = ({
               </div>
 
               <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
-                <span className="text-xs text-slate-500 font-mono">{art.date}</span>
+                <span className="text-xs text-slate-600 font-mono">{art.date}</span>
 
                 <Link
                   href={`/${language}/insights/${art.id}`}

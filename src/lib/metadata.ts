@@ -207,7 +207,7 @@ export function constructMetadata({
   };
 }
 
-export function generateOrganizationJsonLd() {
+export function generateOrganizationJsonLd(lang: 'ar' | 'en' = 'ar') {
   const baseUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
@@ -227,6 +227,12 @@ export function generateOrganizationJsonLd() {
     description:
       'Novixa is a software engineering and digital products company: custom business platforms, SaaS products, and system modernization for the Middle East and GCC.',
     slogan: 'Engineering software that runs real businesses across the Middle East and GCC.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Mukalla',
+      addressRegion: 'Hadhramout',
+      addressCountry: 'YE',
+    },
     areaServed: ['Yemen', 'Saudi Arabia', 'GCC', 'Middle East'],
     email: 'hello@novixa.dev',
     knowsLanguage: ['ar', 'en'],
@@ -245,7 +251,7 @@ export function generateOrganizationJsonLd() {
         '@type': 'ContactPoint',
         contactType: 'technical advisory and customer support',
         email: 'hello@novixa.dev',
-        url: `${baseUrl}/ar/contact`,
+        url: `${baseUrl}/${lang}/contact`,
         availableLanguage: ['Arabic', 'English'],
         areaServed: ['YE', 'SA', 'AE', 'QA', 'KW', 'OM', 'BH'],
       },
@@ -253,7 +259,7 @@ export function generateOrganizationJsonLd() {
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: 'hello@novixa.dev',
-        url: `${baseUrl}/ar/contact`,
+        url: `${baseUrl}/${lang}/contact`,
         availableLanguage: ['Arabic', 'English'],
         areaServed: ['YE', 'SA', 'AE', 'QA', 'KW', 'OM', 'BH'],
       },
@@ -261,7 +267,7 @@ export function generateOrganizationJsonLd() {
   };
 }
 
-export function generateWebSiteJsonLd() {
+export function generateWebSiteJsonLd(lang: 'ar' | 'en' = 'ar') {
   const baseUrl = getSiteUrl();
   return {
     '@context': 'https://schema.org',
@@ -278,7 +284,7 @@ export function generateWebSiteJsonLd() {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${baseUrl}/ar/solutions?q={search_term_string}`,
+        urlTemplate: `${baseUrl}/${lang}/solutions?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },
@@ -325,6 +331,7 @@ export function generateProductJsonLd({
   url,
   featureList,
   screenshot,
+  offers,
 }: {
   name: string;
   description: string;
@@ -332,6 +339,7 @@ export function generateProductJsonLd({
   url: string;
   featureList?: string[];
   screenshot?: string;
+  offers?: { price: string; priceCurrency: string; description?: string };
 }) {
   const baseUrl = getSiteUrl();
   return {
@@ -348,6 +356,16 @@ export function generateProductJsonLd({
     url: url.startsWith('http') ? url : `${baseUrl}${url.startsWith('/') ? url : `/${url}`}`,
     ...(featureList && featureList.length > 0 ? { featureList } : {}),
     ...(screenshot ? { screenshot: screenshot.startsWith('http') ? screenshot : `${baseUrl}${screenshot}` } : {}),
+    ...(offers
+      ? {
+          offers: {
+            '@type': 'Offer',
+            price: offers.price,
+            priceCurrency: offers.priceCurrency,
+            ...(offers.description ? { description: offers.description } : {}),
+          },
+        }
+      : {}),
   };
 }
 

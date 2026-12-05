@@ -211,7 +211,7 @@ export const DualEngineSection = ({ lang }: { lang: Language }) => {
 
             {/* Bottom Card Actions */}
             <div className="pt-4 border-t border-slate-100 space-y-3">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+              <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                 <span>{t('المدة المستهدفة للتهيئة القياسية:', 'Target for a standard setup:')}</span>
                 <span className="text-teal-700 font-bold">{t('5–14 يوم عمل', '5–14 business days')}</span>
               </div>

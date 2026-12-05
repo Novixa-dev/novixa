@@ -45,12 +45,12 @@ export const FounderSection = ({ lang }: { lang: Language }) => {
               <div className="font-display font-bold text-slate-900 text-base">
                 {t('فريق الهندسة والمنتجات', 'Novixa Engineering Core')}
               </div>
-              <div className="text-xs text-slate-500 font-arabic">
+              <div className="text-xs text-slate-600 font-arabic">
                 {t('الشرق الأوسط والخليج العربي', 'Middle East & Global Hub')}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-200/80 text-[11px] text-slate-500 font-mono font-medium">
+            <div className="pt-3 border-t border-slate-200/80 text-[11px] text-slate-600 font-mono font-medium">
               Engineered for Enterprise Reliability
             </div>
           </div>

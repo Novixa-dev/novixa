@@ -98,7 +98,7 @@ export default async function ServiceDetailPage({
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 text-right rtl:text-right ltr:text-left">
         <nav aria-label={isAr ? 'مسار التنقل' : 'Breadcrumb'}>
-          <ol className="flex items-center gap-2 text-xs text-slate-500 font-mono flex-wrap">
+          <ol className="flex items-center gap-2 text-xs text-slate-600 font-mono flex-wrap">
             <li>
               <Link href={`/${lang}`} className="hover:text-slate-900 transition-colors">
                 {isAr ? 'الرئيسية' : 'Home'}
@@ -236,7 +236,7 @@ export default async function ServiceDetailPage({
                     <h3 className="text-sm font-bold text-slate-900 font-display leading-snug group-hover:text-cyan-700 transition-colors">
                       {item.title[locale]}
                     </h3>
-                    <p className="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                    <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                       {item.subtitle[locale]}
                     </p>
                   </Link>

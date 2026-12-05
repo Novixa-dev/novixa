@@ -1,19 +1,21 @@
 # Novixa (نوڤيكسا)
 
-> Novixa is a software engineering and digital products company. It builds custom business software, ready-made business solutions (restaurant POS/KDS, bookings, real estate, inventory), and handles deployment, hosting and maintenance for businesses in Yemen, the GCC and beyond. The site is Arabic-first; every page also exists in English.
+> Novixa is a software engineering and digital products company based in Mukalla, Hadhramaut, Yemen, serving Yemen and the GCC. It builds custom business software, ready-made business solutions (restaurant order-ahead & KDS, bookings, real estate, inventory), and handles deployment, hosting and maintenance. The site is Arabic-first; every page also exists in English.
 
 - Arabic pages live under `/ar/`, English pages under `/en/`. The same path in either language is the same page.
 - Case studies on the Work page are labelled product demonstrations, concept architectures or engineering prototypes. They are not reports of client results.
+- Live deployed platforms engineered by Novixa under `*.novixa.dev` include Hadramout Center (`hadramout-center.novixa.dev`), Hadramout Research Center (`hrc.novixa.dev`), Easy Visa (`easy-visa.novixa.dev`), Chronoscope (`chronoscope.novixa.dev`), Muhajim (`muhajim.novixa.dev`), Novixa Aqar (`aqar-landing-page.novixa.dev`), and Pizza Nova demo (`pizza-demo.novixa.dev`).
 - Contact: hello@novixa.dev
+- Verified social profiles: Facebook (`https://www.facebook.com/profile.php?id=61594556255556`), GitHub (`https://github.com/Novixa-dev`), TikTok (`https://www.tiktok.com/@novixa.dev`)
 
 ## Main pages (English)
 
 - [Home](https://novixa.dev/en): what Novixa does and for whom
 - [Services](https://novixa.dev/en/services): custom software engineering, integrations, deployment, hosting and maintenance
 - [Ready solutions](https://novixa.dev/en/solutions): turnkey business software by sector
-- [Products](https://novixa.dev/en/products): Novixa's own products, including Novixa Aqar (real estate)
+- [Products](https://novixa.dev/en/products): Novixa's own products, including Novixa Aqar (real estate), Novixa Restaurant, and Muhajim (free in-browser image tool)
 - [Industries](https://novixa.dev/en/industries): sectors Novixa builds for
-- [Work](https://novixa.dev/en/work): demonstrations and prototypes
+- [Work](https://novixa.dev/en/work): verified live platforms, demonstrations and prototypes
 - [About](https://novixa.dev/en/about): the company and how it works
 - [FAQ](https://novixa.dev/en/faq): common questions
 - [Contact](https://novixa.dev/en/contact) and [Start a project](https://novixa.dev/en/start-project)
@@ -24,6 +26,7 @@
 - [الخدمات](https://novixa.dev/ar/services)
 - [الحلول الجاهزة](https://novixa.dev/ar/solutions)
 - [المنتجات](https://novixa.dev/ar/products)
+- [الأعمال](https://novixa.dev/ar/work)
 - [تواصل معنا](https://novixa.dev/ar/contact)
 
 ## Optional

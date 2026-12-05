@@ -279,7 +279,7 @@ export const DashboardConsole: React.FC = () => {
               <span className="font-display">{module.label[language]}</span>
               <span
                 className={`font-mono text-[10px] px-1.5 py-0.5 rounded ${
-                  isActive ? 'bg-slate-800 text-cyan-300 font-bold' : 'bg-slate-100 text-slate-500'
+                  isActive ? 'bg-slate-800 text-cyan-300 font-bold' : 'bg-slate-100 text-slate-600'
                 }`}
                 translate="no"
               >
