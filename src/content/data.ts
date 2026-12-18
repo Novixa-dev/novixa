@@ -1946,6 +1946,72 @@ export const DEPLOYED_PLATFORMS: DeployedPlatform[] = [
     urlEn: 'https://github.com/Novixa-dev/huruf-platform',
     repoUrl: 'https://github.com/Novixa-dev/huruf-platform',
   },
+  {
+    id: 'novixa-work-os',
+    name: {
+      ar: 'Novixa WorkOS — نظام التشغيل الداخلي لإدارة المشاريع والعملاء',
+      en: 'Novixa WorkOS — Unified Operations & Delivery OS',
+    },
+    category: { ar: 'نظام تشغيل مؤسسي', en: 'Internal Operating System' },
+    kind: { ar: 'منظومة تشغيل من نوڤيكسا', en: 'Novixa Proprietary OS' },
+    summary: {
+      ar: 'منظومة تشغيل موحدة تربط تنفيذ العمل اليومي، تسليم المشاريع، خرائط طريق المنتجات، وعلاقات العملاء في بوابة آمنة.',
+      en: 'Unified operating system connecting daily work execution, project delivery, product roadmaps, and client relationships.',
+    },
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'RBAC'],
+    url: 'https://novixa-work-os.novixa.dev',
+    urlEn: 'https://novixa-work-os.novixa.dev',
+    repoUrl: 'https://github.com/Novixa-dev/novixa-work-os',
+  },
+  {
+    id: 'bffos',
+    name: {
+      ar: 'مؤسسة الصندوق الخيري للطلاب المتفوقين',
+      en: 'Charitable Fund for Outstanding Students (BFFOS)',
+    },
+    category: { ar: 'مؤسسة تعليمية وخيرية', en: 'Educational & Charitable Portal' },
+    kind: { ar: 'منصة مؤسسية وبوابة تبرعات', en: 'Institutional & Donation Platform' },
+    summary: {
+      ar: 'منصة ثنائية اللغة للمؤسسة تعرض المنح الدراسية، السكن الطلابي، المركز الإعلامي، وبوابة تبرعات سريعة تدعم مدى والبطاقات.',
+      en: 'Bilingual institutional portal showcasing scholarships, student housing, media center, and a quick donation gateway.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Bilingual'],
+    url: 'https://bffos.novixa.dev/ar',
+    urlEn: 'https://bffos.novixa.dev/en',
+    repoUrl: 'https://github.com/Novixa-dev/bffos',
+  },
+  {
+    id: 'azzan-wajeha',
+    name: {
+      ar: 'واجهة (Wajeha) — دليل ومحلات المدينة السكنية',
+      en: 'Wajeha — Local City Storefront Showcase',
+    },
+    category: { ar: 'تجارة محلية', en: 'Local Commerce Directory' },
+    kind: { ar: 'منصة أسواق محلية', en: 'City Storefront Platform' },
+    summary: {
+      ar: 'منصة "شوف قبل ما تروح" لاستعراض محلات المدينة، مقارنة الأسعار والعروض بالريال اليمني، والتحقق من حالة الفتح والتواصل عبر واتساب.',
+      en: 'Local city storefront platform to browse neighborhood shops, compare prices and offers, check open status, and message via WhatsApp.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Mobile-First', 'RTL'],
+    url: 'https://azzan.novixa.dev',
+    urlEn: 'https://azzan.novixa.dev',
+  },
+  {
+    id: 'hakeem-games',
+    name: {
+      ar: 'ألعاب حكيم — بوابة ألعاب عربية مجانية',
+      en: 'Hakeem Games — Free Arabic Mobile & Web Games',
+    },
+    category: { ar: 'ألعاب وتطبيقات عربية', en: 'Arabic Games & Utilities' },
+    kind: { ar: 'منتج ترفيهي من نوڤيكسا', en: 'Novixa Consumer Portal' },
+    summary: {
+      ar: 'بوابة ألعاب عربية مجانية تحفظ الخصوصية لأجهزة أندرويد والمتصفح بدون جمع بيانات، مع دليل تثبيت وتحقق SHA-256.',
+      en: 'Privacy-preserving free Arabic mobile and browser games portal with Android APK verification and instant web play.',
+    },
+    stack: ['Web', 'Android APK', 'Arabic-First', 'Zero-Tracking'],
+    url: 'https://hakeem-games.novixa.dev',
+    urlEn: 'https://hakeem-games.novixa.dev',
+  },
 ];
 
 /**
