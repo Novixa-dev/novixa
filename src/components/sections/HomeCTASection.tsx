@@ -9,17 +9,15 @@ export const HomeCTASection = ({ lang }: { lang: Language }) => {
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="py-24 lg:py-32 bg-[#0B1726] relative overflow-hidden border-t border-slate-800">
+    <section className="py-20 lg:py-28 bg-[#020617] relative overflow-hidden border-t border-slate-800">
       {/* Background Accent Glow & Grid */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[360px] bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute inset-0 architectural-grid opacity-20 pointer-events-none -z-10" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="rounded-3xl p-8 sm:p-14 border border-cyan-500/30 bg-gradient-to-b from-slate-900/95 to-[#0B1726] text-center space-y-8 shadow-2xl shadow-cyan-950/50 relative">
-          
-
+        <div className="rounded-2xl p-8 sm:p-12 border border-slate-800 bg-slate-900/95 text-center space-y-7 shadow-2xl relative">
           {/* Heading */}
-          <h2 className="text-2xl sm:text-4xl lg:text-4xl font-extrabold font-display text-white tracking-tight leading-snug max-w-3xl mx-auto">
+          <h2 className="text-2xl sm:text-4xl font-extrabold font-display text-white tracking-normal lg:tracking-tight leading-snug max-w-3xl mx-auto">
             {t('جاهز لبناء نظامك البرمجي أو إطلاق حلك الجاهز؟', 'Ready to engineer your custom software or launch a ready solution?')}
           </h2>
 
@@ -35,10 +33,10 @@ export const HomeCTASection = ({ lang }: { lang: Language }) => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Link
               href={`/${language}/contact`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-slate-950 hover:bg-slate-900 border border-[#38BDF8] hover:border-cyan-300 text-[#38BDF8] text-sm sm:text-base font-bold px-9 py-4 rounded-xl shadow-xl shadow-cyan-950/60 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm sm:text-base font-bold px-8 py-4 rounded-xl shadow-lg shadow-blue-950/50 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
             >
-              <span className="text-[#38BDF8]">{t('ابدأ مشروعك الهندسي الآن', 'Start Your Engineering Project')}</span>
-              <ArrowIcon className="w-4 h-4 text-[#38BDF8]" />
+              <span>{t('ابدأ مشروعك الهندسي الآن', 'Start Your Engineering Project')}</span>
+              <ArrowIcon className="w-4 h-4" aria-hidden="true" />
             </Link>
 
             <Link
