@@ -50,8 +50,8 @@ export const SURFACE_COLORS: ColorToken[] = [
     name: 'canvas',
     value: '#020617',
     role: {
-      ar: 'خلفية الصفحة. الموقع داكن فقط، ولا توجد سمة فاتحة — يُعلَن ذلك للمتصفح مرة واحدة عبر color-scheme: dark.',
-      en: 'Page background. The site is dark-only — there is no light theme — and the browser is told once via color-scheme: dark.',
+      ar: 'الإطار الداكن الأساسي (شريط التنقل، الواجهة الافتتاحية، والتذييل) مع مقاطع محتوى فاتحة عالية التباين.',
+      en: 'Primary dark structural frame (navbar, hero, and footer) paired with high-contrast light content sections.',
     },
   },
   {

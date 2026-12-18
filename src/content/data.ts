@@ -1929,6 +1929,23 @@ export const DEPLOYED_PLATFORMS: DeployedPlatform[] = [
     url: 'https://chronoscope.novixa.dev/ar',
     urlEn: 'https://chronoscope.novixa.dev/en',
   },
+  {
+    id: 'huruf-platform',
+    name: {
+      ar: 'حروف (Huruf) — منصة المكتبة الرقمية اليمنية',
+      en: 'Huruf — The Yemeni Digital Library Platform',
+    },
+    category: { ar: 'مكتبة رقمية وبحث دلالي', en: 'Digital Library & Semantic Search' },
+    kind: { ar: 'منظومة معرفية مفتوحة المصدر', en: 'Full-Stack Knowledge Ecosystem' },
+    summary: {
+      ar: 'منظومة مكتبة رقمية متكاملة تدعم البحث العربي المتقدم والبحث الدلالي، وأدوات البحث بالذكاء الاصطناعي، واستيعاب الكتب متعددة الصيغ.',
+      en: 'Full-stack digital library ecosystem featuring advanced Arabic and semantic search, AI research tools, and multi-format book ingestion.',
+    },
+    stack: ['Next.js', 'TypeScript', 'Semantic Search', 'AI Research'],
+    url: 'https://github.com/Novixa-dev/huruf-platform',
+    urlEn: 'https://github.com/Novixa-dev/huruf-platform',
+    repoUrl: 'https://github.com/Novixa-dev/huruf-platform',
+  },
 ];
 
 /**

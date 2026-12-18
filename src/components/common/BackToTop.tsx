@@ -21,7 +21,13 @@ export const BackToTop: React.FC = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 1.5);
+    const onScroll = () => {
+      const pastThreshold = window.scrollY > window.innerHeight * 1.5;
+      const nearBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 100;
+      setVisible(pastThreshold && !nearBottom);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
