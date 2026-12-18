@@ -4,15 +4,13 @@ import { HeroSection } from '@/components/sections/HeroSection';
 import { ServicesStrip } from '@/components/sections/ServicesStrip';
 import { HomeAboutSection } from '@/components/sections/HomeAboutSection';
 import { servicesCatalog } from '@/lib/content';
-import { DualEngineSection } from '@/components/sections/DualEngineSection';
-import { ProblemTransformation } from '@/components/sections/ProblemTransformation';
 import { ServicesSummarySection } from '@/components/sections/ServicesSummarySection';
 import { ReadySolutionsSection } from '@/components/sections/ReadySolutionsSection';
 import { ProductsSection } from '@/components/sections/ProductsSection';
 import { CaseStudiesSection } from '@/components/sections/CaseStudiesSection';
-import { WhyNovixaSection } from '@/components/sections/WhyNovixaSection';
 import { ProcessSection } from '@/components/sections/ProcessSection';
 import { DeploymentHostingSection } from '@/components/sections/DeploymentHostingSection';
+import { HomeCTASection } from '@/components/sections/HomeCTASection';
 import { Language } from '@/types';
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }) {
@@ -57,20 +55,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <ServicesStrip />
       </div>
 
-      {/* 3. About Section: Who Novixa is + Workspace Visual */}
+      {/* 2. About Section: Who Novixa is + Workspace Visual */}
       <HomeAboutSection />
 
-      {/* 4. Dual Engine: Custom Engineering vs Ready Turnkey Solutions */}
+      {/* 3. Proprietary Products: Transparent Status Badges (Aqar, Restaurant, Booking, Muhajim) */}
       <div className="defer-offscreen">
-        <DualEngineSection lang={lang} />
+        <ProductsSection lang={lang} />
       </div>
 
-      {/* 3. Problem Transformation: Disconnected Chaos vs Unified Software Engine */}
-      <div className="defer-offscreen">
-        <ProblemTransformation />
-      </div>
-
-      {/* 4. Core Services: 9 Customer-Facing Engineering & Operations Services */}
+      {/* 4. Core Services: Engineering & Operations Services */}
       <div className="defer-offscreen">
         <ServicesSummarySection />
       </div>
@@ -80,29 +73,24 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <ReadySolutionsSection lang={lang} />
       </div>
 
-      {/* 6. Proprietary Products: Transparent Status Badges (Aqar, Restaurant, Booking, Pulse) */}
-      <div className="defer-offscreen">
-        <ProductsSection lang={lang} />
-      </div>
-
-      {/* 7. Selected Work: Honestly Labeled Demonstrations & Prototypes */}
+      {/* 6. Selected Work: Honestly Labeled Demonstrations & Prototypes */}
       <div className="defer-offscreen">
         <CaseStudiesSection lang={lang} />
       </div>
 
-      {/* 8. Why Novixa: Real Code Ownership, Problem-First, Anti-Agency Value */}
-      <div className="defer-offscreen">
-        <WhyNovixaSection lang={lang} />
-      </div>
-
-      {/* 9. Engagement Process: 6-Stage Transparent Lifecycle */}
+      {/* 7. Engagement Process: 6-Stage Transparent Lifecycle */}
       <div className="defer-offscreen">
         <ProcessSection />
       </div>
 
-      {/* 10. Deployment & Hosting: "Deployment, Hosting & Operations" */}
+      {/* 8. Deployment & Hosting: Infrastructure & Operations */}
       <div className="defer-offscreen">
         <DeploymentHostingSection lang={lang} />
+      </div>
+
+      {/* 9. Direct Call to Action */}
+      <div className="defer-offscreen">
+        <HomeCTASection lang={lang} />
       </div>
 
     </>
